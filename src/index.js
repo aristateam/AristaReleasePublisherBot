@@ -47,19 +47,19 @@ export default {
       return json({ ok: false, error: "Invalid JSON" }, 400);
     }
 
-    // Telegram may retry webhook updates. This key is short-lived and removed with the release session.
-    if (update.update_id !== undefined) {
-      const dedupeKey = "update:" + update.update_id;
-      if (await env.RELEASES.get(dedupeKey)) return json({ ok: true, duplicate: true });
-      await env.RELEASES.put(dedupeKey, "1", { expirationTtl: 86400 });
-    }
-
     const message = update.message;
     if (!message?.from || !message.chat) return json({ ok: true });
 
     const adminId = String(message.from.id);
     const allowedAdmins = parseIds(env.ADMIN_IDS);
     if (!allowedAdmins.has(adminId)) return json({ ok: true });
+
+    // Short-lived update de-duplication keys are scoped to this admin and cleared after completion.
+    if (update.update_id !== undefined) {
+      const dedupeKey = "update:" + adminId + ":" + update.update_id;
+      if (await env.RELEASES.get(dedupeKey)) return json({ ok: true, duplicate: true });
+      await env.RELEASES.put(dedupeKey, "1", { expirationTtl: 86400 });
+    }
 
     const text = (message.text || message.caption || "").trim();
     if (!text) {
@@ -97,6 +97,7 @@ export default {
           await sendMessage(env, message.chat.id, "انتشار شروع شده و قابل لغو امن نیست. اجازه دهید عملیات به پایان برسد.");
         } else if (current) {
           await env.RELEASES.delete(sessionKey);
+          await cleanupUpdateKeys(env, adminId);
           await sendMessage(env, message.chat.id, "فهرست موقت انتشار لغو و پاک شد.");
         } else {
           await sendMessage(env, message.chat.id, "انتشار فعالی برای لغو وجود ندارد.");
@@ -280,6 +281,7 @@ async function processNextBatch(env, ctx, adminId, operationId) {
   if (!batch.length) {
     await sendMessage(env, session.chatId, "انتشار کامل شد. " + session.files.length + " فایل با موفقیت ارسال شد.");
     await env.RELEASES.delete(key);
+    await cleanupUpdateKeys(env, adminId);
     return;
   }
 
@@ -296,6 +298,7 @@ async function processNextBatch(env, ctx, adminId, operationId) {
     if (session.cursor >= session.files.length) {
       await sendMessage(env, session.chatId, "انتشار کامل شد. " + session.files.length + " فایل با موفقیت ارسال شد.");
       await env.RELEASES.delete(key);
+      await cleanupUpdateKeys(env, adminId);
     } else {
       await sendMessage(env, session.chatId,
         "گروه ارسال شد: " + session.cursor + " از " + session.files.length +
@@ -428,6 +431,15 @@ async function fetchGitHubAsset(env, assetUrl) {
     throw new Error("GitHub asset redirected to an untrusted host");
   }
   return response;
+}
+
+async function cleanupUpdateKeys(env, adminId) {
+  let cursor;
+  do {
+    const page = await env.RELEASES.list({ prefix: "update:" + adminId + ":", cursor, limit: 1000 });
+    await Promise.all(page.keys.map(item => env.RELEASES.delete(item.name)));
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
 }
 
 function safeError(error) {
