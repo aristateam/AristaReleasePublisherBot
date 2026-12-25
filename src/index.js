@@ -30,8 +30,9 @@ export default {
     const message = update?.message;
     if (!message?.from || !message.chat) return json({ ok: true });
 
-    const adminId = String(message.from.id);
-    if (!parseIds(env.ADMIN_IDS).has(adminId)) return json({ ok: true });
+    // Management commands are intentionally available to every Telegram user.
+    // Sessions are scoped to the chat to prevent unrelated chats sharing a release list.
+    const adminId = String(message.chat.id);
 
     const text = (message.text || message.caption || "").trim();
     if (!text) {
@@ -191,10 +192,6 @@ async function handleInternal(request, env, path) {
   return new Response("Not Found", { status: 404 });
 }
 
-function parseIds(value) {
-  return new Set(String(value || "").split(",").map(x => x.trim()).filter(Boolean));
-}
-
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -214,7 +211,7 @@ function helpText() {
     "/cancel — لغو فهرست قبل از انتشار",
     "/help — راهنما",
     "",
-    "انتشار فقط با دستور مدیر انجام می‌شود."
+    "دستورهای مدیریتی برای همه کاربران قابل استفاده است."
   ].join("\n");
 }
 
