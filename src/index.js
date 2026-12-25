@@ -267,7 +267,7 @@ function safeFilename(name) {
 }
 
 function defaultCaption(filename) {
-  const version = filename.match(/(?:AristaVpn|AristaVPN)[_-]?v?(\\d+(?:\\.\\d+){1,3}(?:[-+][A-Za-z0-9.-]+)?)/i)?.[1];
+  const version = filename.match(/(?:AristaVpn|AristaVPN)[_-]?v?(\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.-]+)?)/i)?.[1];
   const arch = [
     ["ARM64-v8a", /arm64[-_]?v8a/i],
     ["ARM32", /armeabi[-_]?v7a/i],
