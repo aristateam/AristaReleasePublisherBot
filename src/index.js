@@ -13,18 +13,13 @@ export default {
     if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
 
     if (url.pathname.startsWith("/internal/")) {
-      if (!env.INTERNAL_SECRET || request.headers.get("X-Internal-Secret") !== env.INTERNAL_SECRET) {
+      if (!env.BOT_TOKEN || request.headers.get("X-Bot-Token") !== env.BOT_TOKEN) {
         return new Response("Forbidden", { status: 403 });
       }
       return handleInternal(request, env, url.pathname);
     }
 
     if (url.pathname !== "/telegram") return new Response("Not Found", { status: 404 });
-
-    if (!env.WEBHOOK_SECRET ||
-        request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) {
-      return new Response("Forbidden", { status: 403 });
-    }
 
     const update = await request.json().catch(() => null);
     const message = update?.message;
@@ -288,8 +283,8 @@ async function sendMessage(env, chatId, text) {
 }
 
 async function dispatchPublish(env, adminId, operationId) {
-  if (!env.GH_DISPATCH_TOKEN || !env.GH_REPOSITORY) {
-    throw new Error("GH_DISPATCH_TOKEN or GH_REPOSITORY is not configured");
+  if (!env.GH_DISPATCH_TOKEN || !env.GH_REPOSITORY || !env.BOT_TOKEN) {
+    throw new Error("BOT_TOKEN, GH_DISPATCH_TOKEN or GH_REPOSITORY is not configured");
   }
   const response = await fetch(GITHUB_API + "/repos/" + env.GH_REPOSITORY + "/dispatches", {
     method: "POST",
