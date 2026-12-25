@@ -1,58 +1,37 @@
 const TELEGRAM_API = "https://api.telegram.org";
-const GITHUB_HOSTS = new Set([
-  "github.com",
-  "release-assets.githubusercontent.com",
-  "objects.githubusercontent.com",
-  "githubusercontent.com",
-  "raw.githubusercontent.com"
-]);
-const MAX_TELEGRAM_FILE_SIZE = 50 * 1024 * 1024;
-const SESSION_TTL_SECONDS = 24 * 60 * 60;
+const GITHUB_API = "https://api.github.com";
 const MAX_CAPTION_LENGTH = 1024;
-const encoder = new TextEncoder();
+const SESSION_TTL_SECONDS = 24 * 60 * 60;
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     if (request.method === "GET" && url.pathname === "/") {
       return json({ ok: true, service: "AristaReleasePublisherBot" });
     }
+    if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
 
-    if (request.method !== "POST") {
-      return new Response("Method Not Allowed", { status: 405 });
-    }
-
-    if (url.pathname === "/internal/process") {
+    if (url.pathname.startsWith("/internal/")) {
       if (!env.INTERNAL_SECRET || request.headers.get("X-Internal-Secret") !== env.INTERNAL_SECRET) {
         return new Response("Forbidden", { status: 403 });
       }
-      const body = await request.json().catch(() => null);
-      if (!body?.adminId) return json({ ok: false, error: "Missing adminId" }, 400);
-      await processNextBatch(env, ctx, String(body.adminId), body.operationId);
-      return json({ ok: true });
+      return handleInternal(request, env, url.pathname);
     }
 
     if (url.pathname !== "/telegram") return new Response("Not Found", { status: 404 });
 
-    const secret = request.headers.get("X-Telegram-Bot-Api-Secret-Token");
-    if (env.WEBHOOK_SECRET && secret !== env.WEBHOOK_SECRET) {
+    if (!env.WEBHOOK_SECRET ||
+        request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) {
       return new Response("Forbidden", { status: 403 });
     }
 
-    let update;
-    try {
-      update = await request.json();
-    } catch {
-      return json({ ok: false, error: "Invalid JSON" }, 400);
-    }
-
-    const message = update.message;
+    const update = await request.json().catch(() => null);
+    const message = update?.message;
     if (!message?.from || !message.chat) return json({ ok: true });
 
     const adminId = String(message.from.id);
-    const allowedAdmins = parseIds(env.ADMIN_IDS);
-    if (!allowedAdmins.has(adminId)) return json({ ok: true });
+    if (!parseIds(env.ADMIN_IDS).has(adminId)) return json({ ok: true });
 
     const text = (message.text || message.caption || "").trim();
     if (!text) {
@@ -75,6 +54,7 @@ export default {
             operationId: crypto.randomUUID(),
             status: "collecting",
             files: [],
+            cursor: 0,
             createdAt: new Date().toISOString(),
             chatId: message.chat.id
           };
@@ -95,8 +75,7 @@ export default {
           await sendMessage(env, message.chat.id, "انتشار فعالی برای لغو وجود ندارد.");
         }
       } else if (command === "/status") {
-        const current = await readSession(env, sessionKey);
-        await sendMessage(env, message.chat.id, statusText(current));
+        await sendMessage(env, message.chat.id, statusText(await readSession(env, sessionKey)));
       } else if (command === "/publish") {
         const current = await readSession(env, sessionKey);
         if (!current || !current.files.length) {
@@ -106,13 +85,19 @@ export default {
         } else {
           current.status = "processing";
           current.startedAt = new Date().toISOString();
-          current.cursor = current.cursor || 0;
-          current.errors = current.errors || [];
+          current.errors = [];
           await saveSession(env, sessionKey, current);
-          await sendMessage(env, message.chat.id,
-            "انتشار شروع شد. تعداد فایل‌ها: " + current.files.length +
-            "\nفایل‌ها در گروه‌های حداکثر ۱۰تایی ارسال می‌شوند.");
-          ctx.waitUntil(triggerProcessor(env, adminId, current.operationId));
+          try {
+            await dispatchPublish(env, adminId, current.operationId);
+            await sendMessage(env, message.chat.id,
+              "درخواست انتشار به GitHub Actions ارسال شد. تعداد فایل‌ها: " + current.files.length +
+              "\nفایل‌ها در گروه‌های حداکثر ۱۰تایی منتشر می‌شوند.");
+          } catch (error) {
+            current.status = "failed";
+            current.errors.push({ at: new Date().toISOString(), cursor: current.cursor || 0, message: safeError(error) });
+            await saveSession(env, sessionKey, current);
+            await sendMessage(env, message.chat.id, "شروع انتشار ناموفق بود؛ فهرست در KV حفظ شد.\n" + safeError(error));
+          }
         }
       } else if (text.startsWith("/")) {
         await sendMessage(env, message.chat.id, "دستور ناشناخته است. /help");
@@ -131,7 +116,7 @@ export default {
               known.add(file.url);
               return true;
             });
-            for (const file of fresh) current.files.push(file);
+            current.files.push(...fresh);
             await saveSession(env, sessionKey, current);
             await sendMessage(env, message.chat.id,
               fresh.length + " لینک جدید ثبت شد. مجموع فایل‌ها: " + current.files.length +
@@ -147,6 +132,57 @@ export default {
     return json({ ok: true });
   }
 };
+
+async function handleInternal(request, env, path) {
+  const body = await request.json().catch(() => null);
+  if (!body?.adminId || !body?.operationId) return json({ ok: false, error: "Missing operation identifiers" }, 400);
+
+  const adminId = String(body.adminId);
+  const key = "release:" + adminId;
+  const session = await readSession(env, key);
+  if (!session || session.operationId !== body.operationId) {
+    return json({ ok: false, error: "Release session not found" }, 404);
+  }
+
+  if (path === "/internal/session") {
+    if (session.status !== "processing") return json({ ok: false, error: "Release is not processing" }, 409);
+    return json({ ok: true, session });
+  }
+
+  if (path === "/internal/progress") {
+    const cursor = Number(body.cursor);
+    if (!Number.isInteger(cursor) || cursor < (session.cursor || 0) || cursor > session.files.length) {
+      return json({ ok: false, error: "Invalid progress cursor" }, 400);
+    }
+    session.cursor = cursor;
+    await saveSession(env, key, session);
+    return json({ ok: true, cursor });
+  }
+
+  if (path === "/internal/complete") {
+    await env.RELEASES.delete(key);
+    await sendMessage(env, session.chatId, "انتشار کامل شد. " + session.files.length + " فایل با موفقیت ارسال شد؛ داده‌های موقت پاک شدند.");
+    return json({ ok: true });
+  }
+
+  if (path === "/internal/fail") {
+    session.status = "failed";
+    session.errors = session.errors || [];
+    session.errors.push({
+      at: new Date().toISOString(),
+      cursor: session.cursor || 0,
+      message: safeError(body.error || "Publisher job failed")
+    });
+    await saveSession(env, key, session);
+    await sendMessage(env, session.chatId,
+      "انتشار متوقف شد. فایل‌های ارسال‌نشده در KV حفظ شدند.\n" +
+      "ارسال‌شده: " + (session.cursor || 0) + " از " + session.files.length +
+      "\nخطا: " + safeError(body.error || "Unknown error"));
+    return json({ ok: true });
+  }
+
+  return new Response("Not Found", { status: 404 });
+}
 
 function parseIds(value) {
   return new Set(String(value || "").split(",").map(x => x.trim()).filter(Boolean));
@@ -177,12 +213,11 @@ function helpText() {
 
 function statusText(session) {
   if (!session) return "انتشار فعالی وجود ندارد.";
-  const done = session.files.filter(file => file.sent).length;
   return [
     "وضعیت: " + session.status,
     "تعداد کل: " + session.files.length,
-    "ارسال‌شده: " + done,
-    "باقی‌مانده: " + (session.files.length - done),
+    "ارسال‌شده: " + (session.cursor || 0),
+    "باقی‌مانده: " + (session.files.length - (session.cursor || 0)),
     session.errors?.length ? "خطاها: " + session.errors.length : ""
   ].filter(Boolean).join("\n");
 }
@@ -213,8 +248,7 @@ function parseIncomingLinks(text) {
       output.push({
         url: url.toString(),
         filename: safeFilename(filename),
-        caption: caption ? caption.slice(0, MAX_CAPTION_LENGTH) : defaultCaption(filename),
-        sent: false
+        caption: caption ? caption.slice(0, MAX_CAPTION_LENGTH) : defaultCaption(filename)
       });
     } catch {
       // Ignore non-URL lines.
@@ -230,9 +264,9 @@ function safeFilename(name) {
 function defaultCaption(filename) {
   const name = filename.replace(/\.apk$/i, "").replace(/[_-]+/g, " ").trim();
   const arch = [
-    ["arm64 v8a", /arm64[-_]?v8a/i],
-    ["armeabi v7a", /armeabi[-_]?v7a/i],
-    ["x86 64", /x86[-_]?64/i],
+    ["arm64-v8a", /arm64[-_]?v8a/i],
+    ["armeabi-v7a", /armeabi[-_]?v7a/i],
+    ["x86_64", /x86[-_]?64/i],
     ["x86", /(?:^|[-_])x86(?:[-_.]|$)/i],
     ["universal", /universal/i]
   ].find(([, pattern]) => pattern.test(filename));
@@ -250,189 +284,28 @@ async function sendMessage(env, chatId, text) {
   return result.result;
 }
 
-async function triggerProcessor(env, adminId, operationId) {
-  try {
-    const endpoint = env.WORKER_URL.replace(/\/$/, "") + "/internal/process";
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "X-Internal-Secret": env.INTERNAL_SECRET
-      },
-      body: JSON.stringify({ adminId, operationId })
-    });
-    if (!response.ok) throw new Error("Processor trigger failed: HTTP " + response.status);
-  } catch (error) {
-    const key = "release:" + adminId;
-    const session = await readSession(env, key);
-    if (session && session.operationId === operationId && session.status === "processing") {
-      session.status = "failed";
-      session.errors = session.errors || [];
-      session.errors.push({ at: new Date().toISOString(), cursor: session.cursor || 0, message: safeError(error) });
-      await saveSession(env, key, session);
-      await sendMessage(env, session.chatId, "شروع یا ادامه پردازش ناموفق بود. اطلاعات انتشار در KV حفظ شد. خطا: " + safeError(error));
-    }
+async function dispatchPublish(env, adminId, operationId) {
+  if (!env.GH_DISPATCH_TOKEN || !env.GH_REPOSITORY) {
+    throw new Error("GH_DISPATCH_TOKEN or GH_REPOSITORY is not configured");
   }
-}
-
-async function processNextBatch(env, ctx, adminId, operationId) {
-  const key = "release:" + adminId;
-  const session = await readSession(env, key);
-  if (!session || session.status !== "processing" || session.operationId !== operationId) return;
-
-  const start = session.cursor || 0;
-  const batch = session.files.slice(start, start + 10);
-  if (!batch.length) {
-    await sendMessage(env, session.chatId, "انتشار کامل شد. " + session.files.length + " فایل با موفقیت ارسال شد.");
-    await env.RELEASES.delete(key);
-    return;
-  }
-
-  try {
-    const result = batch.length === 1
-      ? await telegramSendDocument(env, batch[0])
-      : await telegramSendMediaGroup(env, batch);
-    if (!result.ok) throw new Error(result.description || "Telegram upload failed");
-
-    for (let i = start; i < start + batch.length; i++) session.files[i].sent = true;
-    session.cursor = start + batch.length;
-    await saveSession(env, key, session);
-
-    if (session.cursor >= session.files.length) {
-      await sendMessage(env, session.chatId, "انتشار کامل شد. " + session.files.length + " فایل با موفقیت ارسال شد.");
-      await env.RELEASES.delete(key);
-    } else {
-      await sendMessage(env, session.chatId,
-        "گروه ارسال شد: " + session.cursor + " از " + session.files.length +
-        ". گروه بعدی در حال پردازش است.");
-      ctx.waitUntil(triggerProcessor(env, adminId, operationId));
-    }
-  } catch (error) {
-    session.status = "failed";
-    session.errors = session.errors || [];
-    session.errors.push({
-      at: new Date().toISOString(),
-      cursor: start,
-      message: safeError(error)
-    });
-    await saveSession(env, key, session);
-    await sendMessage(env, session.chatId,
-      "انتشار متوقف شد. فایل‌های ارسال‌نشده در KV حفظ شدند.\n" +
-      "خطا: " + safeError(error) + "\nبرای مشاهده وضعیت /status را بفرستید.");
-  }
-}
-
-async function telegramSendDocument(env, file) {
-  return sendMultipart(env, "sendDocument", [
-    { name: "chat_id", value: String(env.CHANNEL_ID) },
-    { name: "caption", value: file.caption },
-    { name: "document", file }
-  ]);
-}
-
-async function telegramSendMediaGroup(env, files) {
-  const media = files.map((file, index) => ({
-    type: "document",
-    media: "attach://file" + index,
-    caption: file.caption
-  }));
-  const parts = [
-    { name: "chat_id", value: String(env.CHANNEL_ID) },
-    { name: "media", value: JSON.stringify(media) }
-  ];
-  files.forEach((file, index) => parts.push({ name: "file" + index, file }));
-  return sendMultipart(env, "sendMediaGroup", parts);
-}
-
-// Stream multipart bodies so a group of APKs does not need to be buffered in Worker memory.
-async function sendMultipart(env, method, parts) {
-  const boundary = "----AristaReleasePublisher" + crypto.randomUUID().replace(/-/g, "");
-  const bodyParts = [];
-  for (const part of parts) {
-    if (part.value !== undefined) {
-      bodyParts.push({ bytes: encoder.encode(
-        "--" + boundary + "\r\n" +
-        'Content-Disposition: form-data; name="' + part.name + '"\r\n\r\n' +
-        part.value + "\r\n"
-      ) });
-    } else {
-      bodyParts.push({ bytes: encoder.encode(
-        "--" + boundary + "\r\n" +
-        'Content-Disposition: form-data; name="' + part.name + '"; filename="' + part.file.filename + '"\r\n' +
-        "Content-Type: application/vnd.android.package-archive\r\n\r\n"
-      ) });
-      bodyParts.push({ file: part.file });
-      bodyParts.push({ bytes: encoder.encode("\r\n") });
-    }
-  }
-  bodyParts.push({ bytes: encoder.encode("--" + boundary + "--\r\n") });
-
-  let index = 0;
-  let reader = null;
-  let currentFileBytes = 0;
-  const stream = new ReadableStream({
-    async pull(controller) {
-      try {
-        while (index < bodyParts.length) {
-          const part = bodyParts[index];
-          if (part.bytes) {
-            index++;
-            controller.enqueue(part.bytes);
-            return;
-          }
-          if (!reader) {
-            const response = await fetchGitHubAsset(env, part.file.url);
-            if (!response.ok) throw new Error("GitHub download failed: HTTP " + response.status);
-            const declared = Number(response.headers.get("content-length") || 0);
-            if (declared > MAX_TELEGRAM_FILE_SIZE) throw new Error(part.file.filename + " exceeds Telegram's 50 MB file limit");
-            if (!response.body) throw new Error("Empty download response: " + part.file.filename);
-            reader = response.body.getReader();
-            currentFileBytes = 0;
-          }
-          const chunk = await reader.read();
-          if (!chunk.done) {
-            currentFileBytes += chunk.value.byteLength;
-            if (currentFileBytes > MAX_TELEGRAM_FILE_SIZE) throw new Error(part.file.filename + " exceeds Telegram's 50 MB file limit");
-            controller.enqueue(chunk.value);
-            return;
-          }
-          reader = null;
-          index++;
-        }
-        controller.close();
-      } catch (error) {
-        try { await reader?.cancel(); } catch {}
-        controller.error(error);
-      }
-    },
-    async cancel() {
-      try { await reader?.cancel(); } catch {}
-    }
-  });
-
-  const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/" + method, {
+  const response = await fetch(GITHUB_API + "/repos/" + env.GH_REPOSITORY + "/dispatches", {
     method: "POST",
-    headers: { "content-type": "multipart/form-data; boundary=" + boundary },
-    body: stream
+    headers: {
+      "accept": "application/vnd.github+json",
+      "authorization": "Bearer " + env.GH_DISPATCH_TOKEN,
+      "content-type": "application/json",
+      "x-github-api-version": "2022-11-28",
+      "user-agent": "AristaReleasePublisherBot"
+    },
+    body: JSON.stringify({
+      event_type: "publish-release",
+      client_payload: { admin_id: adminId, operation_id: operationId }
+    })
   });
-  return response.json();
-}
-
-async function fetchGitHubAsset(env, assetUrl) {
-  const parsed = new URL(assetUrl);
-  if (parsed.protocol !== "https:" || parsed.hostname !== "github.com" ||
-      !parsed.pathname.includes("/releases/download/")) {
-    throw new Error("Only direct GitHub Release asset links are accepted");
+  if (response.status !== 204) {
+    const detail = await response.text();
+    throw new Error("GitHub dispatch failed: HTTP " + response.status + " " + detail.slice(0, 250));
   }
-  const headers = { "accept": "application/octet-stream" };
-  if (env.GITHUB_TOKEN) headers.authorization = "Bearer " + env.GITHUB_TOKEN;
-  const response = await fetch(assetUrl, { headers, redirect: "follow" });
-  const finalUrl = new URL(response.url);
-  if (!GITHUB_HOSTS.has(finalUrl.hostname)) {
-    await response.body?.cancel();
-    throw new Error("GitHub asset redirected to an untrusted host");
-  }
-  return response;
 }
 
 function safeError(error) {
