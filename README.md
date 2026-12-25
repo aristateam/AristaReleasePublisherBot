@@ -4,11 +4,11 @@ Telegram bot for manually publishing GitHub Release APK assets to a Telegram cha
 
 The bot uses **Cloudflare Worker + KV** for Telegram commands and temporary session state. **GitHub Actions** performs the long-running downloads and Telegram uploads. This avoids relying on Cloudflare Worker background execution for large files. No D1, Cloudflare Queues, or Workflows are used.
 
-Publishing is never scheduled or automatic: the authorized administrator must explicitly send `/publish` in Telegram.
+Publishing is never scheduled or automatic: a user must explicitly send `/publish` in Telegram.
 
 ## Features
 
-- Admin-only Telegram commands: `/newrelease`, `/publish`, `/cancel`, `/status`, `/help`.
+- Telegram commands available to every user: `/newrelease`, `/publish`, `/cancel`, `/status`, `/help`.
 - Accepts any number of GitHub Release asset links across multiple messages; no application-level file-count cap is set.
 - One link per line; each APK receives an automatic caption containing only its AristaVpn version and architecture (for example, `AristaVpn 2.0 | ARM64-v8a`).
 - Every file caption ends with `======`. After the final file, the bot posts a footer containing `@aristapanel` and a blockquoted, clickable `گیتهاب پروژه` link to the AristaVpn Android repository.
@@ -31,7 +31,6 @@ Cloudflare KV has a maximum value size, so an extremely large release manifest m
 - GitHub repository access to configure Actions secrets and a fine-grained GitHub token.
 - Telegram bot token from BotFather.
 - A Telegram channel where the bot is an administrator with permission to post.
-- Numeric Telegram user ID(s) for authorized administrator(s).
 
 ## 1. Create the KV namespace
 
@@ -47,7 +46,6 @@ Copy the returned namespace ID into `wrangler.toml`, replacing `REPLACE_WITH_KV_
 
 Edit `wrangler.toml`:
 
-- `ADMIN_IDS`: comma-separated numeric Telegram user IDs allowed to control the bot.
 - `GH_REPOSITORY`: repository containing this project; the default is `aristateam/AristaReleasePublisherBot`.
 - `RELEASES`: KV namespace ID created in step 1.
 
@@ -121,7 +119,7 @@ The bot must be an administrator in the destination channel with permission to p
 6. If a batch fails, fix the underlying issue and send `/publish` again. The saved cursor resumes from the first unsent batch.
 7. Send `/cancel` to discard a collection before publishing starts.
 
-Only users whose numeric Telegram IDs appear in `ADMIN_IDS` can operate the bot.
+All Telegram users who can reach the bot can operate it. Sessions are isolated by chat, so separate private chats do not share release lists.
 
 ## Cleanup and retry behavior
 
