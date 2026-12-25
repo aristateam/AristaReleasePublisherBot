@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: publish-\${{ github.event.client_payload.operation_id }}
+  group: publish-${{ github.event.client_payload.operation_id }}
   cancel-in-progress: false
 
 jobs:
@@ -16,13 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      ADMIN_ID: \${{ github.event.client_payload.admin_id }}
-      OPERATION_ID: \${{ github.event.client_payload.operation_id }}
-      WORKER_URL: \${{ secrets.WORKER_URL }}
-      INTERNAL_SECRET: \${{ secrets.INTERNAL_SECRET }}
-      BOT_TOKEN: \${{ secrets.BOT_TOKEN }}
-      CHANNEL_ID: \${{ secrets.CHANNEL_ID }}
-      GH_RELEASE_TOKEN: \${{ secrets.GH_RELEASE_TOKEN }}
+      ADMIN_ID: ${{ github.event.client_payload.admin_id }}
+      OPERATION_ID: ${{ github.event.client_payload.operation_id }}
+      WORKER_URL: ${{ secrets.WORKER_URL }}
+      INTERNAL_SECRET: ${{ secrets.INTERNAL_SECRET }}
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+      CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+      GH_RELEASE_TOKEN: ${{ secrets.GH_RELEASE_TOKEN || github.token }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
