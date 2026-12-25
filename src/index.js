@@ -244,9 +244,7 @@ function parseIncomingLinks(text) {
   for (const line of text.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed) continue;
-    const separator = trimmed.indexOf(" | ");
-    const rawUrl = (separator >= 0 ? trimmed.slice(0, separator) : trimmed).trim();
-    const caption = separator >= 0 ? trimmed.slice(separator + 3).trim() : "";
+    const rawUrl = trimmed;
     try {
       const url = new URL(rawUrl);
       if (url.protocol !== "https:" || url.hostname !== "github.com" ||
@@ -255,7 +253,7 @@ function parseIncomingLinks(text) {
       output.push({
         url: url.toString(),
         filename: safeFilename(filename),
-        caption: caption ? caption.slice(0, MAX_CAPTION_LENGTH) : defaultCaption(filename)
+        caption: defaultCaption(filename)
       });
     } catch {
       // Ignore non-URL lines.
@@ -269,15 +267,16 @@ function safeFilename(name) {
 }
 
 function defaultCaption(filename) {
-  const name = filename.replace(/\.apk$/i, "").replace(/[_-]+/g, " ").trim();
+  const version = filename.match(/(?:AristaVpn|AristaVPN)[_-]?v?(\\d+(?:\\.\\d+){1,3}(?:[-+][A-Za-z0-9.-]+)?)/i)?.[1];
   const arch = [
-    ["arm64-v8a", /arm64[-_]?v8a/i],
-    ["armeabi-v7a", /armeabi[-_]?v7a/i],
+    ["ARM64-v8a", /arm64[-_]?v8a/i],
+    ["ARM32", /armeabi[-_]?v7a/i],
     ["x86_64", /x86[-_]?64/i],
     ["x86", /(?:^|[-_])x86(?:[-_.]|$)/i],
-    ["universal", /universal/i]
+    ["Universal", /universal/i]
   ].find(([, pattern]) => pattern.test(filename));
-  return arch ? "AristaVPN — " + arch[0] : (name || "AristaVPN");
+  const versionLabel = version ? "AristaVpn " + version : "AristaVpn";
+  return versionLabel + (arch ? " | " + arch[0] : "");
 }
 
 async function sendMessage(env, chatId, text) {
