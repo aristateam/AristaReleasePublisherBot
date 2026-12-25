@@ -1,0 +1,36 @@
+name: Publish Release Files
+
+on:
+  repository_dispatch:
+    types: [publish-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-\${{ github.event.client_payload.operation_id }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      ADMIN_ID: \${{ github.event.client_payload.admin_id }}
+      OPERATION_ID: \${{ github.event.client_payload.operation_id }}
+      WORKER_URL: \${{ secrets.WORKER_URL }}
+      INTERNAL_SECRET: \${{ secrets.INTERNAL_SECRET }}
+      BOT_TOKEN: \${{ secrets.BOT_TOKEN }}
+      CHANNEL_ID: \${{ secrets.CHANNEL_ID }}
+      GH_RELEASE_TOKEN: \${{ secrets.GH_RELEASE_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install publisher dependencies
+        run: python -m pip install --disable-pip-version-check requests requests-toolbelt
+      - name: Download and publish release assets
+        run: python scripts/publish.py
