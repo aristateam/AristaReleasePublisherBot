@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars for local testing.
+BOT_TOKEN=123456:REPLACE_WITH_BOT_TOKEN
+INTERNAL_SECRET=REPLACE_WITH_LONG_RANDOM_SECRET
+WEBHOOK_SECRET=REPLACE_WITH_TELEGRAM_WEBHOOK_SECRET
+# Optional: needed only for private GitHub release assets or higher GitHub API rate limits.
+GITHUB_TOKEN=
