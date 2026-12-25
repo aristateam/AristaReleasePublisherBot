@@ -31,6 +31,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install publisher dependencies
-        run: python -m pip install --disable-pip-version-check requests requests-toolbelt
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Download and publish release assets
         run: python scripts/publish.py
