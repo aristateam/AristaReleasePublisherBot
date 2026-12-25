@@ -1,0 +1,15 @@
+name = "arista-release-publisher-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-25"
+
+[[kv_namespaces]]
+binding = "RELEASES"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# Replace with the deployed workers.dev URL, without a trailing slash.
+WORKER_URL = "https://arista-release-publisher-bot.YOUR_SUBDOMAIN.workers.dev"
+# Comma-separated numeric Telegram user IDs.
+ADMIN_IDS = "REPLACE_WITH_TELEGRAM_ADMIN_ID"
+# Numeric channel ID (for example -100...) or @public_channel_username.
+CHANNEL_ID = "REPLACE_WITH_CHANNEL_ID"
