@@ -270,10 +270,10 @@ function defaultCaption(filename) {
   const version = filename.match(/(?:AristaVpn|AristaVPN)[_-]?v?(\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.-]+)?)/i)?.[1];
   const arch = [
     ["ARM64-v8a", /arm64[-_]?v8a/i],
-    ["ARM32", /armeabi[-_]?v7a/i],
+    ["armeabi-v7a", /armeabi[-_]?v7a/i],
     ["x86_64", /x86[-_]?64/i],
     ["x86", /(?:^|[-_])x86(?:[-_.]|$)/i],
-    ["Universal", /universal/i]
+    ["universal", /universal/i]
   ].find(([, pattern]) => pattern.test(filename));
   const versionLabel = version ? "AristaVpn " + version : "AristaVpn";
   return versionLabel + (arch ? " | " + arch[0] : "");
