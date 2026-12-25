@@ -251,16 +251,28 @@ async function sendMessage(env, chatId, text) {
 }
 
 async function triggerProcessor(env, adminId, operationId) {
-  const endpoint = env.WORKER_URL.replace(/\/$/, "") + "/internal/process";
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "X-Internal-Secret": env.INTERNAL_SECRET
-    },
-    body: JSON.stringify({ adminId, operationId })
-  });
-  if (!response.ok) throw new Error("Processor trigger failed: HTTP " + response.status);
+  try {
+    const endpoint = env.WORKER_URL.replace(/\/$/, "") + "/internal/process";
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "X-Internal-Secret": env.INTERNAL_SECRET
+      },
+      body: JSON.stringify({ adminId, operationId })
+    });
+    if (!response.ok) throw new Error("Processor trigger failed: HTTP " + response.status);
+  } catch (error) {
+    const key = "release:" + adminId;
+    const session = await readSession(env, key);
+    if (session && session.operationId === operationId && session.status === "processing") {
+      session.status = "failed";
+      session.errors = session.errors || [];
+      session.errors.push({ at: new Date().toISOString(), cursor: session.cursor || 0, message: safeError(error) });
+      await saveSession(env, key, session);
+      await sendMessage(env, session.chatId, "شروع یا ادامه پردازش ناموفق بود. اطلاعات انتشار در KV حفظ شد. خطا: " + safeError(error));
+    }
+  }
 }
 
 async function processNextBatch(env, ctx, adminId, operationId) {
