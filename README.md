@@ -2,33 +2,40 @@
 
 Telegram bot for manually publishing GitHub Release APK assets to a Telegram channel.
 
-The bot runs as a Cloudflare Worker and stores temporary release-session data in Cloudflare KV. It does not publish on a schedule. Publishing starts only after an authorized administrator sends `/publish`.
+The bot uses **Cloudflare Worker + KV** for Telegram commands and temporary session state. **GitHub Actions** performs the long-running downloads and Telegram uploads. This avoids relying on Cloudflare Worker background execution for large files. No D1, Cloudflare Queues, or Workflows are used.
+
+Publishing is never scheduled or automatic: the authorized administrator must explicitly send `/publish` in Telegram.
 
 ## Features
 
-- Admin-only commands: `/newrelease`, `/publish`, `/cancel`, `/status`, `/help`.
-- Accepts any number of GitHub Release asset links across multiple Telegram messages.
+- Admin-only Telegram commands: `/newrelease`, `/publish`, `/cancel`, `/status`, `/help`.
+- Accepts any number of GitHub Release asset links across multiple messages; no application-level file-count cap is set.
 - One link per line. Use `URL | caption` to set an individual caption.
 - Generates a caption from the filename when no caption is supplied.
-- Sends documents in Telegram media groups of up to 10 files. A final single file is sent with `sendDocument`.
-- Streams file content through the Worker rather than buffering an entire group in memory.
-- Saves progress in KV. If a batch fails, unsent items and the cursor remain available for retry with `/publish`.
-- After successful completion, deletes the release session and temporary webhook de-duplication keys for that administrator.
-- Never deletes original GitHub Release assets or files already sent to Telegram.
+- Sends files as Telegram media groups of up to 10 documents. A final single file uses `sendDocument`.
+- Each file has its own caption.
+- KV stores the release list and current progress. If a batch fails, the unsent items remain available for retry with `/publish`.
+- After successful completion, the release session is deleted from KV.
+- Downloaded APKs are held in a temporary directory on the GitHub Actions runner. The directory is removed after each batch, and the hosted runner is discarded after the job.
+- Original GitHub Release assets and files already sent to Telegram are never deleted.
+
+## Platform limits
+
+Telegram Bot API currently permits uploads up to **50 MB per file**. This is a Telegram limit, not a limit on the number of links accepted by the bot.
+
+Cloudflare KV has a maximum value size, so an extremely large release manifest may eventually reach the storage provider's own limit. The bot does not impose a separate fixed number of files.
 
 ## Requirements
 
 - Cloudflare account with Workers and KV enabled.
+- GitHub repository access to configure Actions secrets and a fine-grained GitHub token.
 - Telegram bot token from BotFather.
-- A Telegram channel where the bot is an administrator with permission to post messages.
+- A Telegram channel where the bot is an administrator with permission to post.
 - Numeric Telegram user ID(s) for authorized administrator(s).
-- GitHub token only if release assets are private or GitHub requires authenticated access.
-
-Telegram Bot API currently permits uploads up to 50 MB per file. This is a Telegram platform limit, not a limit on the number of links accepted by this bot. Cloudflare Workers have a 128 MB isolate memory limit; the implementation streams file bodies to avoid buffering an entire group in memory.
 
 ## 1. Create the KV namespace
 
-Run:
+Run from the repository directory:
 
 ```bash
 npx wrangler kv namespace create RELEASES
@@ -36,50 +43,57 @@ npx wrangler kv namespace create RELEASES
 
 Copy the returned namespace ID into `wrangler.toml`, replacing `REPLACE_WITH_KV_NAMESPACE_ID`.
 
-For local development, create a preview namespace:
+## 2. Configure Cloudflare Worker
 
-```bash
-npx wrangler kv namespace create RELEASES --preview
-```
+Edit `wrangler.toml`:
 
-Add the returned preview ID as `preview_id` under the `[[kv_namespaces]]` block if using `wrangler dev`.
+- `ADMIN_IDS`: comma-separated numeric Telegram user IDs allowed to control the bot.
+- `GH_REPOSITORY`: repository containing this project; the default is `aristateam/AristaReleasePublisherBot`.
+- `RELEASES`: KV namespace ID created in step 1.
 
-## 2. Configure variables and secrets
-
-Edit `[vars]` in `wrangler.toml`:
-
-- `WORKER_URL`: deployed Worker URL, such as `https://arista-release-publisher-bot.<your-subdomain>.workers.dev`.
-- `ADMIN_IDS`: comma-separated numeric Telegram user IDs.
-- `CHANNEL_ID`: channel numeric ID (usually begins with `-100`) or public channel username such as `@arista_updates`.
-
-Set secrets; do not commit them:
+Create these Worker secrets:
 
 ```bash
 npx wrangler secret put BOT_TOKEN
-npx wrangler secret put INTERNAL_SECRET
 npx wrangler secret put WEBHOOK_SECRET
+npx wrangler secret put INTERNAL_SECRET
+npx wrangler secret put GH_DISPATCH_TOKEN
 ```
 
-Generate strong random values for `INTERNAL_SECRET` and `WEBHOOK_SECRET`. Telegram webhook secret tokens may contain letters, digits, underscores, and hyphens.
+Secret purposes:
+
+- `BOT_TOKEN`: Telegram bot token; used by the Worker for administrator replies.
+- `WEBHOOK_SECRET`: long random secret used to authenticate Telegram webhook requests. Use only letters, digits, underscores, and hyphens.
+- `INTERNAL_SECRET`: long random secret shared between the Worker and GitHub Actions to protect internal session/progress endpoints.
+- `GH_DISPATCH_TOKEN`: fine-grained GitHub token with **Contents: read and write** permission for this repository. It is used only to dispatch the publish workflow.
+
+Do not commit real secrets to Git.
+
+## 3. Configure GitHub Actions secrets
+
+In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+| Secret | Value |
+|---|---|
+| `BOT_TOKEN` | Same Telegram bot token |
+| `CHANNEL_ID` | Numeric channel ID (usually starts with `-100`) or public channel username such as `@arista_updates` |
+| `WORKER_URL` | Deployed Worker base URL, without `/telegram` |
+| `INTERNAL_SECRET` | Exactly the same value configured in Cloudflare Worker |
 
 Optional:
 
-```bash
-npx wrangler secret put GITHUB_TOKEN
-```
+- `GH_RELEASE_TOKEN`: GitHub token with read access to a different private repository hosting the Release assets. If the assets are in this repository, the workflow uses its built-in read-only `GITHUB_TOKEN`.
 
-Never put real tokens in `wrangler.toml`, `.dev.vars.example`, or source code.
-
-## 3. Deploy
+## 4. Deploy the Worker
 
 ```bash
-npm install --save-dev wrangler
-npx wrangler deploy
+npm install
+npm run deploy
 ```
 
-Opening the Worker root URL should return JSON with `"ok":true`.
+The deployed Worker root URL should return JSON with `"ok":true`.
 
-## 4. Register the Telegram webhook
+## 5. Register Telegram webhook
 
 Set the webhook URL to `https://YOUR_WORKER_DOMAIN/telegram`:
 
@@ -97,23 +111,28 @@ curl "https://api.telegram.org/bot$BOT_TOKEN/getWebhookInfo"
 
 The bot must be an administrator in the destination channel with permission to post.
 
-## 5. Use the bot
+## 6. Use the bot
 
 1. Send `/newrelease`.
-2. Send GitHub Release asset URLs. You can send multiple URLs in one message, one URL per line.
+2. Send GitHub Release asset URLs. You can send multiple URLs in one message, one URL per line, or send them in separate messages.
 3. For an individual caption, use `URL | Your caption`.
 4. Send `/status` to review the collected list and progress.
-5. Send `/publish` to start publishing.
-6. If a batch fails, fix the underlying issue and send `/publish` again. Previously completed batches are not intentionally sent again.
+5. Send `/publish` to start publishing. This triggers the GitHub Actions workflow.
+6. If a batch fails, fix the underlying issue and send `/publish` again. The saved cursor resumes from the first unsent batch.
 7. Send `/cancel` to discard a collection before publishing starts.
 
 Only users whose numeric Telegram IDs appear in `ADMIN_IDS` can operate the bot.
 
-## Cleanup and retention
+## Cleanup and retry behavior
 
-The release session is stored in KV with a 24-hour safety TTL. After all files are confirmed sent, the bot deletes the session and temporary update de-duplication keys for that administrator. If publishing fails, the session is retained so unsent files can be retried. The TTL prevents abandoned sessions from remaining indefinitely.
+- KV session data is stored with a 24-hour safety TTL.
+- After every batch, the workflow saves its progress in KV.
+- After all files are confirmed sent, the Worker deletes the release session from KV.
+- If a batch fails, the Worker retains the session and progress for retry.
+- The Python publisher uses a temporary directory for each batch; it is deleted automatically after upload or failure. GitHub-hosted runners are ephemeral and discarded after the job.
+- The bot never deletes source files from GitHub or messages/files already published to Telegram.
 
-The bot never deletes source files from GitHub or messages/files already published to Telegram.
+As with any remote upload, if Telegram accepts a media group but the connection fails before the response is received, the remote result can be ambiguous. Check the channel before retrying in that rare case to avoid a duplicate group.
 
 ## Supported links and captions
 
@@ -123,6 +142,6 @@ Default captions are derived from filenames. Common Android architectures are re
 
 ## Security
 
-- Keep `.dev.vars`, `.env`, and real secrets out of Git.
+- Keep `.dev.vars`, `.env`, and all real secrets out of Git.
 - Rotate any token immediately if it is ever committed or shared.
 - Keep the repository private if you prefer to keep implementation details private.
