@@ -112,7 +112,6 @@ async function sendMediaBatch(env, files) {
     type: "document",
     media: "attach://file" + index,
     caption: (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH),
-    parse_mode: "HTML",
     disable_content_type_detection: true
   }));
 
@@ -297,7 +296,6 @@ async function sendDocument(env, file, blob) {
   const form = new FormData();
   form.set("chat_id", String(env.CHANNEL_ID));
   form.set("caption", (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH));
-  form.set("parse_mode", "HTML");
   form.set("document", blob, file.filename);
 
   const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/sendDocument", {
