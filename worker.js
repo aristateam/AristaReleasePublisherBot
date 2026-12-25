@@ -64,9 +64,7 @@ async function publishFiles(env, replyChatId, files) {
   let sent = 0;
   const failures = [];
   let batch = [];
-  let batchBytes = 0;
   const MAX_BATCH_FILES = 10;
-  const MAX_BATCH_BYTES = 60 * 1024 * 1024;
 
   await sendMessage(env, replyChatId,
     "دریافت شد. انتشار " + files.length + " فایل در کانال شروع شد.");
@@ -81,18 +79,15 @@ async function publishFiles(env, replyChatId, files) {
       for (const item of batch) failures.push(item.file.filename + ": " + reason);
     }
     batch = [];
-    batchBytes = 0;
   }
 
   for (const file of files) {
     try {
       const blob = await downloadGitHubAsset(file.url);
-      if (batch.length &&
-          (batch.length >= MAX_BATCH_FILES || batchBytes + blob.size > MAX_BATCH_BYTES)) {
+      if (batch.length >= MAX_BATCH_FILES) {
         await flushBatch();
       }
       batch.push({ file, blob });
-      batchBytes += blob.size;
     } catch (error) {
       failures.push(file.filename + ": " + safeError(error));
     }
