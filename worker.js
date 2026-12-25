@@ -1,5 +1,4 @@
 const TELEGRAM_API = "https://api.telegram.org";
-const MAX_FILE_SIZE = 50 * 1024 * 1024;
 const MAX_CAPTION_LENGTH = 1024;
 const ALLOWED_ASSET_HOSTS = new Set([
   "github.com",
@@ -109,7 +108,6 @@ async function publishFiles(env, replyChatId, files) {
   ];
   if (failures.length) {
     lines.push("خطاها:");
-    lines.push(...failures.slice(0, 10));
   }
   await sendMessage(env, replyChatId, lines.join("\n"));
 }
@@ -216,9 +214,6 @@ async function downloadGitHubAsset(assetUrl) {
     throw new Error("GitHub redirected to an untrusted host");
   }
 
-  const declaredSize = Number(response.headers.get("content-length") || 0);
-  if (declaredSize > MAX_FILE_SIZE) {
-    throw new Error("File exceeds Telegram's 50 MB bot upload limit");
   }
 
   const contentType = response.headers.get("content-type") || "";
@@ -228,8 +223,6 @@ async function downloadGitHubAsset(assetUrl) {
 
   const buffer = await response.arrayBuffer();
   if (buffer.byteLength === 0) throw new Error("Downloaded file is empty");
-  if (buffer.byteLength > MAX_FILE_SIZE) {
-    throw new Error("File exceeds Telegram's 50 MB bot upload limit");
   }
 
   return new Blob([buffer], {
@@ -324,7 +317,6 @@ function helpText() {
     "اگر کپشن ننویسی، کپشن از نسخه و معماری نام فایل ساخته می‌شود.",
     "پس از ارسال فایل‌ها، امضای کانال و لینک گیتهاب پروژه اضافه می‌شود.",
     "",
-    "حداکثر حجم هر فایل: ۵۰ مگابایت."
   ].join("\n");
 }
 
