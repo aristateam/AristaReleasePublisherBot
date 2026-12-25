@@ -9,7 +9,6 @@ const ALLOWED_ASSET_HOSTS = new Set([
   "raw.githubusercontent.com"
 ]);
 
-// Cloudflare Service Worker syntax (classic script), not ES Module syntax.
 addEventListener("fetch", event => {
   const env = {
     BOT_TOKEN: typeof BOT_TOKEN !== "undefined" ? BOT_TOKEN : "",
@@ -41,7 +40,7 @@ async function handleFetch(request, env, ctx) {
     return json({ ok: true });
   }
 
-  const command = text.split(/\\s+/, 1)[0].split("@")[0].toLowerCase();
+  const command = text.split(/\s+/, 1)[0].split("@")[0].toLowerCase();
   if (command === "/start" || command === "/help") {
     ctx.waitUntil(sendMessage(env, message.chat.id, helpText()));
     return json({ ok: true });
@@ -101,7 +100,7 @@ async function publishFiles(env, replyChatId, files) {
 
   const lines = ["نتیجه انتشار", "ارسال موفق: " + sent + " از " + files.length];
   if (failures.length) lines.push("خطاها:", ...failures);
-  await sendMessage(env, replyChatId, lines.join("\\n"));
+  await sendMessage(env, replyChatId, lines.join("\n"));
 }
 
 async function sendMediaBatch(env, items) {
@@ -109,7 +108,8 @@ async function sendMediaBatch(env, items) {
     const { file, blob } = items[0];
     const form = new FormData();
     form.set("chat_id", String(env.CHANNEL_ID));
-    form.set("caption", (file.caption + "\\n======").slice(0, MAX_CAPTION_LENGTH));
+    form.set("caption", (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH));
+    form.set("parse_mode", "HTML");
     form.set("document", blob, file.filename);
     const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/sendDocument", { method: "POST", body: form });
     const result = await response.json().catch(() => null);
@@ -120,7 +120,8 @@ async function sendMediaBatch(env, items) {
   const media = items.map(({ file }, index) => ({
     type: "document",
     media: "attach://file" + index,
-    caption: (file.caption + "\\n======").slice(0, MAX_CAPTION_LENGTH)
+    caption: (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH),
+    parse_mode: "HTML"
   }));
   const form = new FormData();
   form.set("chat_id", String(env.CHANNEL_ID));
@@ -137,10 +138,10 @@ async function sendMediaBatch(env, items) {
 function parseLinks(text) {
   const files = [];
   const seen = new Set();
-  for (const line of text.split(/\\r?\\n/)) {
+  for (const line of text.split(/\r?\n/)) {
     const value = line.trim();
     if (!value) continue;
-    const match = value.match(/(https:\\/\\/[^\\s<>|]+)/i);
+    const match = value.match(/(https:\/\/[^\s<>|]+)/i);
     if (!match) continue;
     const rawUrl = match[1].replace(/[),.!?]+$/, "");
     let url;
@@ -151,7 +152,7 @@ function parseLinks(text) {
     const filename = safeFilename(decodeURIComponent(url.pathname.split("/").pop() || "download.apk"));
     if (!filename.toLowerCase().endsWith(".apk")) continue;
     seen.add(normalized);
-    const customCaption = value.slice(match.index + match[0].length).replace(/^\\s*\\|\\s*/, "").trim();
+    const customCaption = value.slice(match.index + match[0].length).replace(/^\s*\|\s*/, "").trim();
     files.push({ url: normalized, filename, caption: (customCaption || defaultCaption(filename)).slice(0, MAX_CAPTION_LENGTH - 10) });
   }
   return files;
@@ -182,7 +183,7 @@ async function sendFooter(env) {
     "<blockquote>@aristapanel</blockquote>",
     "======",
     '<blockquote><a href="https://github.com/aristateam/AristaVpn_Android">گیتهاب پروژه</a></blockquote>'
-  ].join("\\n");
+  ].join("\n");
   const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -203,7 +204,7 @@ async function sendMessage(env, chatId, text) {
 }
 
 function defaultCaption(filename) {
-  const version = filename.match(/(?:AristaVpn|AristaVPN)[_-]?v?(\\d+(?:\\.\\d+){1,3}(?:[-+][A-Za-z0-9.-]+)?)/i)?.[1];
+  const version = filename.match(/(?:AristaVpn|AristaVPN)[_-]?v?(\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.-]+)?)/i)?.[1];
   const architectures = [
     ["ARM64-v8a", /arm64[-_]?v8a/i],
     ["armeabi-v7a", /armeabi[-_]?v7a/i],
@@ -216,7 +217,7 @@ function defaultCaption(filename) {
 }
 
 function safeFilename(name) {
-  return String(name).replace(/[\\\\/\\r\\n"]/g, "_").slice(0, 180) || "download.apk";
+  return String(name).replace(/[\\/\r\n"]/g, "_").slice(0, 180) || "download.apk";
 }
 function safeError(error) {
   return String(error?.message || error || "Unknown error").slice(0, 300);
@@ -233,7 +234,7 @@ function helpText() {
     "",
     "اگر کپشن ننویسی، کپشن از نسخه و معماری نام فایل ساخته می‌شود.",
     "پس از ارسال فایل‌ها، امضای کانال و لینک گیتهاب پروژه اضافه می‌شود."
-  ].join("\\n");
+  ].join("\n");
 }
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
