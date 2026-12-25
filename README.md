@@ -10,8 +10,8 @@ Publishing is never scheduled or automatic: the authorized administrator must ex
 
 - Admin-only Telegram commands: `/newrelease`, `/publish`, `/cancel`, `/status`, `/help`.
 - Accepts any number of GitHub Release asset links across multiple messages; no application-level file-count cap is set.
-- One link per line. Use `URL | caption` to set an individual caption.
-- Generates a caption from the filename when no caption is supplied.
+- One link per line; each APK receives an automatic caption containing only its AristaVpn version and architecture (for example, `AristaVpn 2.0 | ARM64-v8a`).
+- Every file caption ends with `======`. After the final file, the bot posts a footer containing `@aristapanel` and a blockquoted, clickable `گیتهاب پروژه` link to the AristaVpn Android repository.
 - Sends files as Telegram media groups of up to 10 documents. A final single file uses `sendDocument`.
 - Each file has its own caption.
 - KV stores the release list and current progress. If a batch fails, the unsent items remain available for retry with `/publish`.
@@ -115,7 +115,7 @@ The bot must be an administrator in the destination channel with permission to p
 
 1. Send `/newrelease`.
 2. Send GitHub Release asset URLs. You can send multiple URLs in one message, one URL per line, or send them in separate messages.
-3. For an individual caption, use `URL | Your caption`.
+3. Captions are generated automatically from each APK filename; include the version and architecture in the filename.
 4. Send `/status` to review the collected list and progress.
 5. Send `/publish` to start publishing. This triggers the GitHub Actions workflow.
 6. If a batch fails, fix the underlying issue and send `/publish` again. The saved cursor resumes from the first unsent batch.
