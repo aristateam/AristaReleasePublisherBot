@@ -111,7 +111,7 @@ async function sendMediaBatch(env, files) {
   const media = files.map((file, index) => ({
     type: "document",
     media: "attach://file" + index,
-    caption: (file.caption + "\\n======").slice(0, MAX_CAPTION_LENGTH),
+    caption: (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH),
     parse_mode: "HTML",
     disable_content_type_detection: true
   }));
@@ -119,9 +119,9 @@ async function sendMediaBatch(env, files) {
   const encoder = new TextEncoder();
   async function* multipart() {
     const field = (name, value) =>
-      "--" + boundary + "\\r\\n" +
+      "--" + boundary + "\r\n" +
       'Content-Disposition: form-data; name="' + name + '"' +
-      "\\r\\n\\r\\n" + value + "\\r\\n";
+      "\r\n\r\n" + value + "\r\n";
 
     yield encoder.encode(field("chat_id", String(env.CHANNEL_ID)));
     yield encoder.encode(field("media", JSON.stringify(media)));
@@ -130,11 +130,11 @@ async function sendMediaBatch(env, files) {
       const file = files[index];
       const response = await fetchGitHubAssetResponse(file.url);
       const header =
-        "--" + boundary + "\\r\\n" +
+        "--" + boundary + "\r\n" +
         'Content-Disposition: form-data; name="file' + index +
-        '"; filename="' + file.filename.replace(/["\\\\\\r\\n]/g, "_") + '"' +
-        "\\r\\nContent-Type: application/vnd.android.package-archive" +
-        "\\r\\n\\r\\n";
+        '"; filename="' + file.filename.replace(/["\\\\\r\n]/g, "_") + '"' +
+        "\r\nContent-Type: application/vnd.android.package-archive" +
+        "\r\n\r\n";
       yield encoder.encode(header);
 
       if (!response.body) throw new Error("GitHub returned an empty response body");
@@ -148,10 +148,10 @@ async function sendMediaBatch(env, files) {
       } finally {
         reader.releaseLock();
       }
-      yield encoder.encode("\\r\\n");
+      yield encoder.encode("\r\n");
     }
 
-    yield encoder.encode("--" + boundary + "--\\r\\n");
+    yield encoder.encode("--" + boundary + "--\r\n");
   }
 
   const iterator = multipart();
