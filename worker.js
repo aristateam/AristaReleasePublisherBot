@@ -63,41 +63,29 @@ export default {
 async function publishFiles(env, replyChatId, files) {
   let sent = 0;
   const failures = [];
-  let batch = [];
-  let batchBytes = 0;
   const MAX_BATCH_FILES = 10;
 
   await sendMessage(env, replyChatId,
     "دریافت شد. انتشار " + files.length + " فایل در کانال شروع شد.");
 
-  async function flushBatch() {
-    if (!batch.length) return;
+  for (let offset = 0; offset < files.length; offset += MAX_BATCH_FILES) {
+    const group = files.slice(offset, offset + MAX_BATCH_FILES);
     try {
-      await sendMediaBatch(env, batch);
-      sent += batch.length;
+      if (group.length === 1) {
+        const file = group[0];
+        const blob = await downloadGitHubAsset(file.url);
+        await sendDocument(env, file, blob);
+      } else {
+        await sendMediaBatch(env, group);
+      }
+      sent += group.length;
     } catch (error) {
-      for (const item of batch) {
-        failures.push(item.file.filename + ": " + safeError(error));
+      const reason = safeError(error);
+      for (const file of group) {
+        failures.push(file.filename + ": " + reason);
       }
     }
-    batch = [];
-    batchBytes = 0;
   }
-
-  for (const file of files) {
-    try {
-      const blob = await downloadGitHubAsset(file.url);
-      if (batch.length >= MAX_BATCH_FILES) {
-        await flushBatch();
-      }
-      batch.push({ file, blob });
-      batchBytes += blob.size;
-    } catch (error) {
-      failures.push(file.filename + ": " + safeError(error));
-    }
-  }
-
-  await flushBatch();
 
   if (sent > 0) {
     try {
@@ -118,49 +106,111 @@ async function publishFiles(env, replyChatId, files) {
   await sendMessage(env, replyChatId, lines.join("\n"));
 }
 
-async function sendMediaBatch(env, items) {
-  if (items.length === 1) {
-    const { file, blob } = items[0];
-    const form = new FormData();
-    form.set("chat_id", String(env.CHANNEL_ID));
-    form.set("caption", (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH));
-    form.set("parse_mode", "HTML");
-    form.set("document", blob, file.filename);
-
-    const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/sendDocument", {
-      method: "POST",
-      body: form
-    });
-    const result = await response.json();
-    if (!response.ok || !result.ok) {
-      throw new Error(result.description || "Telegram sendDocument failed");
-    }
-    return;
-  }
-
-  const media = items.map(({ file }, index) => ({
+async function sendMediaBatch(env, files) {
+  const boundary = "----AristaTelegram" + crypto.randomUUID().replace(/-/g, "");
+  const media = files.map((file, index) => ({
     type: "document",
     media: "attach://file" + index,
     caption: (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH),
-    parse_mode: "HTML"
+    parse_mode: "HTML",
+    disable_content_type_detection: true
   }));
 
-  const form = new FormData();
-  form.set("chat_id", String(env.CHANNEL_ID));
-  form.set("media", JSON.stringify(media));
+  const encoder = new TextEncoder();
+  async function* multipart() {
+    const field = (name, value) =>
+      "--" + boundary + "\r\n" +
+      'Content-Disposition: form-data; name="' + name + '"' +
+      "\r\n\r\n" + value + "\r\n";
 
-  items.forEach(({ file, blob }, index) => {
-    form.set("file" + index, blob, file.filename);
+    yield encoder.encode(field("chat_id", String(env.CHANNEL_ID)));
+    yield encoder.encode(field("media", JSON.stringify(media)));
+
+    for (let index = 0; index < files.length; index++) {
+      const file = files[index];
+      const response = await fetchGitHubAssetResponse(file.url);
+      const header =
+        "--" + boundary + "\r\n" +
+        'Content-Disposition: form-data; name="file' + index +
+        '"; filename="' + file.filename.replace(/["\\\\\r\n]/g, "_") + '"' +
+        "\r\nContent-Type: application/vnd.android.package-archive" +
+        "\r\n\r\n";
+      yield encoder.encode(header);
+
+      if (!response.body) throw new Error("GitHub returned an empty response body");
+      const reader = response.body.getReader();
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          yield value;
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      yield encoder.encode("\r\n");
+    }
+
+    yield encoder.encode("--" + boundary + "--\r\n");
+  }
+
+  const iterator = multipart();
+  const body = new ReadableStream({
+    async pull(controller) {
+      try {
+        const part = await iterator.next();
+        if (part.done) controller.close();
+        else controller.enqueue(part.value);
+      } catch (error) {
+        controller.error(error);
+      }
+    },
+    async cancel() {
+      if (iterator.return) await iterator.return();
+    }
   });
 
   const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/sendMediaGroup", {
     method: "POST",
-    body: form
+    headers: {
+      "Content-Type": "multipart/form-data; boundary=" + boundary
+    },
+    body
   });
-  const result = await response.json();
-  if (!response.ok || !result.ok) {
-    throw new Error(result.description || "Telegram sendMediaGroup failed");
+
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.ok) {
+    throw new Error(result?.description || "Telegram sendMediaGroup failed (HTTP " + response.status + ")");
   }
+}
+
+async function fetchGitHubAssetResponse(assetUrl) {
+  const response = await fetch(assetUrl, {
+    method: "GET",
+    redirect: "follow",
+    headers: { "Accept": "application/octet-stream" }
+  });
+
+  if (!response.ok) {
+    throw new Error("GitHub download failed: HTTP " + response.status);
+  }
+
+  const finalUrl = new URL(response.url);
+  if (finalUrl.protocol !== "https:" || !ALLOWED_ASSET_HOSTS.has(finalUrl.hostname)) {
+    throw new Error("GitHub redirected to an untrusted host");
+  }
+
+  const declaredSize = Number(response.headers.get("content-length") || 0);
+  if (declaredSize > MAX_FILE_SIZE) {
+    throw new Error("File exceeds Telegram's 50 MB bot upload limit");
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("text/html")) {
+    throw new Error("GitHub returned a web page instead of the APK file");
+  }
+
+  return response;
 }
 
 function parseLinks(text) {
