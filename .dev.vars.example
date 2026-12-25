@@ -1,3 +1,0 @@
-# Copy this file to .dev.vars for local Worker development.
-BOT_TOKEN=123456:REPLACE_WITH_BOT_TOKEN
-GH_DISPATCH_TOKEN=REPLACE_WITH_FINE_GRAINED_GITHUB_TOKEN
