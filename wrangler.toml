@@ -4,7 +4,7 @@ compatibility_date = "2026-12-25"
 
 [[kv_namespaces]]
 binding = "RELEASES"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "b455ad20d2e246fead071de1b686729d"
 
 [vars]
 # Comma-separated numeric Telegram user IDs allowed to control the bot.
