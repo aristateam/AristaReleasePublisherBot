@@ -103,25 +103,28 @@ def telegram_upload(files, paths):
         finally:
             handle.close()
     else:
-        media = []
-        fields = {"chat_id": str(channel_id)}
+        media = [
+            {
+                "type": "document",
+                "media": f"attach://file{index}",
+                "caption": file_info.get("caption", "")[:1024],
+            }
+            for index, file_info in enumerate(files)
+        ]
+        fields = {
+            "chat_id": str(channel_id),
+            "media": json.dumps(media, ensure_ascii=False),
+        }
         opened = []
         try:
             for index, (file_info, path) in enumerate(zip(files, paths)):
-                attach_name = f"file{index}"
-                media.append({
-                    "type": "document",
-                    "media": f"attach://{attach_name}",
-                    "caption": file_info.get("caption", "")[:1024],
-                })
                 handle = path.open("rb")
                 opened.append(handle)
-                fields[attach_name] = (
+                fields[f"file{index}"] = (
                     file_info["filename"],
                     handle,
                     "application/vnd.android.package-archive",
                 )
-            fields["media"] = json.dumps(media, ensure_ascii=False)
             encoder = MultipartEncoder(fields=fields)
             response = requests.post(
                 f"{TELEGRAM_API}/bot{token}/sendMediaGroup",
