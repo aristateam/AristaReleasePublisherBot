@@ -19,7 +19,6 @@ jobs:
       ADMIN_ID: ${{ github.event.client_payload.admin_id }}
       OPERATION_ID: ${{ github.event.client_payload.operation_id }}
       WORKER_URL: ${{ secrets.WORKER_URL }}
-      INTERNAL_SECRET: ${{ secrets.INTERNAL_SECRET }}
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
       GH_RELEASE_TOKEN: ${{ secrets.GH_RELEASE_TOKEN || github.token }}
