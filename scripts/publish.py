@@ -29,11 +29,10 @@ def required_env(name):
 
 def internal_request(path, payload):
     base = required_env("WORKER_URL").rstrip("/")
-    secret = required_env("INTERNAL_SECRET")
     response = requests.post(
         base + path,
         json=payload,
-        headers={"X-Internal-Secret": secret},
+        headers={"X-Bot-Token": required_env("BOT_TOKEN")},
         timeout=(20, 60),
     )
     response.raise_for_status()
