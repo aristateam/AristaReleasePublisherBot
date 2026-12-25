@@ -41,6 +41,10 @@ export default {
 
     const command = text.split(/\s+/, 1)[0].split("@")[0].toLowerCase();
     const sessionKey = "release:" + adminId;
+    const seenSession = await readSession(env, sessionKey);
+    if (update.update_id !== undefined && seenSession?.lastUpdateId === update.update_id) {
+      return json({ ok: true, duplicate: true });
+    }
 
     try {
       if (command === "/start" || command === "/help") {
@@ -53,6 +57,7 @@ export default {
           const session = {
             operationId: crypto.randomUUID(),
             status: "collecting",
+            lastUpdateId: update.update_id,
             files: [],
             cursor: 0,
             createdAt: new Date().toISOString(),
@@ -84,6 +89,7 @@ export default {
           await sendMessage(env, message.chat.id, "این انتشار در حال اجراست.");
         } else {
           current.status = "processing";
+          current.lastUpdateId = update.update_id;
           current.startedAt = new Date().toISOString();
           current.errors = [];
           await saveSession(env, sessionKey, current);
@@ -117,6 +123,7 @@ export default {
               return true;
             });
             current.files.push(...fresh);
+            current.lastUpdateId = update.update_id;
             await saveSession(env, sessionKey, current);
             await sendMessage(env, message.chat.id,
               fresh.length + " لینک جدید ثبت شد. مجموع فایل‌ها: " + current.files.length +
