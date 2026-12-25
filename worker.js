@@ -126,6 +126,7 @@ function parseLinks(text) {
     seen.add(normalized);
 
     const filename = safeFilename(decodeURIComponent(url.pathname.split("/").pop() || "download.apk"));
+    if (!filename.toLowerCase().endsWith(".apk")) continue;
     const customCaption = value.slice(match.index + match[0].length).replace(/^\s*\|\s*/, "").trim();
 
     files.push({
