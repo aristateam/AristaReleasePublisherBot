@@ -63,19 +63,43 @@ export default {
 async function publishFiles(env, replyChatId, files) {
   let sent = 0;
   const failures = [];
+  let batch = [];
+  let batchBytes = 0;
+  const MAX_BATCH_FILES = 10;
+  const MAX_BATCH_BYTES = 60 * 1024 * 1024;
 
   await sendMessage(env, replyChatId,
     "دریافت شد. انتشار " + files.length + " فایل در کانال شروع شد.");
 
+  async function flushBatch() {
+    if (!batch.length) return;
+    try {
+      await sendMediaBatch(env, batch);
+      sent += batch.length;
+    } catch (error) {
+      for (const item of batch) {
+        failures.push(item.file.filename + ": " + safeError(error));
+      }
+    }
+    batch = [];
+    batchBytes = 0;
+  }
+
   for (const file of files) {
     try {
-      const downloaded = await downloadGitHubAsset(file.url);
-      await sendDocument(env, file, downloaded);
-      sent++;
+      const blob = await downloadGitHubAsset(file.url);
+      if (batch.length &&
+          (batch.length >= MAX_BATCH_FILES || batchBytes + blob.size > MAX_BATCH_BYTES)) {
+        await flushBatch();
+      }
+      batch.push({ file, blob });
+      batchBytes += blob.size;
     } catch (error) {
       failures.push(file.filename + ": " + safeError(error));
     }
   }
+
+  await flushBatch();
 
   if (sent > 0) {
     try {
@@ -94,6 +118,51 @@ async function publishFiles(env, replyChatId, files) {
     lines.push(...failures.slice(0, 10));
   }
   await sendMessage(env, replyChatId, lines.join("\n"));
+}
+
+async function sendMediaBatch(env, items) {
+  if (items.length === 1) {
+    const { file, blob } = items[0];
+    const form = new FormData();
+    form.set("chat_id", String(env.CHANNEL_ID));
+    form.set("caption", (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH));
+    form.set("parse_mode", "HTML");
+    form.set("document", blob, file.filename);
+
+    const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/sendDocument", {
+      method: "POST",
+      body: form
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) {
+      throw new Error(result.description || "Telegram sendDocument failed");
+    }
+    return;
+  }
+
+  const media = items.map(({ file }, index) => ({
+    type: "document",
+    media: "attach://file" + index,
+    caption: (file.caption + "\n======").slice(0, MAX_CAPTION_LENGTH),
+    parse_mode: "HTML"
+  }));
+
+  const form = new FormData();
+  form.set("chat_id", String(env.CHANNEL_ID));
+  form.set("media", JSON.stringify(media));
+
+  items.forEach(({ file, blob }, index) => {
+    form.set("file" + index, blob, file.filename);
+  });
+
+  const response = await fetch(TELEGRAM_API + "/bot" + env.BOT_TOKEN + "/sendMediaGroup", {
+    method: "POST",
+    body: form
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) {
+    throw new Error(result.description || "Telegram sendMediaGroup failed");
+  }
 }
 
 function parseLinks(text) {
