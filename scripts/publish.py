@@ -86,7 +86,8 @@ def telegram_upload(files, paths):
         try:
             fields = {
                 "chat_id": str(channel_id),
-                "caption": files[0].get("caption", "")[:1024],
+                "caption": (files[0].get("caption", "") + "\n======")[:1024],
+                "parse_mode": "HTML",
                 "document": (
                     files[0]["filename"],
                     handle,
@@ -107,7 +108,8 @@ def telegram_upload(files, paths):
             {
                 "type": "document",
                 "media": f"attach://file{index}",
-                "caption": file_info.get("caption", "")[:1024],
+                "caption": (file_info.get("caption", "") + "\n======")[:1024],
+                "parse_mode": "HTML",
             }
             for index, file_info in enumerate(files)
         ]
@@ -143,6 +145,32 @@ def telegram_upload(files, paths):
     return result
 
 
+
+def telegram_send_footer():
+    token = required_env("BOT_TOKEN")
+    channel_id = required_env("CHANNEL_ID")
+    text = (
+        "<blockquote>@aristapanel</blockquote>\n"
+        "======\n"
+        '<blockquote><a href="https://github.com/aristateam/AristaVpn_Android">گیتهاب پروژه</a></blockquote>'
+    )
+    response = requests.post(
+        f"{TELEGRAM_API}/bot{token}/sendMessage",
+        json={
+            "chat_id": str(channel_id),
+            "text": text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        },
+        timeout=(30, 60),
+    )
+    response.raise_for_status()
+    result = response.json()
+    if not result.get("ok"):
+        raise RuntimeError("Telegram footer error: " + str(result.get("description", "unknown error")))
+    return result
+
+
 def main():
     admin_id = required_env("ADMIN_ID")
     operation_id = required_env("OPERATION_ID")
@@ -171,6 +199,7 @@ def main():
         internal_request("/internal/progress", {**payload, "cursor": cursor})
         print(f"Published batch successfully. Progress: {cursor}/{len(files)}")
 
+    telegram_send_footer()
     internal_request("/internal/complete", payload)
     print("Release publication completed; temporary KV session was deleted.")
 
