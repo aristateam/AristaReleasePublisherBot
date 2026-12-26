@@ -1039,7 +1039,7 @@ async function processTextCommand(chatId, userId, text) {
       await sendMessage(chatId, missingText);
       return true;
     }
-    const count = parsed.count || 'ALL';
+    const count = parsed.protocol || 'ALL';
     const result = await resolveProtocolSubscription(parsed.format, parsed.source, parsed.protocol, count);
     if (!result || !result.link) {
       await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
@@ -1122,22 +1122,23 @@ async function processTextCommand(chatId, userId, text) {
 
   if (state.state === "waiting_source") {
     if (!["telegram", "github", "combined"].includes(cmd)) {
-      await sendMessage(chatId, "❌ لطفاً یکی از گزینه‌های زیر را وارد کنید:\n📡 Telegram\n🐙 GitHub\n⚡ Combined");
+      await sendMessage(chatId, "❌ لطفاً یکی از گزینه‌های Telegram، GitHub یا Combined را وارد کنید.");
       return true;
     }
-    setUserState(userId, "waiting_count", { format: state.format, source: cmd });
-    await sendMessage(chatId, "🔢 تعداد کانفیگ‌های مورد نظر را انتخاب کنید:\n50 100 150 200 250 300 400 500 ALL");
+    setUserState(userId, "waiting_subscription_protocol", { format: state.format, source: cmd });
+    await sendMessage(chatId, "🧩 پروتکل مورد نظر را انتخاب کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA2");
     return true;
   }
 
-  if (state.state === "waiting_count") {
-    if (!COUNTS.includes(cmd.toUpperCase())) {
-      await sendMessage(chatId, "❌ لطفاً یکی از مقادیر زیر را وارد کنید:\n50 100 150 200 250 300 400 500 ALL");
+  if (state.state === "waiting_subscription_protocol") {
+    const protocol = cmd.toLowerCase();
+    if (!isValidProtocol(protocol)) {
+      await sendMessage(chatId, "❌ یکی از پروتکل‌های ALL، VLESS، VMESS، TROJAN، SS یا HYSTERIA2 را وارد کنید.");
       return true;
     }
-    const link = getLink(state.format, state.source, cmd.toUpperCase());
+    const link = getLink(state.format, state.source, protocol);
     if (!link) {
-      await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
+      await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد.", mainMenu());
       clearUserState(userId);
       return true;
     }
