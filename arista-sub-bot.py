@@ -259,21 +259,19 @@ function normalizeText(text) {
 
 function detectIntent(text) {
   const normalized = normalizeText(text);
+  if (normalized.includes("smartconfigmixer") || normalized.includes("smart config mixer") || normalized.includes("میکس هوشمند")) return "smart_mixer";
+  if (normalized.includes("optimizeconfigs") || normalized.includes("optimize configs") || normalized.includes("بهینه سازی کانفیگ") || normalized.includes("بهینهسازی کانفیگ")) return "optimize_configs";
   for (const [protocol, keywords] of PROTOCOL_MAP) {
     for (const keyword of keywords) {
-      if (normalized.includes(keyword)) {
-        return 'protocol_subscription';
-      }
+      if (normalized.includes(keyword)) return "protocol_subscription";
     }
   }
   for (const [intent, keywords] of INTENT_KEYWORDS) {
     for (const keyword of keywords) {
-      if (normalized.includes(keyword)) {
-        return intent;
-      }
+      if (normalized.includes(keyword)) return intent;
     }
   }
-  return 'subscription';
+  return "subscription";
 }
 
 function detectFormat(text) {
@@ -426,26 +424,13 @@ function parseUserRequest(text) {
 function processNaturalLanguage(text) {
   const parsed = parseUserRequest(text);
   const missing = [];
-  if (!parsed.format && parsed.intent !== 'help' && parsed.intent !== 'panel' && parsed.intent !== 'channel' && parsed.intent !== 'start' && parsed.intent !== 'back' && parsed.intent !== 'download_client') {
-    missing.push('فرمت');
+  if (!parsed.format && !["help", "panel", "channel", "start", "back", "download_client"].includes(parsed.intent)) missing.push("فرمت");
+  if (["subscription", "port_subscription", "protocol_subscription", "smart_mixer", "optimize_configs"].includes(parsed.intent)) {
+    if (!parsed.source) missing.push("منبع");
+    if (parsed.intent === "port_subscription" && !parsed.port) missing.push("پورت");
+    if (["subscription", "protocol_subscription", "smart_mixer", "optimize_configs"].includes(parsed.intent)) parsed.protocol = parsed.protocol || "ALL";
   }
-  if (parsed.intent === 'subscription' || parsed.intent === 'port_subscription' || parsed.intent === 'protocol_subscription') {
-    if (!parsed.source) {
-      missing.push('منبع');
-    }
-    if (parsed.intent === 'subscription' && !parsed.count) {
-      parsed.count = 'ALL';
-    }
-    if (parsed.intent === 'port_subscription' && !parsed.port) {
-      missing.push('پورت');
-    }
-    if (parsed.intent === 'protocol_subscription' && !parsed.protocol) {
-      missing.push('پروتکل');
-    }
-  }
-  if (parsed.intent === 'download_client' && !parsed.client) {
-    missing.push('کلاینت');
-  }
+  if (parsed.intent === "download_client" && !parsed.client) missing.push("کلاینت");
   return { parsed, missing };
 }
 
@@ -1026,6 +1011,21 @@ async function processTextCommand(chatId, userId, text) {
       response += `\n• <blockquote><a href="${c.url}">${c.name}</a></blockquote> (${osList.join(" • ")})`;
     });
     await sendMessage(chatId, response, makeKeyboard([backBtn()]));
+    return true;
+  }
+
+  if (parsed.intent === "smart_mixer" || parsed.intent === "optimize_configs") {
+    if (missing.length) {
+      await sendMessage(chatId, "❌ فرمت و منبع را مشخص کنید. نمونه: SmartConfigMixer txt github ss");
+      return true;
+    }
+    const feature = parsed.intent === "smart_mixer" ? "smart" : "optimize";
+    const link = getFeatureUrl(feature, parsed.format, parsed.source, parsed.protocol || "ALL");
+    if (!link) {
+      await sendMessage(chatId, "❌ لینک قابلیت مورد نظر یافت نشد.", mainMenu());
+      return true;
+    }
+    await showSubscriptionConfirm(chatId, link, "menu_main");
     return true;
   }
 
