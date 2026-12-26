@@ -456,12 +456,6 @@ function backBtn(data = "menu_main") {
   return [{ text: "⬅️ بازگشت", data: data }];
 }
 
-function panelButton() {
-  return makeKeyboard([
-    [{ text: "🌐 پنل عمومی", url: CONFIG.WEB_PANEL }]
-  ]);
-}
-
 function subscriptionConfirmKeyboard(backData = "menu_main") {
   return makeKeyboard([
     [
@@ -488,7 +482,6 @@ function mainMenu() {
     ],
     [
       { text: "⚡ لینک سریع", data: "quick_help" },
-      { text: "🌐 پنل عمومی", url: CONFIG.WEB_PANEL },
     ],
     [{ text: "ℹ️ راهنما", data: "help" }],
   ]);
@@ -729,8 +722,6 @@ function getHelpText() {
   text += "---\n\n";
   text += "🔢 <b>تفکیک پورت:</b>\n";
   text += "می‌توانید کانفیگ‌ها را بر اساس پورت دریافت کنید.\n\n";
-  text += "🌐 <b>پنل عمومی:</b>\n";
-  text += "از طریق دکمه پنل عمومی به پنل مدیریت دسترسی پیدا کنید.\n\n";
   text += "📢 <b>کانال:</b>\n";
   text += "عضویت در کانال رسمی.\n\n---\n\n";
   text += "🐙 <b>پروژه متن‌باز آریستا:</b>\n";
@@ -885,11 +876,6 @@ async function processTextCommand(chatId, userId, text) {
     return true;
   }
 
-  if (parsed.intent === 'panel') {
-    await sendMessage(chatId, "🌐 <b>پنل عمومی آریستا</b>\n\nبرای دسترسی به پنل مدیریت روی دکمه زیر کلیک کنید:", panelButton());
-    return true;
-  }
-
   if (parsed.intent === 'channel') {
     const url = `https://t.me/${CONFIG.CHANNEL_USERNAME.replace("@", "")}`;
     await sendMessage(chatId, `📢 <b>کانال رسمی آریستا</b>\n\n${url}`, makeKeyboard([
@@ -1032,11 +1018,6 @@ async function processTextCommand(chatId, userId, text) {
 
   if (cmd === "protocol" || cmd === "پروتکل") {
     await sendMessage(chatId, "🧩 <b>اشتراک بر اساس پروتکل</b>\n\nلطفاً نوع خروجی مورد نظر خود را انتخاب کنید:", protocolFormatMenu());
-    return true;
-  }
-
-  if (cmd === "panel" || cmd === "پنل") {
-    await sendMessage(chatId, "🌐 <b>پنل عمومی آریستا</b>\n\nبرای دسترسی به پنل مدیریت روی دکمه زیر کلیک کنید:", panelButton());
     return true;
   }
 
