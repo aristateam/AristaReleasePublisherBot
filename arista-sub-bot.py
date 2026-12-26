@@ -1,12 +1,10 @@
 const CONFIG = {
-  BOT_TOKEN: "8774477383:AAHtNa9rNXmm0E9BIiZuITtxtK1JnCcx-co",
+  BOT_TOKEN: "",
   CHANNEL_USERNAME: "@aristapanel",
   CHANNEL_ID: "@aristapanel",
   GITHUB_RAW: "https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/",
   WEB_PANEL: "https://arista-panel.arista-panel.workers.dev/",
 };
-
-const COUNTS = ["50", "100", "150", "200", "250", "300", "400", "500", "ALL"];
 
 const SOURCES = [
   { id: "telegram", label: "📡 Telegram" },
@@ -16,7 +14,8 @@ const SOURCES = [
 
 const PORTS = ["80", "443", "8080", "8443", "2096", "2087", "2053", "8880", "2083", "2086", "2095", "2052", "9443", "other", "ALL"];
 
-const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
+const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria", "hysteria2", "tuic", "wireguard", "other"];
+const FEATURE_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
 
 const CLIENT_CONFIG = {
   hiddify: { format: 'txt', displayName: 'Hiddify' },
@@ -43,10 +42,6 @@ function isValidSource(source) {
   return source === "telegram" || source === "github" || source === "combined";
 }
 
-function isValidCount(count) {
-  return COUNTS.includes(count);
-}
-
 function isValidPort(port) {
   return PORTS.includes(port);
 }
@@ -55,71 +50,43 @@ function isValidProtocol(protocol) {
   return PROTOCOLS.includes(protocol);
 }
 
-function buildSubscriptionUrl(format, source, count) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidCount(count)) {
-    return null;
-  }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
-  const folder = format === "txt" ? "configs.txt" : `config.${format}`;
-  return `${base}${folder}/${source}/ALL/${count}.${extension}`;
+function buildSubscriptionUrl(format, source, protocol = "ALL") {
+  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) return null;
+  const extension = format;
+  const folder = format === "txt" ? "configs.txt" : "config." + format;
+  if (protocol === "ALL") return CONFIG.GITHUB_RAW + folder + "/" + source + "/ALL/ALL." + extension;
+  return CONFIG.GITHUB_RAW + folder + "/" + source + "/" + protocol + "." + extension;
 }
 
 function buildPortSubscriptionUrl(format, source, port) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidPort(port)) {
-    return null;
-  }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
-  const folder = format === "txt" ? "port.txt" : `port.${format}`;
-  let filename;
-  if (port === "ALL") {
-    filename = `all_ports.${extension}`;
-  } else if (port === "other") {
-    filename = `other_ports.${extension}`;
-  } else {
-    filename = `port_${port}.${extension}`;
-  }
-  return `${base}${folder}/${source}/${filename}`;
+  if (!isValidFormat(format) || !isValidSource(source) || !isValidPort(port)) return null;
+  const extension = format;
+  const folder = format === "txt" ? "port.txt" : "port." + format;
+  const filename = port === "ALL" ? "all_ports." + extension : port === "other" ? "other_ports." + extension : "port_" + port + "." + extension;
+  return CONFIG.GITHUB_RAW + folder + "/" + source + "/" + filename;
 }
 
-async function buildProtocolSubscriptionUrl(format, source, protocol, count) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
-    return null;
-  }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
-  const folder = format === "txt" ? "configs.txt" : `config.${format}`;
-  const finalCount = count && isValidCount(count) ? count : "ALL";
-  
-  if (protocol === "ALL") {
-    return `${base}${folder}/${source}/ALL/${finalCount}.${extension}`;
-  }
-  
-  const specificUrl = `${base}${folder}/${source}/${protocol}/${finalCount}.${extension}`;
-  
-  try {
-    const response = await fetch(specificUrl, { method: 'HEAD' });
-    if (response.status === 200) {
-      return specificUrl;
-    }
-  } catch (error) {
-    console.log('File check failed, using fallback:', error);
-  }
-  
-  return `${base}${folder}/${source}/${protocol}/ALL.${extension}`;
+async function buildProtocolSubscriptionUrl(format, source, protocol) {
+  return buildSubscriptionUrl(format, source, protocol);
 }
 
-function getLink(format, source, count) {
-  return buildSubscriptionUrl(format, source, count);
+function getLink(format, source, protocol = "ALL") {
+  return buildSubscriptionUrl(format, source, protocol);
 }
 
 function getPortLink(format, source, port) {
   return buildPortSubscriptionUrl(format, source, port);
 }
 
-function getProtocolLink(format, source, protocol, count) {
-  return buildProtocolSubscriptionUrl(format, source, protocol, count);
+function getProtocolLink(format, source, protocol) {
+  return buildProtocolSubscriptionUrl(format, source, protocol);
+}
+
+function getFeatureUrl(feature, format, source, protocol = "ALL") {
+  if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source) || !FEATURE_PROTOCOLS.includes(protocol)) return null;
+  const folder = feature === "smart" ? "SmartConfigMixer" : "optimizeConfigs";
+  const path = protocol === "ALL" ? source + "/ALL/ALL." + format : source + "/" + protocol + "." + format;
+  return CONFIG.GITHUB_RAW + folder + "." + format + "/" + path;
 }
 
 function getQuickLink(client) {
@@ -177,18 +144,6 @@ const SOURCE_MAP = new Map([
   ['combined', new Set(['combined', 'ترکیبی', 'میکس', 'هردو', 'هر دو', 'کامباین', 'کامبایند', 'همه'])]
 ]);
 
-const COUNT_MAP = new Map([
-  ['50', new Set(['50', 'پنجاه', 'fifty', '۵۰'])],
-  ['100', new Set(['100', 'صد', 'one hundred', '۱۰۰'])],
-  ['150', new Set(['150', 'صد و پنجاه', 'one hundred fifty', '۱۵۰'])],
-  ['200', new Set(['200', 'دویست', 'two hundred', '۲۰۰'])],
-  ['250', new Set(['250', 'دویست و پنجاه', 'two hundred fifty', '۲۵۰'])],
-  ['300', new Set(['300', 'سیصد', 'three hundred', '۳۰۰'])],
-  ['400', new Set(['400', 'چهارصد', 'four hundred', '۴۰۰'])],
-  ['500', new Set(['500', 'پانصد', 'five hundred', '۵۰۰'])],
-  ['ALL', new Set(['all', 'همه', 'کامل', 'full', 'تمام', 'همه', 'ال'])]
-]);
-
 const PORT_MAP = new Map([
   ['80', new Set(['80', 'هشتاد', '۸۰'])],
   ['443', new Set(['443', 'چهارصد و چهل و سه', '۴۴۳'])],
@@ -213,7 +168,11 @@ const PROTOCOL_MAP = new Map([
   ['vmess', new Set(['vmess', 'وی مس', 'ویمس', 'vm', 'وی‌مس', 'ومس'])],
   ['trojan', new Set(['trojan', 'تروجان', 'تراجان', 'tr', 'تروژان', 'تروجن'])],
   ['ss', new Set(['ss', 'شادوساکس', 'شادو ساکس', 'shadowsocks', 'shadow socks', 'سایه سوکس', 'شادو', 'ساکس'])],
-  ['hysteria2', new Set(['hysteria2', 'hysteria', 'هیستریا', 'هیستریا۲', 'hy2', 'hy', 'هیستریا دو', 'هیستریا ۲'])]
+  ['hysteria', new Set(['hysteria', 'هیستریا'])],
+  ['hysteria2', new Set(['hysteria2', 'هیستریا۲', 'hy2', 'hy', 'هیستریا دو', 'هیستریا ۲'])],
+  ['tuic', new Set(['tuic', 'توییک'])],
+  ['wireguard', new Set(['wireguard', 'wire guard', 'وایرگارد', 'وایر گارد'])],
+  ['other', new Set(['other', 'سایر', 'متفرقه'])]
 ]);
 
 const CLIENT_MAP = new Map([
@@ -287,21 +246,19 @@ function normalizeText(text) {
 
 function detectIntent(text) {
   const normalized = normalizeText(text);
+  if (normalized.includes("smartconfigmixer") || normalized.includes("smart config mixer") || normalized.includes("میکس هوشمند")) return "smart_mixer";
+  if (normalized.includes("optimizeconfigs") || normalized.includes("optimize configs") || normalized.includes("بهینه سازی کانفیگ") || normalized.includes("بهینهسازی کانفیگ")) return "optimize_configs";
   for (const [protocol, keywords] of PROTOCOL_MAP) {
     for (const keyword of keywords) {
-      if (normalized.includes(keyword)) {
-        return 'protocol_subscription';
-      }
+      if (normalized.includes(keyword)) return "protocol_subscription";
     }
   }
   for (const [intent, keywords] of INTENT_KEYWORDS) {
     for (const keyword of keywords) {
-      if (normalized.includes(keyword)) {
-        return intent;
-      }
+      if (normalized.includes(keyword)) return intent;
     }
   }
-  return 'subscription';
+  return "subscription";
 }
 
 function detectFormat(text) {
@@ -322,30 +279,6 @@ function detectSource(text) {
     for (const keyword of keywords) {
       if (normalized.includes(keyword)) {
         return source;
-      }
-    }
-  }
-  return null;
-}
-
-function detectCount(text) {
-  const normalized = normalizeText(text);
-  const words = normalized.split(/\s+/);
-  const numbers = normalized.match(/\d+/g);
-  if (numbers) {
-    const sortedNumbers = numbers.sort((a, b) => b.length - a.length || b - a);
-    for (const num of sortedNumbers) {
-      if (COUNTS.includes(num)) {
-        return num;
-      }
-    }
-  }
-  for (const word of words) {
-    for (const [count, keywords] of COUNT_MAP) {
-      for (const keyword of keywords) {
-        if (word === keyword) {
-          return count;
-        }
       }
     }
   }
@@ -442,7 +375,6 @@ function parseUserRequest(text) {
     intent: detectIntent(normalized),
     format: format,
     source: detectSource(normalized),
-    count: detectCount(normalized),
     port: detectPort(normalized),
     protocol: detectProtocol(normalized),
     client: client,
@@ -454,26 +386,13 @@ function parseUserRequest(text) {
 function processNaturalLanguage(text) {
   const parsed = parseUserRequest(text);
   const missing = [];
-  if (!parsed.format && parsed.intent !== 'help' && parsed.intent !== 'panel' && parsed.intent !== 'channel' && parsed.intent !== 'start' && parsed.intent !== 'back' && parsed.intent !== 'download_client') {
-    missing.push('فرمت');
+  if (!parsed.format && !["help", "panel", "channel", "start", "back", "download_client"].includes(parsed.intent)) missing.push("فرمت");
+  if (["subscription", "port_subscription", "protocol_subscription", "smart_mixer", "optimize_configs"].includes(parsed.intent)) {
+    if (!parsed.source) missing.push("منبع");
+    if (parsed.intent === "port_subscription" && !parsed.port) missing.push("پورت");
+    if (["subscription", "protocol_subscription", "smart_mixer", "optimize_configs"].includes(parsed.intent)) parsed.protocol = parsed.protocol || "ALL";
   }
-  if (parsed.intent === 'subscription' || parsed.intent === 'port_subscription' || parsed.intent === 'protocol_subscription') {
-    if (!parsed.source) {
-      missing.push('منبع');
-    }
-    if (parsed.intent === 'subscription' && !parsed.count) {
-      parsed.count = 'ALL';
-    }
-    if (parsed.intent === 'port_subscription' && !parsed.port) {
-      missing.push('پورت');
-    }
-    if (parsed.intent === 'protocol_subscription' && !parsed.protocol) {
-      missing.push('پروتکل');
-    }
-  }
-  if (parsed.intent === 'download_client' && !parsed.client) {
-    missing.push('کلاینت');
-  }
+  if (parsed.intent === "download_client" && !parsed.client) missing.push("کلاینت");
   return { parsed, missing };
 }
 
@@ -565,6 +484,10 @@ function mainMenu() {
       { text: "🔢 تفکیک پورت", data: "port_menu" },
     ],
     [
+      { text: "🧠 SmartConfigMixer", data: "feature|smart" },
+      { text: "⚙️ optimizeConfigs", data: "feature|optimize" },
+    ],
+    [
       { text: "⚡ لینک سریع", data: "quick_help" },
       { text: "🌐 پنل عمومی", url: CONFIG.WEB_PANEL },
     ],
@@ -580,19 +503,6 @@ function sourceMenu(prefix) {
   const rows = [];
   for (let i = 0; i < buttons.length; i += 2) {
     rows.push(buttons.slice(i, i + 2));
-  }
-  rows.push(backBtn());
-  return makeKeyboard(rows);
-}
-
-function countMenu(prefix) {
-  const buttons = COUNTS.map(c => ({
-    text: c === "ALL" ? "♾ ALL" : c,
-    data: `${prefix}|${c}`,
-  }));
-  const rows = [];
-  for (let i = 0; i < buttons.length; i += 3) {
-    rows.push(buttons.slice(i, i + 3));
   }
   rows.push(backBtn());
   return makeKeyboard(rows);
@@ -651,23 +561,10 @@ function protocolSourceMenu(prefix) {
   return makeKeyboard(rows);
 }
 
-function protocolMenu(prefix) {
-  const buttons = PROTOCOLS.map(protocol => ({
+function protocolMenu(prefix, protocols = PROTOCOLS) {
+  const buttons = protocols.map(protocol => ({
     text: protocol === "ALL" ? "♾ ALL" : protocol.toUpperCase(),
     data: `${prefix}|${protocol}`,
-  }));
-  const rows = [];
-  for (let i = 0; i < buttons.length; i += 3) {
-    rows.push(buttons.slice(i, i + 3));
-  }
-  rows.push(backBtn("proto_menu"));
-  return makeKeyboard(rows);
-}
-
-function protocolCountMenu(prefix) {
-  const buttons = COUNTS.map(c => ({
-    text: c === "ALL" ? "♾ ALL" : c,
-    data: `${prefix}|${c}`,
   }));
   const rows = [];
   for (let i = 0; i < buttons.length; i += 3) {
@@ -783,10 +680,11 @@ function getHelpText() {
   text += "1️⃣ استفاده از دکمه‌های شیشه‌ای\n";
   text += "2️⃣ تایپ دستی (مثال‌ها):\n\n";
   text += "📥 <b>نمونه درخواست‌ها:</b>\n";
-  text += "• ساب 50 تلگرام برای ویتوری\n";
-  text += "• ساب 100 گیتهاب برای هیدیفای\n";
-  text += "• کانفیگ 400 کلش متا تلگرام\n";
-  text += "• ساب ALL سینگ باکس ترکیبی\n";
+  text += "• ساب تلگرام برای ویتوری\n";
+  text += "• ساب ss گیتهاب برای هیدیفای\n";
+  text += "• کانفیگ vmess ترکیبی\n";
+  text += "• SmartConfigMixer txt github ss\n";
+  text += "• optimizeConfigs json telegram\n";
   text += "• ساب vless تلگرام برای ویتوری\n";
   text += "• کانفیگ vmess گیتهاب برای هیدیفای\n";
   text += "• کانفیگ trojan کلش متا\n";
@@ -795,10 +693,10 @@ function getHelpText() {
   text += "• دانلود نکوباکس\n";
   text += "• دانلود کلش متا\n";
   text += "• دانلود کارینگ\n\n";
-  text += "📊 <b>تعداد کانفیگ‌های قابل دریافت:</b>\n";
-  text += "50 • 100 • 150 • 200 • 250 • 300 • 400 • 500 • ALL\n\n";
+  text += "📊 <b>دریافت کامل اشتراک یا تفکیک بر اساس پروتکل:</b>\n\n";
   text += "🧩 <b>پروتکل‌های پشتیبانی‌شده:</b>\n";
-  text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA2\n\n";
+  text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA • HYSTERIA2 • TUIC • WIREGUARD • OTHER\n\n";
+  text += "🧠 SmartConfigMixer و optimizeConfigs در فرمت‌های TXT، JSON و YAML در دسترس هستند.\n\n";
   text += "⚡ <b>لینک سریع</b>\n";
   text += "برای دریافت سریع Subscription فقط نام برنامه را بنویسید.\n";
   text += "💡 با لمس هر نام، همان نام کپی می‌شود.\n\n";
@@ -950,306 +848,9 @@ async function showSubscriptionConfirm(chatId, subscriptionLink, backData = "men
   );
 }
 
-function countConfigsInContent(content, format) {
-  if (!content) return 0;
-  const trimmed = content.trim();
-  if (!trimmed) return 0;
-  
-  if (format === 'txt') {
-    const lines = trimmed.split('\n').filter(line => {
-      const cleanLine = line.trim();
-      return cleanLine && !cleanLine.startsWith('#') && !cleanLine.startsWith('//') && cleanLine.length > 10;
-    });
-    return lines.length;
-  }
-  
-  if (format === 'json') {
-    try {
-      const data = JSON.parse(trimmed);
-      
-      // اگر داده آرایه باشد
-      if (Array.isArray(data)) {
-        return data.filter(item => item && typeof item === 'object').length;
-      }
-      
-      // اگر داده آبجکت باشد
-      if (data && typeof data === 'object') {
-        // چک کردن ساختارهای رایج JSON
-        // 1. ساختار { "proxies": [...] }
-        if (data.proxies && Array.isArray(data.proxies)) {
-          return data.proxies.filter(proxy => proxy && typeof proxy === 'object').length;
-        }
-        // 2. ساختار { "outbounds": [...] }
-        if (data.outbounds && Array.isArray(data.outbounds)) {
-          return data.outbounds.filter(outbound => outbound && typeof outbound === 'object').length;
-        }
-        // 3. ساختار { "inbounds": [...] }
-        if (data.inbounds && Array.isArray(data.inbounds)) {
-          return data.inbounds.filter(inbound => inbound && typeof inbound === 'object').length;
-        }
-        // 4. ساختار { "servers": [...] }
-        if (data.servers && Array.isArray(data.servers)) {
-          return data.servers.filter(server => server && typeof server === 'object').length;
-        }
-        // 5. ساختار { "configs": [...] }
-        if (data.configs && Array.isArray(data.configs)) {
-          return data.configs.filter(config => config && typeof config === 'object').length;
-        }
-        // 6. ساختار { "subscriptions": [...] }
-        if (data.subscriptions && Array.isArray(data.subscriptions)) {
-          return data.subscriptions.filter(sub => sub && typeof sub === 'object').length;
-        }
-        // 7. اگر کلیدهای اصلی پروکسی باشند
-        const keys = Object.keys(data);
-        const proxyKeys = keys.filter(key => {
-          const value = data[key];
-          return value && typeof value === 'object' && !Array.isArray(value) && 
-                 (key.includes('proxy') || key.includes('server') || key.includes('outbound') || 
-                  key.includes('inbound') || key.includes('config') || key.includes('subscription'));
-        });
-        if (proxyKeys.length > 0) {
-          return proxyKeys.length;
-        }
-        // 8. اگر هیچ ساختار خاصی نبود، تعداد کلیدهای آبجکت را بشمار
-        return Object.keys(data).filter(key => {
-          const value = data[key];
-          return value && typeof value === 'object' && !Array.isArray(value);
-        }).length;
-      }
-      return 0;
-    } catch (e) {
-      console.error('JSON Parse Error:', e);
-      return 0;
-    }
-  }
-  
-  if (format === 'yaml') {
-    const lines = trimmed.split('\n').filter(line => {
-      const cleanLine = line.trim();
-      if (!cleanLine) return false;
-      if (cleanLine.startsWith('#')) return false;
-      if (cleanLine.startsWith('---')) return false;
-      if (cleanLine.startsWith('...')) return false;
-      return true;
-    });
-    let proxyCount = 0;
-    let inProxies = false;
-    let currentIndent = -1;
-    
-    for (const line of lines) {
-      const trimmedLine = line.trim();
-      if (!trimmedLine) continue;
-      
-      if (trimmedLine.startsWith('proxies:') || trimmedLine.includes('proxies:')) {
-        inProxies = true;
-        currentIndent = line.search(/\S/);
-        continue;
-      }
-      
-      if (inProxies) {
-        const indent = line.search(/\S/);
-        if (indent <= currentIndent && line.trim() && !line.trim().startsWith('#')) {
-          inProxies = false;
-          continue;
-        }
-        if (indent > currentIndent && line.trim() && !line.trim().startsWith('-')) {
-          continue;
-        }
-        if (line.trim().startsWith('-') && line.trim().length > 2) {
-          proxyCount++;
-        }
-      }
-    }
-    
-    if (proxyCount > 0) return proxyCount;
-    
-    const proxyLines = lines.filter(line => {
-      const cleanLine = line.trim();
-      return cleanLine.startsWith('- ') && cleanLine.length > 3;
-    });
-    return proxyLines.length > 0 ? proxyLines.length : Math.floor(lines.length / 3);
-  }
-  
-  return 0;
-}
-
-const INVENTORY_CACHE = new Map();
-const CACHE_TTL = 5 * 60 * 1000;
-
-async function getProtocolInventory(format, source, protocol) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
-    return null;
-  }
-  
-  const cacheKey = `${format}|${source}|${protocol}`;
-  const cached = INVENTORY_CACHE.get(cacheKey);
-  if (cached && (Date.now() - cached.timestamp) < CACHE_TTL) {
-    return cached.data;
-  }
-  
-  const allLink = await buildProtocolSubscriptionUrl(format, source, protocol, 'ALL');
-  if (!allLink) return null;
-  
-  try {
-    const response = await fetch(allLink);
-    if (!response.ok) {
-      return null;
-    }
-    
-    const content = await response.text();
-    const totalCount = countConfigsInContent(content, format);
-    
-    const counts = {};
-    for (const count of COUNTS) {
-      if (count === 'ALL') {
-        counts[count] = totalCount;
-        continue;
-      }
-      
-      const countLink = await buildProtocolSubscriptionUrl(format, source, protocol, count);
-      if (countLink) {
-        try {
-          const countResponse = await fetch(countLink, { method: 'HEAD' });
-          if (countResponse.ok) {
-            const countContentResponse = await fetch(countLink);
-            if (countContentResponse.ok) {
-              const countContent = await countContentResponse.text();
-              const actualCount = countConfigsInContent(countContent, format);
-              // فقط اگه تعداد واقعی با تعداد درخواستی مطابقت داشت یا بیشتر بود، ذخیره کن
-              if (actualCount > 0) {
-                counts[count] = actualCount;
-              } else {
-                // اگه تعداد 0 بود، سعی کن با HEAD چک کنی که فایل وجود داره
-                counts[count] = parseInt(count);
-              }
-            } else {
-              counts[count] = 0;
-            }
-          } else {
-            counts[count] = 0;
-          }
-        } catch (e) {
-          console.error(`Error checking count ${count}:`, e);
-          counts[count] = 0;
-        }
-      } else {
-        counts[count] = 0;
-      }
-    }
-    
-    const inventory = {
-      totalCount: totalCount,
-      counts: counts,
-      allLink: allLink
-    };
-    
-    INVENTORY_CACHE.set(cacheKey, {
-      data: inventory,
-      timestamp: Date.now()
-    });
-    
-    return inventory;
-  } catch (e) {
-    console.error('Error getting inventory:', e);
-    return null;
-  }
-}
-
-async function resolveProtocolSubscription(format, source, protocol, requestedCount) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
-    return null;
-  }
-  
-  if (requestedCount === 'ALL') {
-    const link = await getProtocolLink(format, source, protocol, 'ALL');
-    if (!link) return null;
-    return {
-      link: link,
-      requestedCount: 'ALL',
-      actualCount: null,
-      usedCount: 'ALL',
-      fallbackToAll: false
-    };
-  }
-  
-  const inventory = await getProtocolInventory(format, source, protocol);
-  if (!inventory) {
-    const fallbackLink = await getProtocolLink(format, source, protocol, 'ALL');
-    if (!fallbackLink) return null;
-    return {
-      link: fallbackLink,
-      requestedCount: requestedCount,
-      actualCount: null,
-      usedCount: 'ALL',
-      fallbackToAll: true
-    };
-  }
-  
-  const requestedAvailable = inventory.counts[requestedCount] || 0;
-  const totalAvailable = inventory.totalCount || 0;
-  
-  // برای JSON، اگه فایل با تعداد درخواستی وجود داشته باشه (حتی اگه countConfigsInContent صفر برگردونه)
-  // سعی کن با HEAD چک کنی
-  if (requestedAvailable <= 0) {
-    // سعی کن با HEAD چک کنی که فایل وجود داره
-    const countLink = await buildProtocolSubscriptionUrl(format, source, protocol, requestedCount);
-    if (countLink) {
-      try {
-        const headResponse = await fetch(countLink, { method: 'HEAD' });
-        if (headResponse.ok) {
-          // فایل وجود داره، پس از اون استفاده کن
-          return {
-            link: countLink,
-            requestedCount: requestedCount,
-            actualCount: requestedAvailable,
-            usedCount: requestedCount,
-            fallbackToAll: false
-          };
-        }
-      } catch (e) {
-        console.error('Error checking count file:', e);
-      }
-    }
-  }
-  
-  if (requestedAvailable > 0 && requestedAvailable >= parseInt(requestedCount)) {
-    const link = await getProtocolLink(format, source, protocol, requestedCount);
-    if (link) {
-      return {
-        link: link,
-        requestedCount: requestedCount,
-        actualCount: requestedAvailable,
-        usedCount: requestedCount,
-        fallbackToAll: false
-      };
-    }
-  }
-  
-  if (totalAvailable > 0) {
-    const fallbackLink = inventory.allLink;
-    if (fallbackLink) {
-      return {
-        link: fallbackLink,
-        requestedCount: requestedCount,
-        actualCount: requestedAvailable,
-        usedCount: 'ALL',
-        fallbackToAll: true
-      };
-    }
-  }
-  
-  const fallbackLink = await getProtocolLink(format, source, protocol, 'ALL');
-  if (fallbackLink) {
-    return {
-      link: fallbackLink,
-      requestedCount: requestedCount,
-      actualCount: requestedAvailable,
-      usedCount: 'ALL',
-      fallbackToAll: true
-    };
-  }
-  
-  return null;
+async function resolveProtocolSubscription(format, source, protocol) {
+  const link = getProtocolLink(format, source, protocol);
+  return link ? { link: link, requestedCount: null, actualCount: null, usedCount: "ALL", fallbackToAll: false } : null;
 }
 
 async function processTextCommand(chatId, userId, text) {
@@ -1343,6 +944,21 @@ async function processTextCommand(chatId, userId, text) {
     return true;
   }
 
+  if (parsed.intent === "smart_mixer" || parsed.intent === "optimize_configs") {
+    if (missing.length) {
+      await sendMessage(chatId, "❌ فرمت و منبع را مشخص کنید. نمونه: SmartConfigMixer txt github ss");
+      return true;
+    }
+    const feature = parsed.intent === "smart_mixer" ? "smart" : "optimize";
+    const link = getFeatureUrl(feature, parsed.format, parsed.source, parsed.protocol || "ALL");
+    if (!link) {
+      await sendMessage(chatId, "❌ لینک قابلیت مورد نظر یافت نشد.", mainMenu());
+      return true;
+    }
+    await showSubscriptionConfirm(chatId, link, "menu_main");
+    return true;
+  }
+
   if (parsed.intent === 'protocol_subscription') {
     if (missing.length > 0) {
       let missingText = "❌ اطلاعات زیر در درخواست شما مشخص نیست:\n";
@@ -1353,7 +969,7 @@ async function processTextCommand(chatId, userId, text) {
       await sendMessage(chatId, missingText);
       return true;
     }
-    const count = parsed.count || 'ALL';
+    const count = parsed.protocol || 'ALL';
     const result = await resolveProtocolSubscription(parsed.format, parsed.source, parsed.protocol, count);
     if (!result || !result.link) {
       await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
@@ -1379,8 +995,8 @@ async function processTextCommand(chatId, userId, text) {
     }
 
     if (parsed.intent === 'subscription') {
-      const count = parsed.count || 'ALL';
-      const link = getLink(parsed.format, parsed.source, count);
+      const protocol = parsed.protocol || "ALL";
+      const link = getLink(parsed.format, parsed.source, protocol);
       if (!link) {
         await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
         return true;
@@ -1436,22 +1052,23 @@ async function processTextCommand(chatId, userId, text) {
 
   if (state.state === "waiting_source") {
     if (!["telegram", "github", "combined"].includes(cmd)) {
-      await sendMessage(chatId, "❌ لطفاً یکی از گزینه‌های زیر را وارد کنید:\n📡 Telegram\n🐙 GitHub\n⚡ Combined");
+      await sendMessage(chatId, "❌ لطفاً یکی از گزینه‌های Telegram، GitHub یا Combined را وارد کنید.");
       return true;
     }
-    setUserState(userId, "waiting_count", { format: state.format, source: cmd });
-    await sendMessage(chatId, "🔢 تعداد کانفیگ‌های مورد نظر را انتخاب کنید:\n50 100 150 200 250 300 400 500 ALL");
+    setUserState(userId, "waiting_subscription_protocol", { format: state.format, source: cmd });
+    await sendMessage(chatId, "🧩 پروتکل مورد نظر را انتخاب کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA HYSTERIA2 TUIC WIREGUARD OTHER");
     return true;
   }
 
-  if (state.state === "waiting_count") {
-    if (!COUNTS.includes(cmd.toUpperCase())) {
-      await sendMessage(chatId, "❌ لطفاً یکی از مقادیر زیر را وارد کنید:\n50 100 150 200 250 300 400 500 ALL");
+  if (state.state === "waiting_subscription_protocol") {
+    const protocol = cmd.toUpperCase() === "ALL" ? "ALL" : cmd.toLowerCase();
+    if (!isValidProtocol(protocol)) {
+      await sendMessage(chatId, "❌ پروتکل معتبر نیست. گزینه‌ها: ALL، VLESS، VMESS، TROJAN، SS، HYSTERIA، HYSTERIA2، TUIC، WIREGUARD، OTHER");
       return true;
     }
-    const link = getLink(state.format, state.source, cmd.toUpperCase());
+    const link = getLink(state.format, state.source, protocol);
     if (!link) {
-      await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
+      await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد.", mainMenu());
       clearUserState(userId);
       return true;
     }
@@ -1620,6 +1237,32 @@ async function callbackHandler(query) {
     );
   }
 
+  if (data.startsWith("feature|")) {
+    const feature = data.split("|")[1];
+    if (!["smart", "optimize"].includes(feature)) return editMessage(chatId, msgId, "❌ گزینه نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "📄 فرمت خروجی را انتخاب کنید:", featureFormatMenu(feature));
+  }
+
+  if (data.startsWith("featurefmt|")) {
+    const [, feature, format] = data.split("|");
+    if (!["smart", "optimize"].includes(feature) || !isValidFormat(format)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "📡 منبع را انتخاب کنید:", sourceMenu("featuresrc|" + feature + "|" + format));
+  }
+
+  if (data.startsWith("featuresrc|")) {
+    const [, feature, format, source] = data.split("|");
+    if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "🧩 پروتکل را انتخاب کنید:", protocolMenu("featureproto|" + feature + "|" + format + "|" + source, FEATURE_PROTOCOLS));
+  }
+
+  if (data.startsWith("featureproto|")) {
+    const [, feature, format, source, protocol] = data.split("|");
+    const link = getFeatureUrl(feature, format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک قابلیت مورد نظر یافت نشد.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "menu_main" });
+    return editMessage(chatId, msgId, "✅ لینک قابلیت آماده است.\n\nبرای دریافت روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("menu_main"));
+  }
+
   if (data === "quick_help") {
     return editMessage(
       chatId,
@@ -1681,39 +1324,16 @@ async function callbackHandler(query) {
   }
 
   if (data.startsWith("src|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    return editMessage(
-      chatId,
-      msgId,
-      "🔢 تعداد کانفیگ‌های مورد نظر را انتخاب کنید:",
-      countMenu(`cnt|${format}|${source}`)
-    );
+    const [, format, source] = data.split("|");
+    return editMessage(chatId, msgId, "🧩 پروتکل مورد نظر را انتخاب کنید:", protocolMenu("subproto|" + format + "|" + source));
   }
 
-  if (data.startsWith("cnt|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    const count = parts[3];
-    const link = getLink(format, source, count);
-    if (!link) {
-      return editMessage(
-        chatId,
-        msgId,
-        "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.",
-        mainMenu()
-      );
-    }
-    const linkData = link;
-    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: linkData, backData: "menu_main" });
-    return editMessage(
-      chatId,
-      msgId,
-      "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.",
-      subscriptionConfirmKeyboard("menu_main")
-    );
+  if (data.startsWith("subproto|")) {
+    const [, format, source, protocol] = data.split("|");
+    const link = getLink(format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک مورد نظر یافت نشد.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "menu_main" });
+    return editMessage(chatId, msgId, "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("menu_main"));
   }
 
   if (data.startsWith("portfmt|")) {
@@ -1786,61 +1406,11 @@ async function callbackHandler(query) {
   }
 
   if (data.startsWith("protosel|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    const protocol = parts[3];
-    return editMessage(
-      chatId,
-      msgId,
-      "🔢 تعداد کانفیگ‌های پروتکل را انتخاب کنید:",
-      protocolCountMenu(`protocnt|${format}|${source}|${protocol}`)
-    );
-  }
-
-  if (data.startsWith("protocnt|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    const protocol = parts[3];
-    const count = parts[4];
-    
-    if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol) || !isValidCount(count)) {
-      return editMessage(
-        chatId,
-        msgId,
-        "❌ اطلاعات نامعتبر! لطفاً دوباره تلاش کنید.",
-        mainMenu()
-      );
-    }
-    
-    const result = await resolveProtocolSubscription(format, source, protocol, count);
-    if (!result || !result.link) {
-      return editMessage(
-        chatId,
-        msgId,
-        "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.",
-        mainMenu()
-      );
-    }
-    
-    let infoText = "";
-    if (result.fallbackToAll && result.requestedCount !== 'ALL') {
-      infoText = "ℹ️ تعداد درخواستی موجود نبود؛ حداکثر تعداد موجود انتخابی شما در مخزن ارسال خواهد شد.";
-    }
-    
+    const [, format, source, protocol] = data.split("|");
+    const result = await resolveProtocolSubscription(format, source, protocol);
+    if (!result || !result.link) return editMessage(chatId, msgId, "❌ لینک مورد نظر یافت نشد.", mainMenu());
     setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: result.link, backData: "proto_menu" });
-    let message = "✅ Subscription آماده است.\n\n";
-    if (infoText) {
-      message += infoText + "\n\n";
-    }
-    message += "برای دریافت، روی دکمه زیر بزنید.";
-    return editMessage(
-      chatId,
-      msgId,
-      message,
-      subscriptionConfirmKeyboard("proto_menu")
-    );
+    return editMessage(chatId, msgId, "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("proto_menu"));
   }
 
   if (data === "channel") {
@@ -1888,10 +1458,13 @@ async function messageHandler(chatId, userId, text, msgId) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
+    CONFIG.BOT_TOKEN = env?.TELEGRAM_BOT_TOKEN || env?.BOT_TOKEN || "";
     if (request.method !== "POST") {
       return new Response("✅ AriataPanel Bot is running!", { status: 200 });
     }
+
+    if (!CONFIG.BOT_TOKEN) return new Response("Telegram bot token is not configured", { status: 503 });
 
     try {
       const body = await request.json();
