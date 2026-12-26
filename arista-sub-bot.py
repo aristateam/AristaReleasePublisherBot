@@ -198,8 +198,8 @@ const PROTOCOL_MAP = new Map([
   ['vmess', new Set(['vmess', 'وی مس', 'ویمس', 'vm', 'وی‌مس', 'ومس'])],
   ['trojan', new Set(['trojan', 'تروجان', 'تراجان', 'tr', 'تروژان', 'تروجن'])],
   ['ss', new Set(['ss', 'شادوساکس', 'شادو ساکس', 'shadowsocks', 'shadow socks', 'سایه سوکس', 'شادو', 'ساکس'])],
-  ['hysteria', new Set(['hysteria', 'هیستریا'])],
   ['hysteria2', new Set(['hysteria2', 'هیستریا۲', 'hy2', 'hy', 'هیستریا دو', 'هیستریا ۲'])],
+  ['hysteria', new Set(['hysteria', 'هیستریا'])],
   ['tuic', new Set(['tuic', 'توییک'])],
   ['wireguard', new Set(['wireguard', 'wire guard', 'وایرگارد', 'وایر گارد'])],
   ['other', new Set(['other', 'سایر', 'متفرقه'])]
