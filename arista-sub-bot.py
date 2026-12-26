@@ -1306,6 +1306,32 @@ async function callbackHandler(query) {
     );
   }
 
+  if (data.startsWith("feature|")) {
+    const feature = data.split("|")[1];
+    if (!["smart", "optimize"].includes(feature)) return editMessage(chatId, msgId, "❌ گزینه نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "📄 فرمت خروجی را انتخاب کنید:", featureFormatMenu(feature));
+  }
+
+  if (data.startsWith("featurefmt|")) {
+    const [, feature, format] = data.split("|");
+    if (!["smart", "optimize"].includes(feature) || !isValidFormat(format)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "📡 منبع را انتخاب کنید:", sourceMenu("featuresrc|" + feature + "|" + format));
+  }
+
+  if (data.startsWith("featuresrc|")) {
+    const [, feature, format, source] = data.split("|");
+    if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "🧩 پروتکل را انتخاب کنید:", protocolMenu("featureproto|" + feature + "|" + format + "|" + source));
+  }
+
+  if (data.startsWith("featureproto|")) {
+    const [, feature, format, source, protocol] = data.split("|");
+    const link = getFeatureUrl(feature, format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک قابلیت مورد نظر یافت نشد.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "menu_main" });
+    return editMessage(chatId, msgId, "✅ لینک قابلیت آماده است.\n\nبرای دریافت روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("menu_main"));
+  }
+
   if (data === "quick_help") {
     return editMessage(
       chatId,
