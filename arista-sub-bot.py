@@ -6,8 +6,6 @@ const CONFIG = {
   WEB_PANEL: "https://arista-panel.arista-panel.workers.dev/",
 };
 
-const COUNTS = ["50", "100", "150", "200", "250", "300", "400", "500", "ALL"];
-
 const SOURCES = [
   { id: "telegram", label: "📡 Telegram" },
   { id: "github", label: "🐙 GitHub" },
@@ -41,10 +39,6 @@ function isValidFormat(format) {
 
 function isValidSource(source) {
   return source === "telegram" || source === "github" || source === "combined";
-}
-
-function isValidCount(count) {
-  return COUNTS.includes(count);
 }
 
 function isValidPort(port) {
@@ -147,18 +141,6 @@ const SOURCE_MAP = new Map([
   ['telegram', new Set(['telegram', 'تلگرام', 'تل', 'tg', 'تلگ', 'تلگر', 'تی جی'])],
   ['github', new Set(['github', 'گیت', 'گیتهاب', 'گیت هاب', 'gh', 'گیت‌هاب', 'گیتهاب', 'گیته'])],
   ['combined', new Set(['combined', 'ترکیبی', 'میکس', 'هردو', 'هر دو', 'کامباین', 'کامبایند', 'همه'])]
-]);
-
-const COUNT_MAP = new Map([
-  ['50', new Set(['50', 'پنجاه', 'fifty', '۵۰'])],
-  ['100', new Set(['100', 'صد', 'one hundred', '۱۰۰'])],
-  ['150', new Set(['150', 'صد و پنجاه', 'one hundred fifty', '۱۵۰'])],
-  ['200', new Set(['200', 'دویست', 'two hundred', '۲۰۰'])],
-  ['250', new Set(['250', 'دویست و پنجاه', 'two hundred fifty', '۲۵۰'])],
-  ['300', new Set(['300', 'سیصد', 'three hundred', '۳۰۰'])],
-  ['400', new Set(['400', 'چهارصد', 'four hundred', '۴۰۰'])],
-  ['500', new Set(['500', 'پانصد', 'five hundred', '۵۰۰'])],
-  ['ALL', new Set(['all', 'همه', 'کامل', 'full', 'تمام', 'همه', 'ال'])]
 ]);
 
 const PORT_MAP = new Map([
@@ -298,30 +280,6 @@ function detectSource(text) {
   return null;
 }
 
-function detectCount(text) {
-  const normalized = normalizeText(text);
-  const words = normalized.split(/\s+/);
-  const numbers = normalized.match(/\d+/g);
-  if (numbers) {
-    const sortedNumbers = numbers.sort((a, b) => b.length - a.length || b - a);
-    for (const num of sortedNumbers) {
-      if (COUNTS.includes(num)) {
-        return num;
-      }
-    }
-  }
-  for (const word of words) {
-    for (const [count, keywords] of COUNT_MAP) {
-      for (const keyword of keywords) {
-        if (word === keyword) {
-          return count;
-        }
-      }
-    }
-  }
-  return null;
-}
-
 function detectPort(text) {
   const normalized = normalizeText(text);
   for (const [port, keywords] of PORT_MAP) {
@@ -412,7 +370,6 @@ function parseUserRequest(text) {
     intent: detectIntent(normalized),
     format: format,
     source: detectSource(normalized),
-    count: detectCount(normalized),
     port: detectPort(normalized),
     protocol: detectProtocol(normalized),
     client: client,
@@ -546,26 +503,6 @@ function sourceMenu(prefix) {
   return makeKeyboard(rows);
 }
 
-function countMenu(prefix) {
-  const buttons = COUNTS.map(c => ({
-    text: c === "ALL" ? "♾ ALL" : c,
-    data: `${prefix}|${c}`,
-  }));
-  const rows = [];
-  for (let i = 0; i < buttons.length; i += 3) {
-    rows.push(buttons.slice(i, i + 3));
-  }
-  rows.push(backBtn());
-  return makeKeyboard(rows);
-}
-
-function featureFormatMenu(feature) {
-  return makeKeyboard([
-    [{ text: "📄 TXT", data: "featurefmt|" + feature + "|txt" }, { text: "📦 JSON", data: "featurefmt|" + feature + "|json" }, { text: "🛡 YAML", data: "featurefmt|" + feature + "|yaml" }],
-    backBtn()
-  ]);
-}
-
 function portFormatMenu() {
   return makeKeyboard([
     [
@@ -623,19 +560,6 @@ function protocolMenu(prefix) {
   const buttons = PROTOCOLS.map(protocol => ({
     text: protocol === "ALL" ? "♾ ALL" : protocol.toUpperCase(),
     data: `${prefix}|${protocol}`,
-  }));
-  const rows = [];
-  for (let i = 0; i < buttons.length; i += 3) {
-    rows.push(buttons.slice(i, i + 3));
-  }
-  rows.push(backBtn("proto_menu"));
-  return makeKeyboard(rows);
-}
-
-function protocolCountMenu(prefix) {
-  const buttons = COUNTS.map(c => ({
-    text: c === "ALL" ? "♾ ALL" : c,
-    data: `${prefix}|${c}`,
   }));
   const rows = [];
   for (let i = 0; i < buttons.length; i += 3) {
@@ -763,8 +687,7 @@ function getHelpText() {
   text += "• دانلود نکوباکس\n";
   text += "• دانلود کلش متا\n";
   text += "• دانلود کارینگ\n\n";
-  text += "📊 <b>تعداد کانفیگ‌های قابل دریافت:</b>\n";
-  text += "50 • 100 • 150 • 200 • 250 • 300 • 400 • 500 • ALL\n\n";
+  text += "📊 <b>دریافت کامل اشتراک یا تفکیک بر اساس پروتکل:</b>\n\n";
   text += "🧩 <b>پروتکل‌های پشتیبانی‌شده:</b>\n";
   text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA2\n\n";
   text += "⚡ <b>لینک سریع</b>\n";
@@ -1065,8 +988,8 @@ async function processTextCommand(chatId, userId, text) {
     }
 
     if (parsed.intent === 'subscription') {
-      const count = parsed.count || 'ALL';
-      const link = getLink(parsed.format, parsed.source, count);
+      const protocol = parsed.protocol || "ALL";
+      const link = getLink(parsed.format, parsed.source, protocol);
       if (!link) {
         await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
         return true;
