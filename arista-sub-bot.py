@@ -3,7 +3,6 @@ const CONFIG = {
   CHANNEL_USERNAME: "@aristapanel",
   CHANNEL_ID: "@aristapanel",
   GITHUB_RAW: "https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/",
-  WEB_PANEL: "https://arista-panel.arista-panel.workers.dev/",
 };
 
 const COUNTS = ["50", "100", "150", "200", "250", "300", "400", "500", "ALL"];
@@ -16,7 +15,8 @@ const SOURCES = [
 
 const PORTS = ["80", "443", "8080", "8443", "2096", "2087", "2053", "8880", "2083", "2086", "2095", "2052", "9443", "other", "ALL"];
 
-const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
+const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria", "hysteria2", "tuic", "wireguard", "other"];
+const FEATURE_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
 
 const CLIENT_CONFIG = {
   hiddify: { format: 'txt', displayName: 'Hiddify' },
@@ -55,14 +55,15 @@ function isValidProtocol(protocol) {
   return PROTOCOLS.includes(protocol);
 }
 
-function buildSubscriptionUrl(format, source, count) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidCount(count)) {
+function buildSubscriptionUrl(format, source, protocol = "ALL") {
+  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
     return null;
   }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
   const folder = format === "txt" ? "configs.txt" : `config.${format}`;
-  return `${base}${folder}/${source}/ALL/${count}.${extension}`;
+  if (protocol === "ALL") {
+    return `${CONFIG.GITHUB_RAW}${folder}/${source}/ALL/ALL.${format}`;
+  }
+  return `${CONFIG.GITHUB_RAW}${folder}/${source}/${protocol}.${format}`;
 }
 
 function buildPortSubscriptionUrl(format, source, port) {
@@ -83,49 +84,33 @@ function buildPortSubscriptionUrl(format, source, port) {
   return `${base}${folder}/${source}/${filename}`;
 }
 
-async function buildProtocolSubscriptionUrl(format, source, protocol, count) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
-    return null;
-  }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
-  const folder = format === "txt" ? "configs.txt" : `config.${format}`;
-  const finalCount = count && isValidCount(count) ? count : "ALL";
-  
-  if (protocol === "ALL") {
-    return `${base}${folder}/${source}/ALL/${finalCount}.${extension}`;
-  }
-  
-  const specificUrl = `${base}${folder}/${source}/${protocol}/${finalCount}.${extension}`;
-  
-  try {
-    const response = await fetch(specificUrl, { method: 'HEAD' });
-    if (response.status === 200) {
-      return specificUrl;
-    }
-  } catch (error) {
-    console.log('File check failed, using fallback:', error);
-  }
-  
-  return `${base}${folder}/${source}/${protocol}/ALL.${extension}`;
+async function buildProtocolSubscriptionUrl(format, source, protocol) {
+  return buildSubscriptionUrl(format, source, protocol);
 }
 
-function getLink(format, source, count) {
-  return buildSubscriptionUrl(format, source, count);
+function getLink(format, source, protocol = "ALL") {
+  return buildSubscriptionUrl(format, source, protocol);
 }
 
 function getPortLink(format, source, port) {
   return buildPortSubscriptionUrl(format, source, port);
 }
 
-function getProtocolLink(format, source, protocol, count) {
-  return buildProtocolSubscriptionUrl(format, source, protocol, count);
+function getProtocolLink(format, source, protocol) {
+  return buildProtocolSubscriptionUrl(format, source, protocol);
 }
 
 function getQuickLink(client) {
   const config = CLIENT_CONFIG[client];
   if (!config) return null;
   return getLink(config.format, 'combined', 'ALL');
+}
+
+function getFeatureUrl(feature, format, source, protocol = "ALL") {
+  if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source) || !FEATURE_PROTOCOLS.includes(protocol)) return null;
+  const folder = feature === "smart" ? "SmartConfigMixer" : "optimizeConfigs";
+  const path = protocol === "ALL" ? `${source}/ALL/ALL.${format}` : `${source}/${protocol}.${format}`;
+  return `${CONFIG.GITHUB_RAW}${folder}.${format}/${path}`;
 }
 
 const CLIENTS = [
@@ -213,7 +198,11 @@ const PROTOCOL_MAP = new Map([
   ['vmess', new Set(['vmess', 'وی مس', 'ویمس', 'vm', 'وی‌مس', 'ومس'])],
   ['trojan', new Set(['trojan', 'تروجان', 'تراجان', 'tr', 'تروژان', 'تروجن'])],
   ['ss', new Set(['ss', 'شادوساکس', 'شادو ساکس', 'shadowsocks', 'shadow socks', 'سایه سوکس', 'شادو', 'ساکس'])],
-  ['hysteria2', new Set(['hysteria2', 'hysteria', 'هیستریا', 'هیستریا۲', 'hy2', 'hy', 'هیستریا دو', 'هیستریا ۲'])]
+  ['hysteria', new Set(['hysteria', 'هیستریا'])],
+  ['hysteria2', new Set(['hysteria2', 'هیستریا۲', 'hy2', 'hy', 'هیستریا دو', 'هیستریا ۲'])],
+  ['tuic', new Set(['tuic', 'توییک'])],
+  ['wireguard', new Set(['wireguard', 'wire guard', 'وایرگارد', 'وایر گارد'])],
+  ['other', new Set(['other', 'سایر', 'متفرقه'])]
 ]);
 
 const CLIENT_MAP = new Map([
@@ -246,7 +235,6 @@ const INTENT_KEYWORDS = new Map([
   ['protocol_subscription', new Set(['پروتکل', 'protocol', 'وی لس', 'vless', 'وی مس', 'vmess', 'تروجان', 'trojan', 'شادوساکس', 'ss', 'هیستریا', 'hysteria', 'همه پروتکل'])],
   ['download_client', new Set(['دانلود', 'دریافت', 'نصب', 'کلاینت', 'اپلیکیشن', 'اپ', 'برنامه', 'install', 'download', 'client', 'application', 'app', 'گرفتن', 'بارگیری'])],
   ['help', new Set(['help', 'راهنما', 'کمک', '?', 'راهنمایی', 'راهنمای'])],
-  ['panel', new Set(['panel', 'پنل', 'مدیریت', 'داشبورد', 'dashboard'])],
   ['channel', new Set(['channel', 'کانال', 'عضویت', 'join'])],
   ['start', new Set(['start', 'شروع', 'استارت', 'home', 'منو', 'menu', 'خانه', 'ابتدا'])],
   ['back', new Set(['back', 'بازگشت', 'برگشت', 'قبلی', 'عقب'])]
@@ -461,8 +449,8 @@ function processNaturalLanguage(text) {
     if (!parsed.source) {
       missing.push('منبع');
     }
-    if (parsed.intent === 'subscription' && !parsed.count) {
-      parsed.count = 'ALL';
+    if (parsed.intent === 'subscription' && !parsed.protocol) {
+      parsed.protocol = 'ALL';
     }
     if (parsed.intent === 'port_subscription' && !parsed.port) {
       missing.push('پورت');
@@ -538,12 +526,6 @@ function backBtn(data = "menu_main") {
   return [{ text: "⬅️ بازگشت", data: data }];
 }
 
-function panelButton() {
-  return makeKeyboard([
-    [{ text: "🌐 پنل عمومی", url: CONFIG.WEB_PANEL }]
-  ]);
-}
-
 function subscriptionConfirmKeyboard(backData = "menu_main") {
   return makeKeyboard([
     [
@@ -565,9 +547,10 @@ function mainMenu() {
       { text: "🔢 تفکیک پورت", data: "port_menu" },
     ],
     [
-      { text: "⚡ لینک سریع", data: "quick_help" },
-      { text: "🌐 پنل عمومی", url: CONFIG.WEB_PANEL },
+      { text: "🧠 SmartConfigMixer", data: "feature|smart" },
+      { text: "⚙️ optimizeConfigs", data: "feature|optimize" },
     ],
+    [{ text: "⚡ لینک سریع", data: "quick_help" }],
     [{ text: "ℹ️ راهنما", data: "help" }],
   ]);
 }
@@ -638,6 +621,17 @@ function protocolFormatMenu() {
   ]);
 }
 
+function featureFormatMenu(feature) {
+  return makeKeyboard([
+    [
+      { text: "📄 TXT", data: `featurefmt|${feature}|txt` },
+      { text: "📦 JSON", data: `featurefmt|${feature}|json` },
+      { text: "🛡 YAML", data: `featurefmt|${feature}|yaml` },
+    ],
+    backBtn(),
+  ]);
+}
+
 function protocolSourceMenu(prefix) {
   const buttons = SOURCES.map(s => ({
     text: s.label,
@@ -651,8 +645,8 @@ function protocolSourceMenu(prefix) {
   return makeKeyboard(rows);
 }
 
-function protocolMenu(prefix) {
-  const buttons = PROTOCOLS.map(protocol => ({
+function protocolMenu(prefix, protocols = PROTOCOLS) {
+  const buttons = protocols.map(protocol => ({
     text: protocol === "ALL" ? "♾ ALL" : protocol.toUpperCase(),
     data: `${prefix}|${protocol}`,
   }));
@@ -740,8 +734,6 @@ function getCommand(text) {
     "ترکیبی": "combined",
     "channel": "channel",
     "کانال": "channel",
-    "panel": "panel",
-    "پنل": "panel",
     "protocol": "protocol",
     "پروتکل": "protocol",
     "back": "back",
@@ -783,9 +775,9 @@ function getHelpText() {
   text += "1️⃣ استفاده از دکمه‌های شیشه‌ای\n";
   text += "2️⃣ تایپ دستی (مثال‌ها):\n\n";
   text += "📥 <b>نمونه درخواست‌ها:</b>\n";
-  text += "• ساب 50 تلگرام برای ویتوری\n";
-  text += "• ساب 100 گیتهاب برای هیدیفای\n";
-  text += "• کانفیگ 400 کلش متا تلگرام\n";
+  text += "• ساب vless تلگرام برای ویتوری\n";
+  text += "• ساب vmess گیتهاب برای هیدیفای\n";
+  text += "• ساب trojan کلش متا تلگرام\n";
   text += "• ساب ALL سینگ باکس ترکیبی\n";
   text += "• ساب vless تلگرام برای ویتوری\n";
   text += "• کانفیگ vmess گیتهاب برای هیدیفای\n";
@@ -795,10 +787,10 @@ function getHelpText() {
   text += "• دانلود نکوباکس\n";
   text += "• دانلود کلش متا\n";
   text += "• دانلود کارینگ\n\n";
-  text += "📊 <b>تعداد کانفیگ‌های قابل دریافت:</b>\n";
-  text += "50 • 100 • 150 • 200 • 250 • 300 • 400 • 500 • ALL\n\n";
+  text += "🧠 <b>قابلیت‌های ویژه:</b>\n";
+  text += "SmartConfigMixer و optimizeConfigs در فرمت‌های TXT، JSON و YAML\n\n";
   text += "🧩 <b>پروتکل‌های پشتیبانی‌شده:</b>\n";
-  text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA2\n\n";
+  text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA • HYSTERIA2 • TUIC • WIREGUARD • OTHER\n\n";
   text += "⚡ <b>لینک سریع</b>\n";
   text += "برای دریافت سریع Subscription فقط نام برنامه را بنویسید.\n";
   text += "💡 با لمس هر نام، همان نام کپی می‌شود.\n\n";
@@ -832,8 +824,6 @@ function getHelpText() {
   text += "---\n\n";
   text += "🔢 <b>تفکیک پورت:</b>\n";
   text += "می‌توانید کانفیگ‌ها را بر اساس پورت دریافت کنید.\n\n";
-  text += "🌐 <b>پنل عمومی:</b>\n";
-  text += "از طریق دکمه پنل عمومی به پنل مدیریت دسترسی پیدا کنید.\n\n";
   text += "📢 <b>کانال:</b>\n";
   text += "عضویت در کانال رسمی.\n\n---\n\n";
   text += "🐙 <b>پروژه متن‌باز آریستا:</b>\n";
@@ -1285,11 +1275,6 @@ async function processTextCommand(chatId, userId, text) {
     return true;
   }
 
-  if (parsed.intent === 'panel') {
-    await sendMessage(chatId, "🌐 <b>پنل عمومی آریستا</b>\n\nبرای دسترسی به پنل مدیریت روی دکمه زیر کلیک کنید:", panelButton());
-    return true;
-  }
-
   if (parsed.intent === 'channel') {
     const url = `https://t.me/${CONFIG.CHANNEL_USERNAME.replace("@", "")}`;
     await sendMessage(chatId, `📢 <b>کانال رسمی آریستا</b>\n\n${url}`, makeKeyboard([
@@ -1353,16 +1338,12 @@ async function processTextCommand(chatId, userId, text) {
       await sendMessage(chatId, missingText);
       return true;
     }
-    const count = parsed.count || 'ALL';
-    const result = await resolveProtocolSubscription(parsed.format, parsed.source, parsed.protocol, count);
+    const result = await resolveProtocolSubscription(parsed.format, parsed.source, parsed.protocol || 'ALL', 'ALL');
     if (!result || !result.link) {
       await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
       return true;
     }
     let infoText = "";
-    if (result.fallbackToAll && result.requestedCount !== 'ALL') {
-      infoText = "ℹ️ تعداد درخواستی موجود نبود؛ حداکثر تعداد موجود انتخابی شما در مخزن ارسال خواهد شد.";
-    }
     await showSubscriptionConfirm(chatId, result.link, "proto_menu", infoText);
     return true;
   }
@@ -1379,8 +1360,7 @@ async function processTextCommand(chatId, userId, text) {
     }
 
     if (parsed.intent === 'subscription') {
-      const count = parsed.count || 'ALL';
-      const link = getLink(parsed.format, parsed.source, count);
+      const link = getLink(parsed.format, parsed.source, parsed.protocol || 'ALL');
       if (!link) {
         await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
         return true;
@@ -1420,11 +1400,6 @@ async function processTextCommand(chatId, userId, text) {
     return true;
   }
 
-  if (cmd === "panel" || cmd === "پنل") {
-    await sendMessage(chatId, "🌐 <b>پنل عمومی آریستا</b>\n\nبرای دسترسی به پنل مدیریت روی دکمه زیر کلیک کنید:", panelButton());
-    return true;
-  }
-
   if (cmd === "channel" || cmd === "کانال") {
     const url = `https://t.me/${CONFIG.CHANNEL_USERNAME.replace("@", "")}`;
     await sendMessage(chatId, `📢 <b>کانال رسمی آریستا</b>\n\n${url}`, makeKeyboard([
@@ -1439,17 +1414,18 @@ async function processTextCommand(chatId, userId, text) {
       await sendMessage(chatId, "❌ لطفاً یکی از گزینه‌های زیر را وارد کنید:\n📡 Telegram\n🐙 GitHub\n⚡ Combined");
       return true;
     }
-    setUserState(userId, "waiting_count", { format: state.format, source: cmd });
-    await sendMessage(chatId, "🔢 تعداد کانفیگ‌های مورد نظر را انتخاب کنید:\n50 100 150 200 250 300 400 500 ALL");
+    setUserState(userId, "waiting_subscription_protocol", { format: state.format, source: cmd });
+    await sendMessage(chatId, "🧩 پروتکل مورد نظر را انتخاب کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA HYSTERIA2 TUIC WIREGUARD OTHER");
     return true;
   }
 
-  if (state.state === "waiting_count") {
-    if (!COUNTS.includes(cmd.toUpperCase())) {
-      await sendMessage(chatId, "❌ لطفاً یکی از مقادیر زیر را وارد کنید:\n50 100 150 200 250 300 400 500 ALL");
+  if (state.state === "waiting_subscription_protocol") {
+    const protocol = cmd.toUpperCase() === "ALL" ? "ALL" : cmd.toLowerCase();
+    if (!isValidProtocol(protocol)) {
+      await sendMessage(chatId, "❌ پروتکل معتبر نیست. گزینه‌ها: ALL، VLESS، VMESS، TROJAN، SS، HYSTERIA، HYSTERIA2، TUIC، WIREGUARD، OTHER");
       return true;
     }
-    const link = getLink(state.format, state.source, cmd.toUpperCase());
+    const link = getLink(state.format, state.source, protocol);
     if (!link) {
       await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
       clearUserState(userId);
@@ -1494,7 +1470,7 @@ async function processTextCommand(chatId, userId, text) {
       return true;
     }
     setUserState(userId, "waiting_protocol", { format: state.format, source: cmd });
-    await sendMessage(chatId, "🧩 پروتکل مورد نظر را انتخاب کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA2");
+    await sendMessage(chatId, "🧩 پروتکل مورد نظر را انتخاب کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA HYSTERIA2 TUIC WIREGUARD OTHER");
     return true;
   }
 
@@ -1502,10 +1478,11 @@ async function processTextCommand(chatId, userId, text) {
     const protocolCmd = cmd.toUpperCase();
     const validProtocols = PROTOCOLS.map(p => p.toUpperCase());
     if (!validProtocols.includes(protocolCmd)) {
-      await sendMessage(chatId, "❌ لطفاً یکی از پروتکل‌های زیر را وارد کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA2");
+      await sendMessage(chatId, "❌ لطفاً یکی از پروتکل‌های زیر را وارد کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA HYSTERIA2 TUIC WIREGUARD OTHER");
       return true;
     }
-    const result = await resolveProtocolSubscription(state.format, state.source, cmd.toLowerCase(), 'ALL');
+    const selectedProtocol = protocolCmd === "ALL" ? "ALL" : cmd.toLowerCase();
+    const result = await resolveProtocolSubscription(state.format, state.source, selectedProtocol, 'ALL');
     if (!result || !result.link) {
       await sendMessage(chatId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
       clearUserState(userId);
@@ -1551,11 +1528,11 @@ async function processTextCommand(chatId, userId, text) {
 
   const isNumber = !isNaN(cmd) && cmd !== "";
   if (isNumber || ["all", "other"].includes(cmd)) {
-    await sendMessage(chatId, "❌ لطفاً ابتدا نوع فرمت و منبع را انتخاب کنید.\nمثال:\n/txt\ntelegram\n100");
+    await sendMessage(chatId, "❌ لطفاً ابتدا نوع فرمت و منبع را انتخاب کنید.\nمثال:\n/txt\ntelegram\nvless");
     return true;
   }
 
-  await sendMessage(chatId, "❌ دستور شناخته نشد. دستورات موجود:\n/start\n/menu\n/help\n/txt\n/json\n/yaml\n/port\n/protocol\n/channel\n/panel");
+  await sendMessage(chatId, "❌ دستور شناخته نشد. دستورات موجود:\n/start\n/menu\n/help\n/txt\n/json\n/yaml\n/port\n/protocol\n/channel");
   return true;
 }
 
@@ -1629,6 +1606,32 @@ async function callbackHandler(query) {
     );
   }
 
+  if (data.startsWith("feature|")) {
+    const feature = data.split("|")[1];
+    if (!["smart", "optimize"].includes(feature)) return editMessage(chatId, msgId, "❌ گزینه نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "📄 فرمت خروجی را انتخاب کنید:", featureFormatMenu(feature));
+  }
+
+  if (data.startsWith("featurefmt|")) {
+    const [, feature, format] = data.split("|");
+    if (!["smart", "optimize"].includes(feature) || !isValidFormat(format)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "📡 منبع را انتخاب کنید:", sourceMenu(`featuresrc|${feature}|${format}`));
+  }
+
+  if (data.startsWith("featuresrc|")) {
+    const [, feature, format, source] = data.split("|");
+    if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر!", mainMenu());
+    return editMessage(chatId, msgId, "🧩 پروتکل را انتخاب کنید:", protocolMenu(`featureproto|${feature}|${format}|${source}`, FEATURE_PROTOCOLS));
+  }
+
+  if (data.startsWith("featureproto|")) {
+    const [, feature, format, source, protocol] = data.split("|");
+    const link = getFeatureUrl(feature, format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک قابلیت مورد نظر یافت نشد.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "menu_main" });
+    return editMessage(chatId, msgId, "✅ لینک قابلیت آماده است.\n\nبرای دریافت روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("menu_main"));
+  }
+
   if (data === "check_mem") {
     const isMember = await checkMember(userId);
     if (isMember) {
@@ -1687,33 +1690,20 @@ async function callbackHandler(query) {
     return editMessage(
       chatId,
       msgId,
-      "🔢 تعداد کانفیگ‌های مورد نظر را انتخاب کنید:",
-      countMenu(`cnt|${format}|${source}`)
+      "🧩 پروتکل مورد نظر را انتخاب کنید:",
+      protocolMenu(`subproto|${format}|${source}`)
     );
   }
 
-  if (data.startsWith("cnt|")) {
+  if (data.startsWith("subproto|")) {
     const parts = data.split("|");
     const format = parts[1];
     const source = parts[2];
-    const count = parts[3];
-    const link = getLink(format, source, count);
-    if (!link) {
-      return editMessage(
-        chatId,
-        msgId,
-        "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.",
-        mainMenu()
-      );
-    }
-    const linkData = link;
-    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: linkData, backData: "menu_main" });
-    return editMessage(
-      chatId,
-      msgId,
-      "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.",
-      subscriptionConfirmKeyboard("menu_main")
-    );
+    const protocol = parts[3];
+    const link = getLink(format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "menu_main" });
+    return editMessage(chatId, msgId, "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("menu_main"));
   }
 
   if (data.startsWith("portfmt|")) {
@@ -1790,12 +1780,10 @@ async function callbackHandler(query) {
     const format = parts[1];
     const source = parts[2];
     const protocol = parts[3];
-    return editMessage(
-      chatId,
-      msgId,
-      "🔢 تعداد کانفیگ‌های پروتکل را انتخاب کنید:",
-      protocolCountMenu(`protocnt|${format}|${source}|${protocol}`)
-    );
+    const link = await getProtocolLink(format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "proto_menu" });
+    return editMessage(chatId, msgId, "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("proto_menu"));
   }
 
   if (data.startsWith("protocnt|")) {
