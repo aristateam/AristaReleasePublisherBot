@@ -1,5 +1,5 @@
 const CONFIG = {
-  BOT_TOKEN: "8774477383:AAHtNa9rNXmm0E9BIiZuITtxtK1JnCcx-co",
+  BOT_TOKEN: "",
   CHANNEL_USERNAME: "@aristapanel",
   CHANNEL_ID: "@aristapanel",
   GITHUB_RAW: "https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/",
@@ -55,71 +55,43 @@ function isValidProtocol(protocol) {
   return PROTOCOLS.includes(protocol);
 }
 
-function buildSubscriptionUrl(format, source, count) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidCount(count)) {
-    return null;
-  }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
-  const folder = format === "txt" ? "configs.txt" : `config.${format}`;
-  return `${base}${folder}/${source}/ALL/${count}.${extension}`;
+function buildSubscriptionUrl(format, source, protocol = "ALL") {
+  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) return null;
+  const extension = format;
+  const folder = format === "txt" ? "configs.txt" : "config." + format;
+  if (protocol === "ALL") return CONFIG.GITHUB_RAW + folder + "/" + source + "/ALL/ALL." + extension;
+  return CONFIG.GITHUB_RAW + folder + "/" + source + "/" + protocol + "." + extension;
 }
 
 function buildPortSubscriptionUrl(format, source, port) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidPort(port)) {
-    return null;
-  }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
-  const folder = format === "txt" ? "port.txt" : `port.${format}`;
-  let filename;
-  if (port === "ALL") {
-    filename = `all_ports.${extension}`;
-  } else if (port === "other") {
-    filename = `other_ports.${extension}`;
-  } else {
-    filename = `port_${port}.${extension}`;
-  }
-  return `${base}${folder}/${source}/${filename}`;
+  if (!isValidFormat(format) || !isValidSource(source) || !isValidPort(port)) return null;
+  const extension = format;
+  const folder = format === "txt" ? "port.txt" : "port." + format;
+  const filename = port === "ALL" ? "all_ports." + extension : port === "other" ? "other_ports." + extension : "port_" + port + "." + extension;
+  return CONFIG.GITHUB_RAW + folder + "/" + source + "/" + filename;
 }
 
-async function buildProtocolSubscriptionUrl(format, source, protocol, count) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
-    return null;
-  }
-  const base = CONFIG.GITHUB_RAW;
-  const extension = format === "txt" ? "txt" : format === "json" ? "json" : "yaml";
-  const folder = format === "txt" ? "configs.txt" : `config.${format}`;
-  const finalCount = count && isValidCount(count) ? count : "ALL";
-  
-  if (protocol === "ALL") {
-    return `${base}${folder}/${source}/ALL/${finalCount}.${extension}`;
-  }
-  
-  const specificUrl = `${base}${folder}/${source}/${protocol}/${finalCount}.${extension}`;
-  
-  try {
-    const response = await fetch(specificUrl, { method: 'HEAD' });
-    if (response.status === 200) {
-      return specificUrl;
-    }
-  } catch (error) {
-    console.log('File check failed, using fallback:', error);
-  }
-  
-  return `${base}${folder}/${source}/${protocol}/ALL.${extension}`;
+async function buildProtocolSubscriptionUrl(format, source, protocol) {
+  return buildSubscriptionUrl(format, source, protocol);
 }
 
-function getLink(format, source, count) {
-  return buildSubscriptionUrl(format, source, count);
+function getLink(format, source, protocol = "ALL") {
+  return buildSubscriptionUrl(format, source, protocol);
 }
 
 function getPortLink(format, source, port) {
   return buildPortSubscriptionUrl(format, source, port);
 }
 
-function getProtocolLink(format, source, protocol, count) {
-  return buildProtocolSubscriptionUrl(format, source, protocol, count);
+function getProtocolLink(format, source, protocol) {
+  return buildProtocolSubscriptionUrl(format, source, protocol);
+}
+
+function getFeatureUrl(feature, format, source, protocol = "ALL") {
+  if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) return null;
+  const folder = feature === "smart" ? "SmartConfigMixer" : "optimizeConfigs";
+  const path = protocol === "ALL" ? source + "/ALL/ALL." + format : source + "/" + protocol + "." + format;
+  return CONFIG.GITHUB_RAW + folder + "." + format + "/" + path;
 }
 
 function getQuickLink(client) {
@@ -950,306 +922,9 @@ async function showSubscriptionConfirm(chatId, subscriptionLink, backData = "men
   );
 }
 
-function countConfigsInContent(content, format) {
-  if (!content) return 0;
-  const trimmed = content.trim();
-  if (!trimmed) return 0;
-  
-  if (format === 'txt') {
-    const lines = trimmed.split('\n').filter(line => {
-      const cleanLine = line.trim();
-      return cleanLine && !cleanLine.startsWith('#') && !cleanLine.startsWith('//') && cleanLine.length > 10;
-    });
-    return lines.length;
-  }
-  
-  if (format === 'json') {
-    try {
-      const data = JSON.parse(trimmed);
-      
-      // اگر داده آرایه باشد
-      if (Array.isArray(data)) {
-        return data.filter(item => item && typeof item === 'object').length;
-      }
-      
-      // اگر داده آبجکت باشد
-      if (data && typeof data === 'object') {
-        // چک کردن ساختارهای رایج JSON
-        // 1. ساختار { "proxies": [...] }
-        if (data.proxies && Array.isArray(data.proxies)) {
-          return data.proxies.filter(proxy => proxy && typeof proxy === 'object').length;
-        }
-        // 2. ساختار { "outbounds": [...] }
-        if (data.outbounds && Array.isArray(data.outbounds)) {
-          return data.outbounds.filter(outbound => outbound && typeof outbound === 'object').length;
-        }
-        // 3. ساختار { "inbounds": [...] }
-        if (data.inbounds && Array.isArray(data.inbounds)) {
-          return data.inbounds.filter(inbound => inbound && typeof inbound === 'object').length;
-        }
-        // 4. ساختار { "servers": [...] }
-        if (data.servers && Array.isArray(data.servers)) {
-          return data.servers.filter(server => server && typeof server === 'object').length;
-        }
-        // 5. ساختار { "configs": [...] }
-        if (data.configs && Array.isArray(data.configs)) {
-          return data.configs.filter(config => config && typeof config === 'object').length;
-        }
-        // 6. ساختار { "subscriptions": [...] }
-        if (data.subscriptions && Array.isArray(data.subscriptions)) {
-          return data.subscriptions.filter(sub => sub && typeof sub === 'object').length;
-        }
-        // 7. اگر کلیدهای اصلی پروکسی باشند
-        const keys = Object.keys(data);
-        const proxyKeys = keys.filter(key => {
-          const value = data[key];
-          return value && typeof value === 'object' && !Array.isArray(value) && 
-                 (key.includes('proxy') || key.includes('server') || key.includes('outbound') || 
-                  key.includes('inbound') || key.includes('config') || key.includes('subscription'));
-        });
-        if (proxyKeys.length > 0) {
-          return proxyKeys.length;
-        }
-        // 8. اگر هیچ ساختار خاصی نبود، تعداد کلیدهای آبجکت را بشمار
-        return Object.keys(data).filter(key => {
-          const value = data[key];
-          return value && typeof value === 'object' && !Array.isArray(value);
-        }).length;
-      }
-      return 0;
-    } catch (e) {
-      console.error('JSON Parse Error:', e);
-      return 0;
-    }
-  }
-  
-  if (format === 'yaml') {
-    const lines = trimmed.split('\n').filter(line => {
-      const cleanLine = line.trim();
-      if (!cleanLine) return false;
-      if (cleanLine.startsWith('#')) return false;
-      if (cleanLine.startsWith('---')) return false;
-      if (cleanLine.startsWith('...')) return false;
-      return true;
-    });
-    let proxyCount = 0;
-    let inProxies = false;
-    let currentIndent = -1;
-    
-    for (const line of lines) {
-      const trimmedLine = line.trim();
-      if (!trimmedLine) continue;
-      
-      if (trimmedLine.startsWith('proxies:') || trimmedLine.includes('proxies:')) {
-        inProxies = true;
-        currentIndent = line.search(/\S/);
-        continue;
-      }
-      
-      if (inProxies) {
-        const indent = line.search(/\S/);
-        if (indent <= currentIndent && line.trim() && !line.trim().startsWith('#')) {
-          inProxies = false;
-          continue;
-        }
-        if (indent > currentIndent && line.trim() && !line.trim().startsWith('-')) {
-          continue;
-        }
-        if (line.trim().startsWith('-') && line.trim().length > 2) {
-          proxyCount++;
-        }
-      }
-    }
-    
-    if (proxyCount > 0) return proxyCount;
-    
-    const proxyLines = lines.filter(line => {
-      const cleanLine = line.trim();
-      return cleanLine.startsWith('- ') && cleanLine.length > 3;
-    });
-    return proxyLines.length > 0 ? proxyLines.length : Math.floor(lines.length / 3);
-  }
-  
-  return 0;
-}
-
-const INVENTORY_CACHE = new Map();
-const CACHE_TTL = 5 * 60 * 1000;
-
-async function getProtocolInventory(format, source, protocol) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
-    return null;
-  }
-  
-  const cacheKey = `${format}|${source}|${protocol}`;
-  const cached = INVENTORY_CACHE.get(cacheKey);
-  if (cached && (Date.now() - cached.timestamp) < CACHE_TTL) {
-    return cached.data;
-  }
-  
-  const allLink = await buildProtocolSubscriptionUrl(format, source, protocol, 'ALL');
-  if (!allLink) return null;
-  
-  try {
-    const response = await fetch(allLink);
-    if (!response.ok) {
-      return null;
-    }
-    
-    const content = await response.text();
-    const totalCount = countConfigsInContent(content, format);
-    
-    const counts = {};
-    for (const count of COUNTS) {
-      if (count === 'ALL') {
-        counts[count] = totalCount;
-        continue;
-      }
-      
-      const countLink = await buildProtocolSubscriptionUrl(format, source, protocol, count);
-      if (countLink) {
-        try {
-          const countResponse = await fetch(countLink, { method: 'HEAD' });
-          if (countResponse.ok) {
-            const countContentResponse = await fetch(countLink);
-            if (countContentResponse.ok) {
-              const countContent = await countContentResponse.text();
-              const actualCount = countConfigsInContent(countContent, format);
-              // فقط اگه تعداد واقعی با تعداد درخواستی مطابقت داشت یا بیشتر بود، ذخیره کن
-              if (actualCount > 0) {
-                counts[count] = actualCount;
-              } else {
-                // اگه تعداد 0 بود، سعی کن با HEAD چک کنی که فایل وجود داره
-                counts[count] = parseInt(count);
-              }
-            } else {
-              counts[count] = 0;
-            }
-          } else {
-            counts[count] = 0;
-          }
-        } catch (e) {
-          console.error(`Error checking count ${count}:`, e);
-          counts[count] = 0;
-        }
-      } else {
-        counts[count] = 0;
-      }
-    }
-    
-    const inventory = {
-      totalCount: totalCount,
-      counts: counts,
-      allLink: allLink
-    };
-    
-    INVENTORY_CACHE.set(cacheKey, {
-      data: inventory,
-      timestamp: Date.now()
-    });
-    
-    return inventory;
-  } catch (e) {
-    console.error('Error getting inventory:', e);
-    return null;
-  }
-}
-
-async function resolveProtocolSubscription(format, source, protocol, requestedCount) {
-  if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
-    return null;
-  }
-  
-  if (requestedCount === 'ALL') {
-    const link = await getProtocolLink(format, source, protocol, 'ALL');
-    if (!link) return null;
-    return {
-      link: link,
-      requestedCount: 'ALL',
-      actualCount: null,
-      usedCount: 'ALL',
-      fallbackToAll: false
-    };
-  }
-  
-  const inventory = await getProtocolInventory(format, source, protocol);
-  if (!inventory) {
-    const fallbackLink = await getProtocolLink(format, source, protocol, 'ALL');
-    if (!fallbackLink) return null;
-    return {
-      link: fallbackLink,
-      requestedCount: requestedCount,
-      actualCount: null,
-      usedCount: 'ALL',
-      fallbackToAll: true
-    };
-  }
-  
-  const requestedAvailable = inventory.counts[requestedCount] || 0;
-  const totalAvailable = inventory.totalCount || 0;
-  
-  // برای JSON، اگه فایل با تعداد درخواستی وجود داشته باشه (حتی اگه countConfigsInContent صفر برگردونه)
-  // سعی کن با HEAD چک کنی
-  if (requestedAvailable <= 0) {
-    // سعی کن با HEAD چک کنی که فایل وجود داره
-    const countLink = await buildProtocolSubscriptionUrl(format, source, protocol, requestedCount);
-    if (countLink) {
-      try {
-        const headResponse = await fetch(countLink, { method: 'HEAD' });
-        if (headResponse.ok) {
-          // فایل وجود داره، پس از اون استفاده کن
-          return {
-            link: countLink,
-            requestedCount: requestedCount,
-            actualCount: requestedAvailable,
-            usedCount: requestedCount,
-            fallbackToAll: false
-          };
-        }
-      } catch (e) {
-        console.error('Error checking count file:', e);
-      }
-    }
-  }
-  
-  if (requestedAvailable > 0 && requestedAvailable >= parseInt(requestedCount)) {
-    const link = await getProtocolLink(format, source, protocol, requestedCount);
-    if (link) {
-      return {
-        link: link,
-        requestedCount: requestedCount,
-        actualCount: requestedAvailable,
-        usedCount: requestedCount,
-        fallbackToAll: false
-      };
-    }
-  }
-  
-  if (totalAvailable > 0) {
-    const fallbackLink = inventory.allLink;
-    if (fallbackLink) {
-      return {
-        link: fallbackLink,
-        requestedCount: requestedCount,
-        actualCount: requestedAvailable,
-        usedCount: 'ALL',
-        fallbackToAll: true
-      };
-    }
-  }
-  
-  const fallbackLink = await getProtocolLink(format, source, protocol, 'ALL');
-  if (fallbackLink) {
-    return {
-      link: fallbackLink,
-      requestedCount: requestedCount,
-      actualCount: requestedAvailable,
-      usedCount: 'ALL',
-      fallbackToAll: true
-    };
-  }
-  
-  return null;
+async function resolveProtocolSubscription(format, source, protocol) {
+  const link = getProtocolLink(format, source, protocol);
+  return link ? { link: link, requestedCount: null, actualCount: null, usedCount: "ALL", fallbackToAll: false } : null;
 }
 
 async function processTextCommand(chatId, userId, text) {
@@ -1888,10 +1563,13 @@ async function messageHandler(chatId, userId, text, msgId) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
+    CONFIG.BOT_TOKEN = env?.TELEGRAM_BOT_TOKEN || env?.BOT_TOKEN || "";
     if (request.method !== "POST") {
       return new Response("✅ AriataPanel Bot is running!", { status: 200 });
     }
+
+    if (!CONFIG.BOT_TOKEN) return new Response("Telegram bot token is not configured", { status: 503 });
 
     try {
       const body = await request.json();
