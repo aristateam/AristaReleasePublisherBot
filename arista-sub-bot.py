@@ -680,10 +680,11 @@ function getHelpText() {
   text += "1️⃣ استفاده از دکمه‌های شیشه‌ای\n";
   text += "2️⃣ تایپ دستی (مثال‌ها):\n\n";
   text += "📥 <b>نمونه درخواست‌ها:</b>\n";
-  text += "• ساب 50 تلگرام برای ویتوری\n";
-  text += "• ساب 100 گیتهاب برای هیدیفای\n";
-  text += "• کانفیگ 400 کلش متا تلگرام\n";
-  text += "• ساب ALL سینگ باکس ترکیبی\n";
+  text += "• ساب تلگرام برای ویتوری\n";
+  text += "• ساب ss گیتهاب برای هیدیفای\n";
+  text += "• کانفیگ vmess ترکیبی\n";
+  text += "• SmartConfigMixer txt github ss\n";
+  text += "• optimizeConfigs json telegram\n";
   text += "• ساب vless تلگرام برای ویتوری\n";
   text += "• کانفیگ vmess گیتهاب برای هیدیفای\n";
   text += "• کانفیگ trojan کلش متا\n";
@@ -694,7 +695,8 @@ function getHelpText() {
   text += "• دانلود کارینگ\n\n";
   text += "📊 <b>دریافت کامل اشتراک یا تفکیک بر اساس پروتکل:</b>\n\n";
   text += "🧩 <b>پروتکل‌های پشتیبانی‌شده:</b>\n";
-  text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA2\n\n";
+  text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA • HYSTERIA2 • TUIC • WIREGUARD • OTHER\n\n";
+  text += "🧠 SmartConfigMixer و optimizeConfigs در فرمت‌های TXT، JSON و YAML در دسترس هستند.\n\n";
   text += "⚡ <b>لینک سریع</b>\n";
   text += "برای دریافت سریع Subscription فقط نام برنامه را بنویسید.\n";
   text += "💡 با لمس هر نام، همان نام کپی می‌شود.\n\n";
@@ -1054,14 +1056,14 @@ async function processTextCommand(chatId, userId, text) {
       return true;
     }
     setUserState(userId, "waiting_subscription_protocol", { format: state.format, source: cmd });
-    await sendMessage(chatId, "🧩 پروتکل مورد نظر را انتخاب کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA2");
+    await sendMessage(chatId, "🧩 پروتکل مورد نظر را انتخاب کنید:\nALL VLESS VMESS TROJAN SS HYSTERIA HYSTERIA2 TUIC WIREGUARD OTHER");
     return true;
   }
 
   if (state.state === "waiting_subscription_protocol") {
     const protocol = cmd.toLowerCase();
     if (!isValidProtocol(protocol)) {
-      await sendMessage(chatId, "❌ یکی از پروتکل‌های ALL، VLESS، VMESS، TROJAN، SS یا HYSTERIA2 را وارد کنید.");
+      await sendMessage(chatId, "❌ پروتکل معتبر نیست. گزینه‌ها: ALL، VLESS، VMESS، TROJAN، SS، HYSTERIA، HYSTERIA2، TUIC، WIREGUARD، OTHER");
       return true;
     }
     const link = getLink(state.format, state.source, protocol);
