@@ -1061,7 +1061,7 @@ async function processTextCommand(chatId, userId, text) {
   }
 
   if (state.state === "waiting_subscription_protocol") {
-    const protocol = cmd.toLowerCase();
+    const protocol = cmd.toUpperCase() === "ALL" ? "ALL" : cmd.toLowerCase();
     if (!isValidProtocol(protocol)) {
       await sendMessage(chatId, "❌ پروتکل معتبر نیست. گزینه‌ها: ALL، VLESS، VMESS، TROJAN، SS، HYSTERIA، HYSTERIA2، TUIC، WIREGUARD، OTHER");
       return true;
