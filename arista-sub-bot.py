@@ -1,9 +1,8 @@
 const CONFIG = {
-  BOT_TOKEN: "",
+  BOT_TOKEN: "8774477383:AAHtNa9rNXmm0E9BIiZuITtxtK1JnCcx-co",
   CHANNEL_USERNAME: "@aristapanel",
   CHANNEL_ID: "@aristapanel",
   GITHUB_RAW: "https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/",
-  WEB_PANEL: "https://arista-panel.arista-panel.workers.dev/",
 };
 
 const SOURCES = [
