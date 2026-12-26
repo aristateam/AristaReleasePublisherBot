@@ -537,6 +537,10 @@ function mainMenu() {
       { text: "🔢 تفکیک پورت", data: "port_menu" },
     ],
     [
+      { text: "🧠 SmartConfigMixer", data: "feature|smart" },
+      { text: "⚙️ optimizeConfigs", data: "feature|optimize" },
+    ],
+    [
       { text: "⚡ لینک سریع", data: "quick_help" },
       { text: "🌐 پنل عمومی", url: CONFIG.WEB_PANEL },
     ],
@@ -568,6 +572,13 @@ function countMenu(prefix) {
   }
   rows.push(backBtn());
   return makeKeyboard(rows);
+}
+
+function featureFormatMenu(feature) {
+  return makeKeyboard([
+    [{ text: "📄 TXT", data: "featurefmt|" + feature + "|txt" }, { text: "📦 JSON", data: "featurefmt|" + feature + "|json" }, { text: "🛡 YAML", data: "featurefmt|" + feature + "|yaml" }],
+    backBtn()
+  ]);
 }
 
 function portFormatMenu() {
