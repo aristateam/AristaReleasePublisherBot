@@ -14,7 +14,8 @@ const SOURCES = [
 
 const PORTS = ["80", "443", "8080", "8443", "2096", "2087", "2053", "8880", "2083", "2086", "2095", "2052", "9443", "other", "ALL"];
 
-const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
+const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria", "hysteria2", "tuic", "wireguard", "other"];
+const FEATURE_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
 
 const CLIENT_CONFIG = {
   hiddify: { format: 'txt', displayName: 'Hiddify' },
@@ -82,7 +83,7 @@ function getProtocolLink(format, source, protocol) {
 }
 
 function getFeatureUrl(feature, format, source, protocol = "ALL") {
-  if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) return null;
+  if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source) || !FEATURE_PROTOCOLS.includes(protocol)) return null;
   const folder = feature === "smart" ? "SmartConfigMixer" : "optimizeConfigs";
   const path = protocol === "ALL" ? source + "/ALL/ALL." + format : source + "/" + protocol + "." + format;
   return CONFIG.GITHUB_RAW + folder + "." + format + "/" + path;
@@ -167,7 +168,11 @@ const PROTOCOL_MAP = new Map([
   ['vmess', new Set(['vmess', 'وی مس', 'ویمس', 'vm', 'وی‌مس', 'ومس'])],
   ['trojan', new Set(['trojan', 'تروجان', 'تراجان', 'tr', 'تروژان', 'تروجن'])],
   ['ss', new Set(['ss', 'شادوساکس', 'شادو ساکس', 'shadowsocks', 'shadow socks', 'سایه سوکس', 'شادو', 'ساکس'])],
-  ['hysteria2', new Set(['hysteria2', 'hysteria', 'هیستریا', 'هیستریا۲', 'hy2', 'hy', 'هیستریا دو', 'هیستریا ۲'])]
+  ['hysteria', new Set(['hysteria', 'هیستریا'])],
+  ['hysteria2', new Set(['hysteria2', 'هیستریا۲', 'hy2', 'hy', 'هیستریا دو', 'هیستریا ۲'])],
+  ['tuic', new Set(['tuic', 'توییک'])],
+  ['wireguard', new Set(['wireguard', 'wire guard', 'وایرگارد', 'وایر گارد'])],
+  ['other', new Set(['other', 'سایر', 'متفرقه'])]
 ]);
 
 const CLIENT_MAP = new Map([
