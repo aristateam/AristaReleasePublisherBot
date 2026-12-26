@@ -561,8 +561,8 @@ function protocolSourceMenu(prefix) {
   return makeKeyboard(rows);
 }
 
-function protocolMenu(prefix) {
-  const buttons = PROTOCOLS.map(protocol => ({
+function protocolMenu(prefix, protocols = PROTOCOLS) {
+  const buttons = protocols.map(protocol => ({
     text: protocol === "ALL" ? "♾ ALL" : protocol.toUpperCase(),
     data: `${prefix}|${protocol}`,
   }));
@@ -1252,7 +1252,7 @@ async function callbackHandler(query) {
   if (data.startsWith("featuresrc|")) {
     const [, feature, format, source] = data.split("|");
     if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر!", mainMenu());
-    return editMessage(chatId, msgId, "🧩 پروتکل را انتخاب کنید:", protocolMenu("featureproto|" + feature + "|" + format + "|" + source));
+    return editMessage(chatId, msgId, "🧩 پروتکل را انتخاب کنید:", protocolMenu("featureproto|" + feature + "|" + format + "|" + source, FEATURE_PROTOCOLS));
   }
 
   if (data.startsWith("featureproto|")) {
