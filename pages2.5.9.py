@@ -10,18 +10,18 @@ const CONFIG_SOURCES = {
 
 const CONFIG_URLS = {
   telegram: {
-    vless: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/vless/ALL.txt",
-    vmess: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/vmess/ALL.txt",
-    ss: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/ss/ALL.txt",
-    trojan: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/trojan/ALL.txt",
-    hysteria2: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/hysteria2/ALL.txt"
+    vless: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/vless.txt",
+    vmess: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/vmess.txt",
+    ss: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/ss.txt",
+    trojan: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/trojan.txt",
+    hysteria2: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/hysteria2.txt"
   },
   github: {
-    vless: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/vless/ALL.txt",
-    vmess: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/vmess/ALL.txt",
-    ss: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/ss/ALL.txt",
-    trojan: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/trojan/ALL.txt",
-    hysteria2: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/hysteria2/ALL.txt"
+    vless: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/vless.txt",
+    vmess: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/vmess.txt",
+    ss: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/ss.txt",
+    trojan: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/trojan.txt",
+    hysteria2: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/github/hysteria2.txt"
   }
 };
 
@@ -1148,7 +1148,7 @@ class ConfigProcessor {
         case 'tuic':
           if (effectiveSni) protocolSettings.sni = effectiveSni;
           break;
-        case 'shadowsocks':
+        case 'ss':
           if (plugin) protocolSettings.plugin = plugin;
           break;
         case 'vmess':
