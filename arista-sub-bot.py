@@ -1393,39 +1393,16 @@ async function callbackHandler(query) {
   }
 
   if (data.startsWith("src|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    return editMessage(
-      chatId,
-      msgId,
-      "🔢 تعداد کانفیگ‌های مورد نظر را انتخاب کنید:",
-      countMenu(`cnt|${format}|${source}`)
-    );
+    const [, format, source] = data.split("|");
+    return editMessage(chatId, msgId, "🧩 پروتکل مورد نظر را انتخاب کنید:", protocolMenu("subproto|" + format + "|" + source));
   }
 
-  if (data.startsWith("cnt|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    const count = parts[3];
-    const link = getLink(format, source, count);
-    if (!link) {
-      return editMessage(
-        chatId,
-        msgId,
-        "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.",
-        mainMenu()
-      );
-    }
-    const linkData = link;
-    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: linkData, backData: "menu_main" });
-    return editMessage(
-      chatId,
-      msgId,
-      "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.",
-      subscriptionConfirmKeyboard("menu_main")
-    );
+  if (data.startsWith("subproto|")) {
+    const [, format, source, protocol] = data.split("|");
+    const link = getLink(format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک مورد نظر یافت نشد.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "menu_main" });
+    return editMessage(chatId, msgId, "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("menu_main"));
   }
 
   if (data.startsWith("portfmt|")) {
@@ -1498,61 +1475,11 @@ async function callbackHandler(query) {
   }
 
   if (data.startsWith("protosel|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    const protocol = parts[3];
-    return editMessage(
-      chatId,
-      msgId,
-      "🔢 تعداد کانفیگ‌های پروتکل را انتخاب کنید:",
-      protocolCountMenu(`protocnt|${format}|${source}|${protocol}`)
-    );
-  }
-
-  if (data.startsWith("protocnt|")) {
-    const parts = data.split("|");
-    const format = parts[1];
-    const source = parts[2];
-    const protocol = parts[3];
-    const count = parts[4];
-    
-    if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol) || !isValidCount(count)) {
-      return editMessage(
-        chatId,
-        msgId,
-        "❌ اطلاعات نامعتبر! لطفاً دوباره تلاش کنید.",
-        mainMenu()
-      );
-    }
-    
-    const result = await resolveProtocolSubscription(format, source, protocol, count);
-    if (!result || !result.link) {
-      return editMessage(
-        chatId,
-        msgId,
-        "❌ لینک مورد نظر یافت نشد. لطفاً دوباره تلاش کنید.",
-        mainMenu()
-      );
-    }
-    
-    let infoText = "";
-    if (result.fallbackToAll && result.requestedCount !== 'ALL') {
-      infoText = "ℹ️ تعداد درخواستی موجود نبود؛ حداکثر تعداد موجود انتخابی شما در مخزن ارسال خواهد شد.";
-    }
-    
+    const [, format, source, protocol] = data.split("|");
+    const result = await resolveProtocolSubscription(format, source, protocol);
+    if (!result || !result.link) return editMessage(chatId, msgId, "❌ لینک مورد نظر یافت نشد.", mainMenu());
     setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: result.link, backData: "proto_menu" });
-    let message = "✅ Subscription آماده است.\n\n";
-    if (infoText) {
-      message += infoText + "\n\n";
-    }
-    message += "برای دریافت، روی دکمه زیر بزنید.";
-    return editMessage(
-      chatId,
-      msgId,
-      message,
-      subscriptionConfirmKeyboard("proto_menu")
-    );
+    return editMessage(chatId, msgId, "✅ Subscription آماده است.\n\nبرای دریافت، روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("proto_menu"));
   }
 
   if (data === "channel") {
