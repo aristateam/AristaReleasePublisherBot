@@ -1,18 +1,123 @@
+12-27 20:23:25.112 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:23:25.108 18647 18647 I mali_gralloc: unregister: id=0x26700098365, base=0x0, importpid=18647
+12-27 20:23:25.107 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 20:23:25.102 18647 18684 D OpenGLRenderer: endAllActiveAnimators on 0xb400006f16a54980 (UnprojectedRipple) with handle 0xb400006e26a74540
+12-27 20:23:25.101 18647 18684 I mali_gralloc: unregister: id=0x26700098366, base=0x0, importpid=18647
+12-27 20:23:25.101 18647 18684 I mali_gralloc: unregister: id=0x26700098364, base=0x0, importpid=18647
+12-27 20:23:24.603 18647 18684 W Parcel  : Expecting binder but got null!
+12-27 20:23:24.588 18647 22013 I mali_gralloc: register: id=0x26700098369, importpid=-1
+12-27 20:23:24.586 18647 22013 I mali_gralloc: register: id=0x26700098368, importpid=-1
+12-27 20:23:24.584 18647 22013 I mali_gralloc: register: id=0x26700098367, importpid=-1
+12-27 20:23:24.580 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 20:23:24.514 18647 18647 I wm_on_top_resumed_gained_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:23:24.506 18647 18647 I wm_on_resume_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 20:23:24.503 18647 18647 I wm_on_start_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 20:23:24.502 18647 18647 I wm_on_create_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,performCreate]
+12-27 20:23:24.465 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:23:24.463 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:23:22.197 18647 21996 I mali_gralloc: register: id=0x26700098366, importpid=-1
+12-27 20:23:22.195 18647 21996 I mali_gralloc: register: id=0x26700098365, importpid=-1
+12-27 20:23:22.192 18647 21996 I mali_gralloc: register: id=0x26700098364, importpid=-1
+12-27 20:23:22.180 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 20:23:22.156 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:23:22.155 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:23:22.149 18647 18647 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-27 20:23:22.149 18647 18647 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+12-27 20:23:22.144 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:23:22.140 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:22:21.518 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 20:22:21.514 18647 18684 I mali_gralloc: unregister: id=0x26700098343, base=0x0, importpid=18647
+12-27 20:22:21.512 18647 18684 I mali_gralloc: unregister: id=0x26700098341, base=0x0, importpid=18647
+12-27 20:22:21.512 18647 18684 I mali_gralloc: unregister: id=0x26700098342, base=0x0, importpid=18647
+12-27 20:22:21.502 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:22:21.073 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:22:21.059 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:21:43.078 18647 18647 D WM-RemoteWorkManagerCli: Cleaning up.
+12-27 20:21:43.077 18647 18647 D WM-RemoteWMgr.Connectio: Binding died
+12-27 20:21:43.071 18647 18647 D WM-SessionHandler: Unbinding service
+12-27 20:21:43.059 21217 21217 D WM-RemoteWorkManagerCli: Cleaning up.
+12-27 20:21:43.058 21217 21217 D WM-RemoteWMgr.Connectio: Binding died
+12-27 20:21:43.053 21217 21217 D WM-SessionHandler: Unbinding service
+12-27 20:21:28.136 18647 21882 I mali_gralloc: register: id=0x26700098343, importpid=-1
+12-27 20:21:28.134 18647 21882 I mali_gralloc: register: id=0x26700098342, importpid=-1
+12-27 20:21:28.131 18647 21882 I mali_gralloc: register: id=0x26700098341, importpid=-1
+12-27 20:21:28.123 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 20:21:28.100 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:21:28.098 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:21:28.089 18647 18647 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-27 20:21:28.089 18647 18647 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+12-27 20:21:28.084 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:21:28.081 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:19:55.364 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 20:19:55.359 18647 18684 I mali_gralloc: unregister: id=0x267000982da, base=0x0, importpid=18647
+12-27 20:19:55.358 18647 18684 I mali_gralloc: unregister: id=0x267000982d9, base=0x0, importpid=18647
+12-27 20:19:55.356 18647 18684 I mali_gralloc: unregister: id=0x267000982d8, base=0x0, importpid=18647
+12-27 20:19:55.346 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:19:54.976 18807 18837 I GoLog   : from tcp:127.0.0.1:37452 accepted tcp:149.154.167.92:443 [socks >> proxy]
+--------- beginning of main
+12-27 20:19:54.931 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:19:54.916 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:19:32.777 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:19:32.777 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:19:32.774 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:19:32.774 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:19:29.184 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:19:28.771 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:19:28.755 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:19:17.756 18647 18647 I wm_on_destroy_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,performDestroy]
+12-27 20:19:17.741 18647 18647 I wm_on_stop_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,LIFECYCLER_STOP_ACTIVITY]
+12-27 20:19:17.175 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:19:17.174 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:19:17.173 18647 18647 I wm_on_activity_result_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 20:19:17.171 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:19:17.169 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:19:17.154 18647 18647 I wm_on_paused_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 20:19:17.152 18647 18647 I wm_on_top_resumed_lost_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:18:17.713 18647 18647 I wm_on_top_resumed_gained_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 20:18:17.712 18647 18647 I wm_on_resume_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 20:18:17.710 18647 18647 I wm_on_start_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 20:18:17.709 18647 18647 I wm_on_restart_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 20:18:11.882 18647 18647 I wm_on_stop_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 20:18:11.470 18647 18647 I wm_on_paused_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 20:18:11.454 18647 18647 I wm_on_top_resumed_lost_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:18:01.678 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:18:01.083 18647 18647 I wm_on_top_resumed_gained_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:18:01.075 18647 18647 I wm_on_resume_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 20:18:01.071 18647 18647 I wm_on_start_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 20:18:01.070 18647 18647 I wm_on_create_called: [125582516,com.aristavpn.app.ui.mobile.LogcatActivity,performCreate]
+12-27 20:18:01.018 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:18:01.016 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:17:41.663 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:17:41.662 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:17:41.653 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:17:41.650 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:16:12.523 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:16:12.106 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:16:12.093 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:16:01.177 18647 18647 I wm_on_destroy_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,performDestroy]
+12-27 20:16:01.161 18647 18647 I wm_on_stop_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,LIFECYCLER_STOP_ACTIVITY]
+12-27 20:16:00.555 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:16:00.554 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:16:00.552 18647 18647 I wm_on_activity_result_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 20:16:00.550 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:16:00.549 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:16:00.528 18647 18647 I wm_on_paused_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 20:16:00.526 18647 18647 I wm_on_top_resumed_lost_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:15:59.626 18647 18647 I wm_on_top_resumed_gained_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 20:15:59.624 18647 18647 I wm_on_resume_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 20:15:59.622 18647 18647 I wm_on_start_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 20:15:59.620 18647 18647 I wm_on_restart_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 20:15:41.538 18647 18647 I wm_on_stop_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 20:15:41.112 18647 18647 I wm_on_paused_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 20:15:41.099 18647 18647 I wm_on_top_resumed_lost_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:15:30.491 18647 18647 I wm_on_top_resumed_gained_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 20:15:30.490 18647 18647 I wm_on_resume_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 20:15:30.485 18647 18647 I wm_on_start_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 20:15:30.482 18647 18647 I wm_on_restart_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 20:14:57.022 18647 18647 I wm_on_stop_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 20:14:56.601 18647 18647 I wm_on_paused_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 20:14:56.584 18647 18647 I wm_on_top_resumed_lost_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
 12-27 20:14:41.896 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
-12-27 20:14:41.892 18647 18647 I mali_gralloc: unregister: id=0x267000981f4, base=0x0, importpid=18647
-12-27 20:14:41.892 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
-12-27 20:14:41.887 18647 18684 D OpenGLRenderer: endAllActiveAnimators on 0xb400006f16a54980 (UnprojectedRipple) with handle 0xb400006e26a69410
-12-27 20:14:41.886 18647 18684 I mali_gralloc: unregister: id=0x267000981f5, base=0x0, importpid=18647
-12-27 20:14:41.886 18647 18684 I mali_gralloc: unregister: id=0x267000981f3, base=0x0, importpid=18647
-12-27 20:14:41.413 18647 18725 I BLASTBufferQueue: VRI[LogcatActivity]#26 [graphic] releaseBufferCallback layer id is bufferId:80088255168592 framenumber:1
-12-27 20:14:41.399 18647 18684 I BLASTBufferQueue: VRI[LogcatActivity]#26 [graphic] trasaction addTransactionCompletedCallback
-12-27 20:14:41.384 18647 18684 W Parcel  : Expecting binder but got null!
-12-27 20:14:41.382 18647 18684 I BLASTBufferQueue: VRI[LogcatActivity]#26 [graphic] trasaction addTransactionCompletedCallback
-12-27 20:14:41.376 18647 21487 I mali_gralloc: register: id=0x267000981fa, importpid=-1
-12-27 20:14:41.374 18647 21487 I mali_gralloc: register: id=0x267000981f9, importpid=-1
-12-27 20:14:41.371 18647 21487 I mali_gralloc: register: id=0x267000981f8, importpid=-1
-12-27 20:14:41.366 18647 18647 I BLASTBufferQueue: VRI[LogcatActivity]#26 [graphic] create a new BBQ layer
-12-27 20:14:41.359 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
 12-27 20:14:41.315 18647 18647 I wm_on_top_resumed_gained_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
 12-27 20:14:41.308 18647 18647 I wm_on_resume_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
 12-27 20:14:41.305 18647 18647 I wm_on_start_called: [216058032,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
@@ -21,144 +126,17 @@
 12-27 20:14:41.267 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
 12-27 20:14:17.354 18647 18647 I wm_on_destroy_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,performDestroy]
 12-27 20:14:17.339 18647 18647 I wm_on_stop_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,LIFECYCLER_STOP_ACTIVITY]
-12-27 20:14:17.335 18647 18647 I mali_gralloc: unregister: id=0x267000981eb, base=0x0, importpid=18647
-12-27 20:14:17.333 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
-12-27 20:14:17.330 18647 18684 D OpenGLRenderer: endAllActiveAnimators on 0xb400006f16b42c80 (UnprojectedRipple) with handle 0xb400006e26a5f3c0
-12-27 20:14:17.329 18647 18684 I mali_gralloc: unregister: id=0x267000981ea, base=0x0, importpid=18647
-12-27 20:14:17.328 18647 18684 I mali_gralloc: unregister: id=0x267000981e9, base=0x0, importpid=18647
-12-27 20:14:16.797 18647 21467 I mali_gralloc: register: id=0x267000981f5, importpid=-1
-12-27 20:14:16.795 18647 21467 I mali_gralloc: register: id=0x267000981f4, importpid=-1
-12-27 20:14:16.792 18647 21467 I mali_gralloc: register: id=0x267000981f3, importpid=-1
-12-27 20:14:16.781 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
 12-27 20:14:16.757 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
 12-27 20:14:16.756 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
 12-27 20:14:16.755 18647 18647 I wm_on_activity_result_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
-12-27 20:14:16.752 18647 18647 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-27 20:14:16.752 18647 18647 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
 12-27 20:14:16.751 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
 12-27 20:14:16.750 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
 12-27 20:14:16.721 18647 18647 I wm_on_paused_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
 12-27 20:14:16.719 18647 18647 I wm_on_top_resumed_lost_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
-12-27 20:14:08.693 18647 21462 I mali_gralloc: register: id=0x267000981eb, importpid=-1
-12-27 20:14:08.691 18647 21462 I mali_gralloc: register: id=0x267000981ea, importpid=-1
-12-27 20:14:08.688 18647 21462 I mali_gralloc: register: id=0x267000981e9, importpid=-1
-12-27 20:14:08.681 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
 12-27 20:14:08.658 18647 18647 I wm_on_top_resumed_gained_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
 12-27 20:14:08.657 18647 18647 I wm_on_resume_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
 12-27 20:14:08.653 18647 18647 I wm_on_start_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
 12-27 20:14:08.652 18647 18647 I wm_on_restart_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
-12-27 20:13:53.487 18807 18829 I GoLog   : from tcp:127.0.0.1:53892 accepted tcp:149.154.167.92:443 [socks >> proxy]
-12-27 20:11:42.935 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub Hysteria2 subId=aristapanel_github_hysteria2 reason=subscription is not currently selected
-12-27 20:11:42.934 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub Trojan subId=aristapanel_github_trojan reason=subscription is not currently selected
-12-27 20:11:42.934 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub Shadowsocks subId=aristapanel_github_ss reason=subscription is not currently selected
-12-27 20:11:42.934 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub VMess subId=aristapanel_github_vmess reason=subscription is not currently selected
-12-27 20:11:42.933 18665 18692 D WM-GreedyScheduler: Cancelling work ID 59052db2-14d7-427d-8a80-40b0ba8dbcd3
-12-27 20:11:42.933 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub VLESS subId=aristapanel_github_vless reason=subscription is not currently selected
-12-27 20:11:42.933 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram Hysteria2 subId=aristapanel_telegram_hysteria2 reason=subscription is not currently selected
-12-27 20:11:42.932 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram Trojan subId=aristapanel_telegram_trojan reason=subscription is not currently selected
-12-27 20:11:42.932 18665 18692 D WM-SystemJobScheduler: Cancelling work ID 59052db2-14d7-427d-8a80-40b0ba8dbcd3, Job ID 11
-12-27 20:11:42.931 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram Shadowsocks subId=aristapanel_telegram_ss reason=subscription is not currently selected
-12-27 20:11:42.931 18665 18692 D WM-Processor: WorkerWrapper could not be found for 59052db2-14d7-427d-8a80-40b0ba8dbcd3
-12-27 20:11:42.931 18665 18692 D WM-Processor: Processor cancelling 59052db2-14d7-427d-8a80-40b0ba8dbcd3
-12-27 20:11:42.931 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram VMess subId=aristapanel_telegram_vmess reason=subscription is not currently selected
-12-27 20:11:42.928 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Anonymous subId=aristapanel_anonymous reason=subscription is not currently selected
-12-27 20:11:42.927 18647 18750 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Default subId=default_subscription reason=automatic subscription update is disabled
-12-27 20:11:42.923 18647 18647 D WM-RemoteWMgr.Connectio: Service connected
-12-27 20:11:42.917 18647 18750 D WM-RemoteWorkManagerCli: Creating a new session
-12-27 20:11:42.905 21217 21217 D WM-RemoteWMgr.Connectio: Service connected
-12-27 20:11:42.831 21217 21217 D nativeloader: Load /data/app/~~uAk-8Jute65lsxJMhUvqQg==/com.aristavpn.app-oDawWwcncCffPCHn4f0x7Q==/lib/arm64/libgojni.so using class loader ns clns-4 (caller=/data/app/~~uAk-8Jute65lsxJMhUvqQg==/com.aristavpn.app-oDawWwcncCffPCHn4f0x7Q==/base.apk!3): ok
-12-27 20:11:42.806 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub Hysteria2 subId=aristapanel_github_hysteria2 reason=subscription is not currently selected
-12-27 20:11:42.806 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub Trojan subId=aristapanel_github_trojan reason=subscription is not currently selected
-12-27 20:11:42.805 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub Shadowsocks subId=aristapanel_github_ss reason=subscription is not currently selected
-12-27 20:11:42.805 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub VMess subId=aristapanel_github_vmess reason=subscription is not currently selected
-12-27 20:11:42.804 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=GitHub VLESS subId=aristapanel_github_vless reason=subscription is not currently selected
-12-27 20:11:42.804 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram Hysteria2 subId=aristapanel_telegram_hysteria2 reason=subscription is not currently selected
-12-27 20:11:42.803 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram Trojan subId=aristapanel_telegram_trojan reason=subscription is not currently selected
-12-27 20:11:42.803 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram Shadowsocks subId=aristapanel_telegram_ss reason=subscription is not currently selected
-12-27 20:11:42.802 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Telegram VMess subId=aristapanel_telegram_vmess reason=subscription is not currently selected
-12-27 20:11:42.780 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Anonymous subId=aristapanel_anonymous reason=subscription is not currently selected
-12-27 20:11:42.779 21217 21217 W com.aristavpn.app: SubscriptionUpdater.scheduleOne: 30-minute auto-update NOT SCHEDULED sub=Default subId=default_subscription reason=automatic subscription update is disabled
-12-27 20:11:42.778 18665 18665 I WM-RemoteWorkManagerSer: Binding to RemoteWorkManager
-12-27 20:11:42.767 21217 21217 D WM-RemoteWorkManagerCli: Creating a new session
-12-27 20:11:42.765 21217 21217 I MMKV    : <MMKV_IO.cpp:141::loadFromFile> loaded [MAIN] with 34 key-values
-12-27 20:11:42.765 21217 21217 I MMKV    : <MMKV_IO.cpp:97::loadFromFile> loading [MAIN] with crc 442419958 sequence 3 version 4
-12-27 20:11:42.765 21217 21217 I MMKV    : <MMKV_IO.cpp:92::loadFromFile> loading [MAIN] with 20536 actual size, file size 32768, InterProcess 1, meta info version:4
-12-27 20:11:42.765 21217 21217 I MMKV    : <MMKV_IO.cpp:222::loadMetaInfoAndCheck> meta file [MAIN] has flag [0]
-12-27 20:11:42.765 21217 21217 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c6fb5000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/MAIN.crc]
-12-27 20:11:42.765 21217 21217 I MMKV    : MemoryFile.cpp:98::open open fd[0x57], /data/user/0/com.aristavpn.app/files/mmkv/MAIN.crc
-12-27 20:11:42.765 21217 21217 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c6d22000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/MAIN]
-12-27 20:11:42.765 21217 21217 I MMKV    : MemoryFile.cpp:98::open open fd[0x56], /data/user/0/com.aristavpn.app/files/mmkv/MAIN
-12-27 20:11:42.762 21217 21217 I MMKV    : <MMKV_IO.cpp:141::loadFromFile> loaded [SUB] with 12 key-values
-12-27 20:11:42.762 21217 21217 I MMKV    : <MMKV_IO.cpp:97::loadFromFile> loading [SUB] with crc 409204945 sequence 2 version 4
-12-27 20:11:42.762 21217 21217 I MMKV    : <MMKV_IO.cpp:92::loadFromFile> loading [SUB] with 3577 actual size, file size 8192, InterProcess 1, meta info version:4
-12-27 20:11:42.761 21217 21217 I MMKV    : <MMKV_IO.cpp:222::loadMetaInfoAndCheck> meta file [SUB] has flag [0]
-12-27 20:11:42.761 21217 21217 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c6fb6000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/SUB.crc]
-12-27 20:11:42.761 21217 21217 I MMKV    : MemoryFile.cpp:98::open open fd[0x55], /data/user/0/com.aristavpn.app/files/mmkv/SUB.crc
-12-27 20:11:42.761 21217 21217 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c6fb7000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/SUB]
-12-27 20:11:42.761 21217 21217 I MMKV    : MemoryFile.cpp:98::open open fd[0x54], /data/user/0/com.aristavpn.app/files/mmkv/SUB
-12-27 20:11:42.758 21217 21233 D WM-ForceStopRunnable: Is default app process = false
-12-27 20:11:42.756 21217 21217 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
-12-27 20:11:42.751 21217 21217 I MMKV    : <MMKV_IO.cpp:141::loadFromFile> loaded [SETTING] with 34 key-values
-12-27 20:11:42.751 21217 21217 I MMKV    : <MMKV_IO.cpp:97::loadFromFile> loading [SETTING] with crc 2639778839 sequence 2 version 4
-12-27 20:11:42.751 21217 21217 I MMKV    : <MMKV_IO.cpp:92::loadFromFile> loading [SETTING] with 4945 actual size, file size 8192, InterProcess 1, meta info version:4
-12-27 20:11:42.751 21217 21217 I MMKV    : <MMKV_IO.cpp:222::loadMetaInfoAndCheck> meta file [SETTING] has flag [0]
-12-27 20:11:42.751 21217 21217 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c78fb000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/SETTING.crc]
-12-27 20:11:42.751 21217 21217 I MMKV    : MemoryFile.cpp:98::open open fd[0x53], /data/user/0/com.aristavpn.app/files/mmkv/SETTING.crc
-12-27 20:11:42.751 21217 21217 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c78fc000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/SETTING]
-12-27 20:11:42.751 21217 21217 I MMKV    : MemoryFile.cpp:98::open open fd[0x52], /data/user/0/com.aristavpn.app/files/mmkv/SETTING
-12-27 20:11:42.751 21217 21217 I MMKV    : MMKV.cpp:225::initializeMMKV root dir: /data/user/0/com.aristavpn.app/files/mmkv
-12-27 20:11:42.750 21217 21217 I MMKV    : MMKV.cpp:185::initialize armv8 CRC32 instructions is supported
-12-27 20:11:42.750 21217 21217 I MMKV    : MMKV.cpp:177::initialize armv8 AES instructions is supported
-12-27 20:11:42.750 21217 21217 I MMKV    : MMKV.cpp:166::initialize version v1.3.17, page size 4096, arch arm64-v8a
-12-27 20:11:42.750 21217 21217 I MMKV    : current API level = 33, libc++_shared=0
-12-27 20:11:42.750 21217 21217 D nativeloader: Load /data/app/~~uAk-8Jute65lsxJMhUvqQg==/com.aristavpn.app-oDawWwcncCffPCHn4f0x7Q==/lib/arm64/libmmkv.so using class loader ns clns-4 (caller=/data/app/~~uAk-8Jute65lsxJMhUvqQg==/com.aristavpn.app-oDawWwcncCffPCHn4f0x7Q==/base.apk!3): ok
-12-27 20:11:42.748 21217 21217 I MMKV    : Disable checkProcessMode()
-12-27 20:11:42.744 21217 21217 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
-12-27 20:11:42.743 21217 21217 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
-12-27 20:11:42.741 21217 21217 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
-12-27 20:11:42.741 21217 21217 V GraphicsEnvironment: ANGLE GameManagerService for com.aristavpn.app: false
-12-27 20:11:42.740 21217 21217 V GraphicsEnvironment: ANGLE Developer option for 'com.aristavpn.app' set to: 'default'
-12-27 20:11:42.737 21217 21217 D nativeloader: Load libframework-connectivity-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity.jar: ok
-12-27 20:11:42.730 21217 21217 D nativeloader: Configuring clns-4 for other apk /data/app/~~uAk-8Jute65lsxJMhUvqQg==/com.aristavpn.app-oDawWwcncCffPCHn4f0x7Q==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~uAk-8Jute65lsxJMhUvqQg==/com.aristavpn.app-oDawWwcncCffPCHn4f0x7Q==/lib/arm64:/data/app/~~uAk-8Jute65lsxJMhUvqQg==/com.aristavpn.app-oDawWwcncCffPCHn4f0x7Q==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.aristavpn.app
-12-27 20:11:42.702 18665 18689 D WM-WorkConstraintsTrack: NetworkRequestConstraintController unregister shared callback
-12-27 20:11:42.696 18665 18689 D WM-SystemJobScheduler: Scheduling work ID 59052db2-14d7-427d-8a80-40b0ba8dbcd3 (com.aristavpn.app.handler.SubscriptionUpdater$SelectedCycleTask), Job ID 11
-12-27 20:11:42.693 21217 21227 E tavpn.app:tasks: Could not write anonymous vdex /system_ext/framework/oat/arm64/unisoc-framework.vdex: Could not open /system_ext/framework/oat/arm64/unisoc-framework.vdex for writing
-12-27 20:11:42.690 21217 21217 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10433; state: ENABLED
-12-27 20:11:42.684 18665 18689 D WM-GreedyScheduler: Cancelling work ID 59052db2-14d7-427d-8a80-40b0ba8dbcd3
-12-27 20:11:42.679 18665 18689 D WM-SystemJobScheduler: Cancelling work ID 59052db2-14d7-427d-8a80-40b0ba8dbcd3, Job ID 10
-12-27 20:11:42.675 18665 18665 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=59052db2-14d7-427d-8a80-40b0ba8dbcd3, generation=0)
-12-27 20:11:42.675 18665 18665 D WM-Processor: Processor 59052db2-14d7-427d-8a80-40b0ba8dbcd3 executed; reschedule = false
-12-27 20:11:42.674 21217 21217 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
-12-27 20:11:42.666 21217 21217 I tavpn.app:tasks: Using generational CollectorTypeCMC GC.
-12-27 20:11:42.650 18665 18689 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=59052db2-14d7-427d-8a80-40b0ba8dbcd3, class=com.aristavpn.app.handler.SubscriptionUpdater$SelectedCycleTask, tags={ selected_subscription_update_cycle,com.aristavpn.app.handler.SubscriptionUpdater$SelectedCycleTask } ]
-12-27 20:11:42.631 18665 18689 I MMKV    : <MMKV_IO.cpp:141::loadFromFile> loaded [SUB] with 12 key-values
-12-27 20:11:42.631 18665 18689 I MMKV    : <MMKV_IO.cpp:97::loadFromFile> loading [SUB] with crc 409204945 sequence 2 version 4
-12-27 20:11:42.631 18665 18689 I MMKV    : <MMKV_IO.cpp:92::loadFromFile> loading [SUB] with 3577 actual size, file size 8192, InterProcess 1, meta info version:4
-12-27 20:11:42.631 18665 18689 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c6ebb000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/SUB]
-12-27 20:11:42.631 18665 18689 I MMKV    : MemoryFile.cpp:98::open open fd[0x54], /data/user/0/com.aristavpn.app/files/mmkv/SUB
-12-27 20:11:42.631 18665 18689 I MMKV    : <MMKV_IO.cpp:222::loadMetaInfoAndCheck> meta file [SUB] has flag [0]
-12-27 20:11:42.631 18665 18689 I MMKV    : MemoryFile.cpp:104::close closing fd[0x54], /data/user/0/com.aristavpn.app/files/mmkv/SUB
-12-27 20:11:42.630 18665 18689 I MMKV    : MMKV.cpp:307::clearMemoryCache clearMemoryCache [SUB]
-12-27 20:11:42.630 18665 18689 I MMKV    : <MMKV_IO.cpp:326::checkLoadData> [SUB] oldSeq 1, newSeq 2
-12-27 20:11:42.630 18665 18689 I MMKV    : <MMKV_IO.cpp:141::loadFromFile> loaded [SETTING] with 34 key-values
-12-27 20:11:42.630 18665 18689 I MMKV    : <MMKV_IO.cpp:97::loadFromFile> loading [SETTING] with crc 2639778839 sequence 2 version 4
-12-27 20:11:42.630 18665 18689 I MMKV    : <MMKV_IO.cpp:92::loadFromFile> loading [SETTING] with 4945 actual size, file size 8192, InterProcess 1, meta info version:4
-12-27 20:11:42.630 18665 18689 I MMKV    : MemoryFile.cpp:203::mmap mmap to address [0x70c6fb4000], oldPtr [0x0], [/data/user/0/com.aristavpn.app/files/mmkv/SETTING]
-12-27 20:11:42.630 18665 18689 I MMKV    : MemoryFile.cpp:98::open open fd[0x52], /data/user/0/com.aristavpn.app/files/mmkv/SETTING
-12-27 20:11:42.630 18665 18689 I MMKV    : <MMKV_IO.cpp:222::loadMetaInfoAndCheck> meta file [SETTING] has flag [0]
-12-27 20:11:42.630 18665 18689 I MMKV    : MemoryFile.cpp:104::close closing fd[0x52], /data/user/0/com.aristavpn.app/files/mmkv/SETTING
-12-27 20:11:42.629 18665 18689 I MMKV    : MMKV.cpp:307::clearMemoryCache clearMemoryCache [SETTING]
-12-27 20:11:42.629 18665 18689 I MMKV    : <MMKV_IO.cpp:326::checkLoadData> [SETTING] oldSeq 1, newSeq 2
-12-27 20:11:42.629 18665 18665 D WM-WorkerWrapper: Starting work for com.aristavpn.app.handler.SubscriptionUpdater$SelectedCycleTask
-12-27 20:11:42.615 18665 18691 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=59052db2-14d7-427d-8a80-40b0ba8dbcd3, generation=0)
-12-27 20:11:42.587 18665 18691 D WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=59052db2-14d7-427d-8a80-40b0ba8dbcd3, generation=0)
-12-27 20:11:42.582 18665 21215 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onBlockedStatusChanged callback false
-12-27 20:11:42.582 18665 21215 D WM-WorkConstraintsTrack: Not dispatching constraint state yet: isBlocked=null, capabilitiesInitialized=true
-12-27 20:11:42.582 18665 21215 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onCapabilitiesChanged callback
-12-27 20:11:42.570 18665 18691 D WM-WorkConstraintsTrack: NetworkRequestConstraintController register shared callback
-12-27 20:11:42.557 18665 18665 D WM-GreedyScheduler: Starting tracking for 59052db2-14d7-427d-8a80-40b0ba8dbcd3
-12-27 20:11:42.553 18665 18665 D WM-DelayedWorkTracker: Scheduling work 59052db2-14d7-427d-8a80-40b0ba8dbcd3
---------- beginning of main
 12-27 20:05:24.675 18647 18647 I wm_on_stop_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
 12-27 20:05:24.258 18647 18647 I wm_on_paused_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
 12-27 20:05:24.242 18647 18647 I wm_on_top_resumed_lost_called: [266022445,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
@@ -333,6 +311,20 @@
 12-27 19:54:34.778 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
 12-27 19:54:34.777 18647 18647 I wm_on_create_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performCreate]
 --------- beginning of events
+2026-12-27 20:23:27.426 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:23:24.615 pid=18647 thread=main LOGCAT | log refresh complete systemLines=309 persistedDiagnosticLines=21
+2026-12-27 20:23:24.504 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:19:12.560 pid=18647 thread=main LOGCAT | log refresh complete systemLines=304 persistedDiagnosticLines=19
+2026-12-27 20:19:12.505 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:19:10.433 pid=18647 thread=main LOGCAT | log refresh complete systemLines=302 persistedDiagnosticLines=17
+2026-12-27 20:19:10.370 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:18:49.248 pid=18647 thread=main LOGCAT | log refresh complete systemLines=300 persistedDiagnosticLines=15
+2026-12-27 20:18:49.192 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:18:04.371 pid=18647 thread=main LOGCAT | log refresh complete systemLines=278 persistedDiagnosticLines=13
+2026-12-27 20:18:04.314 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:18:01.172 pid=18647 thread=main LOGCAT | log refresh complete systemLines=265 persistedDiagnosticLines=11
+2026-12-27 20:18:01.072 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:14:45.857 pid=18647 thread=main LOGCAT | log refresh complete systemLines=339 persistedDiagnosticLines=9
 2026-12-27 20:14:45.799 pid=18647 thread=main LOGCAT | manual log refresh requested
 2026-12-27 20:14:41.401 pid=18647 thread=main LOGCAT | log refresh complete systemLines=324 persistedDiagnosticLines=7
 2026-12-27 20:14:41.306 pid=18647 thread=main LOGCAT | manual log refresh requested
@@ -342,4 +334,3 @@
 2026-12-27 19:59:42.150 pid=18647 thread=main LOGCAT | log refresh complete systemLines=2152 persistedDiagnosticLines=2
 2026-12-27 19:59:42.044 pid=18647 thread=main LOGCAT | manual log refresh requested
 2026-12-27 19:56:10.780 pid=18647 thread=main LOGCAT | Diagnostic journal cleared by user
-
