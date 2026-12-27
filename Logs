@@ -1,3 +1,72 @@
+12-27 20:28:01.662 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:28:01.659 18647 18647 I mali_gralloc: unregister: id=0x267000983f4, base=0x0, importpid=18647
+12-27 20:28:01.658 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 20:28:01.652 18647 18684 D OpenGLRenderer: endAllActiveAnimators on 0xb400006f16a54980 (UnprojectedRipple) with handle 0xb400006e26a6a3a0
+12-27 20:28:01.651 18647 18684 I mali_gralloc: unregister: id=0x267000983f3, base=0x0, importpid=18647
+12-27 20:28:01.651 18647 18684 I mali_gralloc: unregister: id=0x267000983f2, base=0x0, importpid=18647
+12-27 20:28:01.155 18647 18684 W Parcel  : Expecting binder but got null!
+12-27 20:28:01.154 18647 22165 I mali_gralloc: register: id=0x267000983f7, importpid=-1
+12-27 20:28:01.151 18647 22165 I mali_gralloc: register: id=0x267000983f6, importpid=-1
+12-27 20:28:01.149 18647 22165 I mali_gralloc: register: id=0x267000983f5, importpid=-1
+12-27 20:28:01.141 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 20:28:01.091 18647 18647 I wm_on_top_resumed_gained_called: [59532537,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:28:01.083 18647 18647 I wm_on_resume_called: [59532537,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 20:28:01.079 18647 18647 I wm_on_start_called: [59532537,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 20:28:01.078 18647 18647 I wm_on_create_called: [59532537,com.aristavpn.app.ui.mobile.LogcatActivity,performCreate]
+12-27 20:28:01.040 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:28:01.037 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:27:59.075 18647 22159 I mali_gralloc: register: id=0x267000983f4, importpid=-1
+12-27 20:27:59.072 18647 22159 I mali_gralloc: register: id=0x267000983f3, importpid=-1
+12-27 20:27:59.070 18647 22159 I mali_gralloc: register: id=0x267000983f2, importpid=-1
+12-27 20:27:59.063 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 20:27:59.045 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:27:59.044 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:27:59.039 18647 18647 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-27 20:27:59.039 18647 18647 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+12-27 20:27:59.035 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:27:59.031 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:27:52.372 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 20:27:52.360 18647 18684 I mali_gralloc: unregister: id=0x267000983d2, base=0x0, importpid=18647
+12-27 20:27:52.359 18647 18684 I mali_gralloc: unregister: id=0x267000983d0, base=0x0, importpid=18647
+12-27 20:27:52.359 18647 18684 I mali_gralloc: unregister: id=0x267000983d1, base=0x0, importpid=18647
+12-27 20:27:52.316 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 20:27:51.903 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 20:27:51.888 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 20:25:12.457 18647 18647 I wm_on_destroy_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,performDestroy]
+12-27 20:25:12.436 18647 18647 I wm_on_stop_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,LIFECYCLER_STOP_ACTIVITY]
+12-27 20:25:12.435 18647 18753 I mali_gralloc: unregister: id=0x267000983ca, base=0x0, importpid=18647
+12-27 20:25:12.434 18647 18753 I mali_gralloc: unregister: id=0x267000983cb, base=0x0, importpid=18647
+12-27 20:25:12.431 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 20:25:12.427 18647 18684 D OpenGLRenderer: endAllActiveAnimators on 0xb400006f16ba9610 (UnprojectedRipple) with handle 0xb400006e26a58fa0
+12-27 20:25:12.426 18647 18684 I mali_gralloc: unregister: id=0x267000983c9, base=0x0, importpid=18647
+12-27 20:25:11.893 18647 22082 I mali_gralloc: register: id=0x267000983d2, importpid=-1
+12-27 20:25:11.891 18647 22082 I mali_gralloc: register: id=0x267000983d1, importpid=-1
+12-27 20:25:11.888 18647 22082 I mali_gralloc: register: id=0x267000983d0, importpid=-1
+12-27 20:25:11.879 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 20:25:11.861 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 20:25:11.860 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 20:25:11.858 18647 18647 I wm_on_activity_result_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 20:25:11.856 18647 18647 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-27 20:25:11.856 18647 18647 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+12-27 20:25:11.855 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 20:25:11.854 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 20:25:11.835 18647 18647 I wm_on_paused_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 20:25:11.832 18647 18647 I wm_on_top_resumed_lost_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 20:25:08.376 18647 22079 I mali_gralloc: register: id=0x267000983cb, importpid=-1
+12-27 20:25:08.373 18647 22079 I mali_gralloc: register: id=0x267000983ca, importpid=-1
+12-27 20:25:08.370 18647 22079 I mali_gralloc: register: id=0x267000983c9, importpid=-1
+12-27 20:25:08.362 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 20:25:08.344 18647 18647 I wm_on_top_resumed_gained_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 20:25:08.342 18647 18647 I wm_on_resume_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 20:25:08.330 18647 18647 I wm_on_start_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 20:25:08.325 18647 18647 I wm_on_restart_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 20:23:36.867 18647 18647 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 20:23:36.862 18647 18684 I mali_gralloc: unregister: id=0x26700098368, base=0x0, importpid=18647
+12-27 20:23:36.861 18647 18684 I mali_gralloc: unregister: id=0x26700098369, base=0x0, importpid=18647
+12-27 20:23:36.860 18647 18684 I mali_gralloc: unregister: id=0x26700098367, base=0x0, importpid=18647
+12-27 20:23:36.845 18647 18647 I wm_on_stop_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 20:23:36.440 18647 18647 I wm_on_paused_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 20:23:36.414 18647 18647 I wm_on_top_resumed_lost_called: [224733167,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
 12-27 20:23:25.112 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
 12-27 20:23:25.108 18647 18647 I mali_gralloc: unregister: id=0x26700098365, base=0x0, importpid=18647
 12-27 20:23:25.107 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
@@ -23,38 +92,17 @@
 12-27 20:23:22.155 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
 12-27 20:23:22.149 18647 18647 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
 12-27 20:23:22.149 18647 18647 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+--------- beginning of main
 12-27 20:23:22.144 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
 12-27 20:23:22.140 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
-12-27 20:22:21.518 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
-12-27 20:22:21.514 18647 18684 I mali_gralloc: unregister: id=0x26700098343, base=0x0, importpid=18647
-12-27 20:22:21.512 18647 18684 I mali_gralloc: unregister: id=0x26700098341, base=0x0, importpid=18647
-12-27 20:22:21.512 18647 18684 I mali_gralloc: unregister: id=0x26700098342, base=0x0, importpid=18647
 12-27 20:22:21.502 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
 12-27 20:22:21.073 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
 12-27 20:22:21.059 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
-12-27 20:21:43.078 18647 18647 D WM-RemoteWorkManagerCli: Cleaning up.
-12-27 20:21:43.077 18647 18647 D WM-RemoteWMgr.Connectio: Binding died
-12-27 20:21:43.071 18647 18647 D WM-SessionHandler: Unbinding service
-12-27 20:21:43.059 21217 21217 D WM-RemoteWorkManagerCli: Cleaning up.
-12-27 20:21:43.058 21217 21217 D WM-RemoteWMgr.Connectio: Binding died
-12-27 20:21:43.053 21217 21217 D WM-SessionHandler: Unbinding service
-12-27 20:21:28.136 18647 21882 I mali_gralloc: register: id=0x26700098343, importpid=-1
-12-27 20:21:28.134 18647 21882 I mali_gralloc: register: id=0x26700098342, importpid=-1
-12-27 20:21:28.131 18647 21882 I mali_gralloc: register: id=0x26700098341, importpid=-1
-12-27 20:21:28.123 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
 12-27 20:21:28.100 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
 12-27 20:21:28.098 18647 18647 I wm_on_resume_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
-12-27 20:21:28.089 18647 18647 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-27 20:21:28.089 18647 18647 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
 12-27 20:21:28.084 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
 12-27 20:21:28.081 18647 18647 I wm_on_restart_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
-12-27 20:19:55.364 18647 18647 D VRI[MainActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
-12-27 20:19:55.359 18647 18684 I mali_gralloc: unregister: id=0x267000982da, base=0x0, importpid=18647
-12-27 20:19:55.358 18647 18684 I mali_gralloc: unregister: id=0x267000982d9, base=0x0, importpid=18647
-12-27 20:19:55.356 18647 18684 I mali_gralloc: unregister: id=0x267000982d8, base=0x0, importpid=18647
 12-27 20:19:55.346 18647 18647 I wm_on_stop_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
-12-27 20:19:54.976 18807 18837 I GoLog   : from tcp:127.0.0.1:37452 accepted tcp:149.154.167.92:443 [socks >> proxy]
---------- beginning of main
 12-27 20:19:54.931 18647 18647 I wm_on_paused_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
 12-27 20:19:54.916 18647 18647 I wm_on_top_resumed_lost_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
 12-27 20:19:32.777 18647 18647 I wm_on_top_resumed_gained_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
@@ -311,6 +359,10 @@
 12-27 19:54:34.778 18647 18647 I wm_on_start_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
 12-27 19:54:34.777 18647 18647 I wm_on_create_called: [183273936,com.aristavpn.app.ui.mobile.main.MainActivity,performCreate]
 --------- beginning of events
+2026-12-27 20:28:04.002 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:28:01.171 pid=18647 thread=main LOGCAT | log refresh complete systemLines=355 persistedDiagnosticLines=25
+2026-12-27 20:28:01.081 pid=18647 thread=main LOGCAT | manual log refresh requested
+2026-12-27 20:23:27.487 pid=18647 thread=main LOGCAT | log refresh complete systemLines=316 persistedDiagnosticLines=23
 2026-12-27 20:23:27.426 pid=18647 thread=main LOGCAT | manual log refresh requested
 2026-12-27 20:23:24.615 pid=18647 thread=main LOGCAT | log refresh complete systemLines=309 persistedDiagnosticLines=21
 2026-12-27 20:23:24.504 pid=18647 thread=main LOGCAT | manual log refresh requested
