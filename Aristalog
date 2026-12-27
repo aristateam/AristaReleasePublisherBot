@@ -1,0 +1,231 @@
+12-27 13:46:22.554 13830 15334 I mali_gralloc: register: id=0x2670009504b, importpid=-1
+12-27 13:46:22.551 13830 15334 I mali_gralloc: register: id=0x2670009504a, importpid=-1
+12-27 13:46:22.548 13830 15334 I mali_gralloc: register: id=0x26700095049, importpid=-1
+12-27 13:46:22.529 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 13:46:22.486 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:46:22.483 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:46:22.462 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:46:22.448 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:45:10.024 14010 14040 I GoLog   : from tcp:127.0.0.1:60052 accepted tcp:149.154.167.92:443 [socks >> proxy]
+12-27 13:45:09.334 14010 14035 I GoLog   : from tcp:127.0.0.1:60046 accepted tcp:149.154.165.136:443 [socks >> proxy]
+12-27 13:45:02.539 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:45:02.534 13830 13830 I mali_gralloc: unregister: id=0x26700094fca, base=0x0, importpid=13830
+12-27 13:45:02.533 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 13:45:02.524 13830 13868 I mali_gralloc: unregister: id=0x26700094fcb, base=0x0, importpid=13830
+12-27 13:45:02.523 13830 13868 I mali_gralloc: unregister: id=0x26700094fc9, base=0x0, importpid=13830
+12-27 13:44:56.896 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:44:56.893 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:44:51.464 14010 14039 I GoLog   : from tcp:127.0.0.1:56778 accepted tcp:149.154.167.92:443 [socks >> proxy]
+12-27 13:44:25.168 13830 14571 I mali_gralloc: register: id=0x26700094fcb, importpid=-1
+12-27 13:44:25.166 13830 14571 I mali_gralloc: register: id=0x26700094fca, importpid=-1
+12-27 13:44:25.162 13830 14571 I mali_gralloc: register: id=0x26700094fc9, importpid=-1
+12-27 13:44:25.157 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 13:44:25.133 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:44:25.132 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:44:25.130 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:44:25.129 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:44:09.939 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 13:44:09.933 13830 13868 I mali_gralloc: unregister: id=0x26700094fb3, base=0x0, importpid=13830
+12-27 13:44:09.931 13830 13868 I mali_gralloc: unregister: id=0x26700094fb4, base=0x0, importpid=13830
+12-27 13:44:09.930 13830 13868 I mali_gralloc: unregister: id=0x26700094fb2, base=0x0, importpid=13830
+12-27 13:44:09.915 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:44:09.502 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:44:09.489 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:44:02.313 13830 14547 I mali_gralloc: register: id=0x26700094fb4, importpid=-1
+12-27 13:44:02.310 13830 14547 I mali_gralloc: register: id=0x26700094fb3, importpid=-1
+12-27 13:44:02.308 13830 14547 I mali_gralloc: register: id=0x26700094fb2, importpid=-1
+12-27 13:44:02.299 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+--------- beginning of main
+12-27 13:44:02.279 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:44:02.278 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:44:02.267 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:44:02.255 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:42:30.866 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:42:30.599 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:42:30.587 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:42:18.224 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:42:18.223 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:42:18.218 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:42:18.217 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:41:53.414 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:41:53.017 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:41:53.002 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:41:47.405 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:41:47.403 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:41:47.400 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:41:47.399 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:41:43.353 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:41:25.129 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:41:25.128 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:40:44.880 13830 13830 I wm_on_stop_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 13:40:44.280 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:40:44.269 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:40:44.267 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:40:44.266 13830 13830 I wm_on_create_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performCreate]
+12-27 13:40:44.233 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:44.231 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:33.835 13830 13830 I wm_on_destroy_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,performDestroy]
+12-27 13:40:33.810 13830 13830 I wm_on_stop_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,LIFECYCLER_STOP_ACTIVITY]
+12-27 13:40:33.277 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 13:40:33.276 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:33.275 13830 13830 I wm_on_activity_result_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 13:40:33.270 13830 13830 I wm_on_start_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 13:40:33.269 13830 13830 I wm_on_restart_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 13:40:33.250 13830 13830 I wm_on_paused_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,performPause]
+12-27 13:40:33.248 13830 13830 I wm_on_top_resumed_lost_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,topStateChangedWhenResumed]
+12-27 13:40:29.810 13830 13830 I wm_on_stop_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 13:40:29.187 13830 13830 I wm_on_top_resumed_gained_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,topStateChangedWhenResumed]
+12-27 13:40:29.174 13830 13830 I wm_on_resume_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,RESUME_ACTIVITY]
+12-27 13:40:29.174 13830 13830 I wm_on_start_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,handleStartActivity]
+12-27 13:40:29.173 13830 13830 I wm_on_create_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,performCreate]
+12-27 13:40:29.147 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:29.145 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:26.988 13830 13830 I wm_on_destroy_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,performDestroy]
+12-27 13:40:26.972 13830 13830 I wm_on_stop_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,LIFECYCLER_STOP_ACTIVITY]
+12-27 13:40:26.410 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 13:40:26.409 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:26.408 13830 13830 I wm_on_activity_result_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 13:40:26.404 13830 13830 I wm_on_start_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 13:40:26.404 13830 13830 I wm_on_restart_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 13:40:26.393 13830 13830 I wm_on_paused_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,performPause]
+12-27 13:40:26.391 13830 13830 I wm_on_top_resumed_lost_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,topStateChangedWhenResumed]
+12-27 13:40:25.277 13830 13830 I wm_on_stop_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 13:40:24.663 13830 13830 I wm_on_top_resumed_gained_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,topStateChangedWhenResumed]
+12-27 13:40:24.657 13830 13830 I wm_on_resume_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,RESUME_ACTIVITY]
+12-27 13:40:24.657 13830 13830 I wm_on_start_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,handleStartActivity]
+12-27 13:40:24.655 13830 13830 I wm_on_create_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,performCreate]
+12-27 13:40:24.623 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:24.621 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:22.173 13830 13830 I auditd  : type=1400 audit(0.0:72416): avc: denied { read } for comm="m.aristavpn.app" name="u:object_r:unipnp_prop:s0" dev="tmpfs" ino=20624 scontext=u:r:untrusted_app:s0:c175,c257,c512,c768 tcontext=u:object_r:unipnp_prop:s0 tclass=file permissive=0 app=com.aristavpn.app
+12-27 13:40:22.173 13830 13830 I auditd  : type=1400 audit(0.0:72415): avc: denied { read } for comm="m.aristavpn.app" name="u:object_r:unipnp_prop:s0" dev="tmpfs" ino=20624 scontext=u:r:untrusted_app:s0:c175,c257,c512,c768 tcontext=u:object_r:unipnp_prop:s0 tclass=file permissive=0 app=com.aristavpn.app
+12-27 13:40:22.153 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 13:40:22.151 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:22.150 13830 13830 I wm_on_activity_result_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 13:40:20.993 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:20.989 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:20.311 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:20.297 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:20.293 13830 13830 I wm_on_start_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 13:40:20.292 13830 13830 I wm_on_create_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performCreate]
+--------- beginning of events
+12-27 13:46:37.968 13830 15354 I mali_gralloc: register: id=0x2670009506d, importpid=-1
+12-27 13:46:37.966 13830 15354 I mali_gralloc: register: id=0x2670009506c, importpid=-1
+12-27 13:46:37.964 13830 15354 I mali_gralloc: register: id=0x2670009506b, importpid=-1
+12-27 13:46:37.960 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 13:46:37.938 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:46:37.937 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:46:37.933 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:46:37.932 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:46:30.897 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 13:46:30.891 13830 13868 I mali_gralloc: unregister: id=0x26700095049, base=0x0, importpid=13830
+12-27 13:46:30.890 13830 13868 I mali_gralloc: unregister: id=0x2670009504b, base=0x0, importpid=13830
+12-27 13:46:30.890 13830 13868 I mali_gralloc: unregister: id=0x2670009504a, base=0x0, importpid=13830
+12-27 13:46:30.879 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:46:30.463 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:46:30.448 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:46:22.554 13830 15334 I mali_gralloc: register: id=0x2670009504b, importpid=-1
+12-27 13:46:22.551 13830 15334 I mali_gralloc: register: id=0x2670009504a, importpid=-1
+12-27 13:46:22.548 13830 15334 I mali_gralloc: register: id=0x26700095049, importpid=-1
+12-27 13:46:22.529 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 13:46:22.486 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:46:22.483 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:46:22.462 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:46:22.448 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:45:10.024 14010 14040 I GoLog   : from tcp:127.0.0.1:60052 accepted tcp:149.154.167.92:443 [socks >> proxy]
+12-27 13:45:09.334 14010 14035 I GoLog   : from tcp:127.0.0.1:60046 accepted tcp:149.154.165.136:443 [socks >> proxy]
+12-27 13:45:02.539 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:45:02.534 13830 13830 I mali_gralloc: unregister: id=0x26700094fca, base=0x0, importpid=13830
+12-27 13:45:02.533 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 13:45:02.524 13830 13868 I mali_gralloc: unregister: id=0x26700094fcb, base=0x0, importpid=13830
+12-27 13:45:02.523 13830 13868 I mali_gralloc: unregister: id=0x26700094fc9, base=0x0, importpid=13830
+12-27 13:44:56.896 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:44:56.893 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:44:51.464 14010 14039 I GoLog   : from tcp:127.0.0.1:56778 accepted tcp:149.154.167.92:443 [socks >> proxy]
+12-27 13:44:25.168 13830 14571 I mali_gralloc: register: id=0x26700094fcb, importpid=-1
+12-27 13:44:25.166 13830 14571 I mali_gralloc: register: id=0x26700094fca, importpid=-1
+12-27 13:44:25.162 13830 14571 I mali_gralloc: register: id=0x26700094fc9, importpid=-1
+12-27 13:44:25.157 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=3
+12-27 13:44:25.133 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:44:25.132 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:44:25.130 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:44:25.129 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:44:09.939 13830 13830 D VRI[LogcatActivity]: performTraversals relayoutWindow: maybeSyncSeqId=-1 ,mSyncSeqId=0 ,relayoutResult=2
+12-27 13:44:09.933 13830 13868 I mali_gralloc: unregister: id=0x26700094fb3, base=0x0, importpid=13830
+12-27 13:44:09.931 13830 13868 I mali_gralloc: unregister: id=0x26700094fb4, base=0x0, importpid=13830
+12-27 13:44:09.930 13830 13868 I mali_gralloc: unregister: id=0x26700094fb2, base=0x0, importpid=13830
+--------- beginning of main
+12-27 13:44:09.915 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:44:09.502 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:44:09.489 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:44:02.279 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:44:02.278 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:44:02.267 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:44:02.255 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:42:30.866 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:42:30.599 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:42:30.587 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:42:18.224 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:42:18.223 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:42:18.218 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:42:18.217 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:41:53.414 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:41:53.017 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:41:53.002 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:41:47.405 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topWhenResuming]
+12-27 13:41:47.403 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:41:47.400 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:41:47.399 13830 13830 I wm_on_restart_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performRestartActivity]
+12-27 13:41:43.353 13830 13830 I wm_on_stop_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,STOP_ACTIVITY_ITEM]
+12-27 13:41:25.129 13830 13830 I wm_on_paused_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performPause]
+12-27 13:41:25.128 13830 13830 I wm_on_top_resumed_lost_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:40:44.880 13830 13830 I wm_on_stop_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 13:40:44.280 13830 13830 I wm_on_top_resumed_gained_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,topStateChangedWhenResumed]
+12-27 13:40:44.269 13830 13830 I wm_on_resume_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,RESUME_ACTIVITY]
+12-27 13:40:44.267 13830 13830 I wm_on_start_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,handleStartActivity]
+12-27 13:40:44.266 13830 13830 I wm_on_create_called: [138026522,com.aristavpn.app.ui.mobile.LogcatActivity,performCreate]
+12-27 13:40:44.233 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:44.231 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:33.835 13830 13830 I wm_on_destroy_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,performDestroy]
+12-27 13:40:33.810 13830 13830 I wm_on_stop_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,LIFECYCLER_STOP_ACTIVITY]
+12-27 13:40:33.277 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 13:40:33.276 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:33.275 13830 13830 I wm_on_activity_result_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 13:40:33.270 13830 13830 I wm_on_start_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 13:40:33.269 13830 13830 I wm_on_restart_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 13:40:33.250 13830 13830 I wm_on_paused_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,performPause]
+12-27 13:40:33.248 13830 13830 I wm_on_top_resumed_lost_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,topStateChangedWhenResumed]
+12-27 13:40:29.810 13830 13830 I wm_on_stop_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 13:40:29.187 13830 13830 I wm_on_top_resumed_gained_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,topStateChangedWhenResumed]
+12-27 13:40:29.174 13830 13830 I wm_on_resume_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,RESUME_ACTIVITY]
+12-27 13:40:29.174 13830 13830 I wm_on_start_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,handleStartActivity]
+12-27 13:40:29.173 13830 13830 I wm_on_create_called: [66008995,com.aristavpn.app.ui.mobile.SettingsActivity,performCreate]
+12-27 13:40:29.147 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:29.145 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:26.988 13830 13830 I wm_on_destroy_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,performDestroy]
+12-27 13:40:26.972 13830 13830 I wm_on_stop_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,LIFECYCLER_STOP_ACTIVITY]
+12-27 13:40:26.410 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 13:40:26.409 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:26.408 13830 13830 I wm_on_activity_result_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 13:40:26.404 13830 13830 I wm_on_start_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 13:40:26.404 13830 13830 I wm_on_restart_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performRestartActivity]
+12-27 13:40:26.393 13830 13830 I wm_on_paused_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,performPause]
+12-27 13:40:26.391 13830 13830 I wm_on_top_resumed_lost_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,topStateChangedWhenResumed]
+12-27 13:40:25.277 13830 13830 I wm_on_stop_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,STOP_ACTIVITY_ITEM]
+12-27 13:40:24.663 13830 13830 I wm_on_top_resumed_gained_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,topStateChangedWhenResumed]
+12-27 13:40:24.657 13830 13830 I wm_on_resume_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,RESUME_ACTIVITY]
+12-27 13:40:24.657 13830 13830 I wm_on_start_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,handleStartActivity]
+12-27 13:40:24.655 13830 13830 I wm_on_create_called: [148114449,com.aristavpn.app.ui.mobile.AboutActivity,performCreate]
+12-27 13:40:24.623 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:24.621 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:22.173 13830 13830 I auditd  : type=1400 audit(0.0:72416): avc: denied { read } for comm="m.aristavpn.app" name="u:object_r:unipnp_prop:s0" dev="tmpfs" ino=20624 scontext=u:r:untrusted_app:s0:c175,c257,c512,c768 tcontext=u:object_r:unipnp_prop:s0 tclass=file permissive=0 app=com.aristavpn.app
+12-27 13:40:22.173 13830 13830 I auditd  : type=1400 audit(0.0:72415): avc: denied { read } for comm="m.aristavpn.app" name="u:object_r:unipnp_prop:s0" dev="tmpfs" ino=20624 scontext=u:r:untrusted_app:s0:c175,c257,c512,c768 tcontext=u:object_r:unipnp_prop:s0 tclass=file permissive=0 app=com.aristavpn.app
+12-27 13:40:22.153 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topWhenResuming]
+12-27 13:40:22.151 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:22.150 13830 13830 I wm_on_activity_result_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,ACTIVITY_RESULT]
+12-27 13:40:20.993 13830 13830 I wm_on_paused_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performPause]
+12-27 13:40:20.989 13830 13830 I wm_on_top_resumed_lost_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:20.311 13830 13830 I wm_on_top_resumed_gained_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,topStateChangedWhenResumed]
+12-27 13:40:20.297 13830 13830 I wm_on_resume_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,RESUME_ACTIVITY]
+12-27 13:40:20.293 13830 13830 I wm_on_start_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,handleStartActivity]
+12-27 13:40:20.292 13830 13830 I wm_on_create_called: [95458945,com.aristavpn.app.ui.mobile.main.MainActivity,performCreate]
+--------- beginning of events
