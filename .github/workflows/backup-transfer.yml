@@ -41,3 +41,5 @@ jobs:
           fi
           git commit -m "Backup: copy complete AristaPanel main source"
           git push origin HEAD:main
+
+# Trigger the one-time backup transfer.
