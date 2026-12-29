@@ -1,0 +1,43 @@
+name: One-time AristaPanel backup transfer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/backup-transfer.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout destination repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout AristaPanel source
+        uses: actions/checkout@v4
+        with:
+          repository: aristateam/AristaPanel
+          ref: main
+          path: source
+          fetch-depth: 1
+
+      - name: Replace destination contents with complete source
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -a --delete --exclude='.git' --exclude='source' source/ ./
+          rm -rf source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No file differences to transfer."
+            exit 0
+          fi
+          git commit -m "Backup: copy complete AristaPanel main source"
+          git push origin HEAD:main
