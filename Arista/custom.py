@@ -273,7 +273,7 @@ def _base_config(outbounds, adaptive=None):
             "levels": {"8": {"connIdle": 300, "downlinkOnly": 1, "handshake": 4, "uplinkOnly": 1}},
             "system": {"statsOutboundUplink": True, "statsOutboundDownlink": True}
         },
-        "routing": {"domainStrategy": "IPIfNonMatch", "rules": [
+        "routing": {"domainStrategy": "AsIs", "rules": [
             {"inboundTag": ["socks"], "outboundTag": "dns-out", "port": "53", "type": "field"},
             {"ip": ["geoip:private"], "outboundTag": "direct", "type": "field"},
             {"domain": ["geosite:private"], "outboundTag": "direct", "type": "field"},
