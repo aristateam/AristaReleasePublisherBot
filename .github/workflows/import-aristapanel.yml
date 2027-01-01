@@ -19,9 +19,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Clone source project
         run: git clone --depth 1 https://github.com/aristateam/AristaPanel.git /tmp/AristaPanel
-      - name: Replace destination with complete source
+      - name: Replace destination with complete source except workflow files
         run: |
-          rsync -a --delete --exclude='/.git/' /tmp/AristaPanel/ ./
+          rsync -a --delete --exclude='/.git/' --exclude='/.github/workflows/' /tmp/AristaPanel/ ./
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
