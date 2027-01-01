@@ -1,5 +1,5 @@
 # COMBINED - TROJAN - ALL
-# Updated: 2027-01-01 17:39:11
+# Updated: 2027-01-01 18:27:10
 # Count: 100
 
 mixed-port: 7890
@@ -48,42 +48,18 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇺🇦ua #1'
   type: trojan
-  server: 172.67.180.92
-  port: 443
-  password: humanity
-  network: ws
+  server: 13.143.171.36
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.multiplydose.com
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.multiplydose.com
+  servername: be1.vpnjantit.com
 - name: 'arista🇺🇸us #2'
-  type: trojan
-  server: www.cloods.online
-  port: 443
-  password: mitivpn
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.cloods.online
-  client-fingerprint: chrome
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  ws-opts:
-    path: /45763/mitivpn
-    headers:
-      Host: www.cloods.online
-- name: 'arista🇺🇸us #3'
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -99,83 +75,7 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: 'arista🇱🇻lv #4'
-  type: trojan
-  server: 31.58.46.233
-  port: 443
-  password: YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: lv.bloody-vpn.fun
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  grpc-opts:
-    grpc-service-name: reserve
-- name: 'arista🇺🇸us #5'
-  type: trojan
-  server: 188.114.96.3
-  port: 443
-  password: mitivpn
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.clouds.lifestyle
-  client-fingerprint: firefox
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  ws-opts:
-    path: /31641/mitivpn
-    headers:
-      Host: www.clouds.lifestyle
-- name: 'arista🇺🇸us #6'
-  type: trojan
-  server: 216.24.57.18
-  port: 443
-  password: mitivpn
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.khadamat-24.ir
-  client-fingerprint: chrome
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  ws-opts:
-    path: /45763/mitivpn
-    headers:
-      Host: www.khadamat-24.ir
-- name: 'arista🇺🇸us #7'
-  type: trojan
-  server: 216.24.57.18
-  port: 443
-  password: mitivpn
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.clouds.lifestyle
-  client-fingerprint: chrome
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  ws-opts:
-    path: /31642/mitivpn
-    headers:
-      Host: www.clouds.lifestyle
-- name: 'arista🇺🇸us #8'
+- name: 'arista🇺🇸us #3'
   type: trojan
   server: www.deepseek.lifestyle
   port: 443
@@ -195,7 +95,67 @@ proxies:
     path: /45763/mitivpn
     headers:
       Host: www.deepseek.lifestyle
-- name: 'arista🇩🇪de #9'
+- name: 'arista🇺🇸us #4'
+  type: trojan
+  server: 216.24.57.18
+  port: 443
+  password: mitivpn
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.clouds.lifestyle
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  ws-opts:
+    path: /31642/mitivpn
+    headers:
+      Host: www.clouds.lifestyle
+- name: 'arista🇺🇸us #5'
+  type: trojan
+  server: 216.24.57.18
+  port: 443
+  password: mitivpn
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.khadamat-24.ir
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  ws-opts:
+    path: /45763/mitivpn
+    headers:
+      Host: www.khadamat-24.ir
+- name: 'arista🇺🇸us #6'
+  type: trojan
+  server: www.cloods.online
+  port: 443
+  password: mitivpn
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.cloods.online
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  ws-opts:
+    path: /45763/mitivpn
+    headers:
+      Host: www.cloods.online
+- name: 'arista🇩🇪de #7'
   type: trojan
   server: 46.203.233.127
   port: 8446
@@ -209,7 +169,7 @@ proxies:
   client-fingerprint: chrome
   alpn:
   - http/1.1
-- name: 'arista🇺🇸us #10'
+- name: 'arista🇺🇸us #8'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -227,7 +187,54 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'arista🇩🇪de #11'
+- name: 'arista🇫🇷fr #9'
+  type: trojan
+  server: ipfast.kingmna.com
+  port: 443
+  password: lDU6Jpl4nSXA-x4sWmb1LQ
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: cdn.akamai.steamstatic.com
+  ws-opts:
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
+    headers:
+      Host: copy_az_channel_NUFiLTER_7i.global.ssl.fastly.net.
+- name: 'arista🇺🇸us #10'
+  type: trojan
+  server: 188.114.96.3
+  port: 443
+  password: mitivpn
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.clouds.lifestyle
+  client-fingerprint: firefox
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  ws-opts:
+    path: /31641/mitivpn
+    headers:
+      Host: www.clouds.lifestyle
+- name: 'arista🇸🇬sg #11'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
+- name: 'arista🇩🇪de #12'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -244,7 +251,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #12'
+- name: 'arista🇺🇸us #13'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -259,18 +266,23 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'arista🇺🇦ua #13'
+- name: 'arista🇱🇻lv #14'
   type: trojan
-  server: 13.143.171.36
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
+  server: 31.58.46.233
+  port: 443
+  password: YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: 'arista🇺🇸us #14'
+  servername: lv.bloody-vpn.fun
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  grpc-opts:
+    grpc-service-name: reserve
+- name: 'arista🇺🇸us #15'
   type: trojan
   server: 172.64.152.23
   port: 443
@@ -285,18 +297,6 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
-- name: 'arista🇸🇬sg #15'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
 - name: '@aristapanel🇺🇸us #16'
   type: trojan
   server: proxy.csctvawtfagent.com
@@ -582,20 +582,19 @@ proxies:
       Host: mitivpn-s1.global.ssl.fastly.net
 - name: '@aristapanel🇺🇸us #33'
   type: trojan
-  server: 172.67.155.224
+  server: 104.21.71.115
   port: 443
-  password: SvCfTrojanbcdd0a945ddc
+  password: Puj01Rc8UcA9IzcFcYOs8KMOhCz6aX2Q
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: proxy.csctvawtfagent.com
-  client-fingerprint: android
+  servername: libredhistoirechinois.nl.eu.org
   ws-opts:
-    path: /trojan-cf
+    path: /tjwsLhx0SFASG4l9FERJ1g
     headers:
-      Host: proxy.csctvawtfagent.com
+      Host: libredhistoirechinois.nl.eu.org
 - name: '@aristapanel🇸🇬sg #34'
   type: trojan
   server: 45.135.228.80
@@ -640,20 +639,7 @@ proxies:
   - h2
   grpc-opts:
     grpc-service-name: reserve
-- name: '@aristapanel🇺🇸us #37'
-  type: trojan
-  server: 216.167.38.175
-  port: 443
-  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 216-167-38-175.sslip.io
-  alpn:
-  - http/1.1
-- name: '@aristapanel🇺🇦ua #38'
+- name: '@aristapanel🇺🇦ua #37'
   type: trojan
   server: 13.143.171.36
   port: 8443
@@ -664,7 +650,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
-- name: '@aristapanel🇺🇦ua #39'
+- name: '@aristapanel🇺🇦ua #38'
   type: trojan
   server: be1.vpnjantit.com
   port: 8443
@@ -675,6 +661,26 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
+- name: '@aristapanel🇺🇸us #39'
+  type: trojan
+  server: www.deepseek.lifestyle
+  port: 443
+  password: mitivpn
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.deepseek.lifestyle
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  ws-opts:
+    path: /45763/mitivpn
+    headers:
+      Host: www.deepseek.lifestyle
 - name: '@aristapanel🇺🇸us #40'
   type: trojan
   server: www.speedtest.net
@@ -1668,21 +1674,21 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇺🇦ua #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇱🇻lv #4'
+  - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
-  - 'arista🇺🇸us #7'
+  - 'arista🇩🇪de #7'
   - 'arista🇺🇸us #8'
-  - 'arista🇩🇪de #9'
+  - 'arista🇫🇷fr #9'
   - 'arista🇺🇸us #10'
-  - 'arista🇩🇪de #11'
-  - 'arista🇺🇸us #12'
-  - 'arista🇺🇦ua #13'
-  - 'arista🇺🇸us #14'
-  - 'arista🇸🇬sg #15'
+  - 'arista🇸🇬sg #11'
+  - 'arista🇩🇪de #12'
+  - 'arista🇺🇸us #13'
+  - 'arista🇱🇻lv #14'
+  - 'arista🇺🇸us #15'
   - '@aristapanel🇺🇸us #16'
   - '@aristapanel🇺🇸us #17'
   - '@aristapanel🇺🇸us #18'
@@ -1704,9 +1710,9 @@ proxy-groups:
   - '@aristapanel🇸🇬sg #34'
   - '@aristapanel🇱🇻lv #35'
   - '@aristapanel🇱🇻lv #36'
-  - '@aristapanel🇺🇸us #37'
+  - '@aristapanel🇺🇦ua #37'
   - '@aristapanel🇺🇦ua #38'
-  - '@aristapanel🇺🇦ua #39'
+  - '@aristapanel🇺🇸us #39'
   - '@aristapanel🇺🇸us #40'
   - '@aristapanel🇺🇸us #41'
   - '@aristapanel🇫🇮fi #42'
