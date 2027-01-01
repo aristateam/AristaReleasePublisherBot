@@ -1,0 +1,33 @@
+name: Import AristaPanel
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-aristapanel.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout destination
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Clone source project
+        run: git clone --depth 1 https://github.com/aristateam/AristaPanel.git /tmp/AristaPanel
+      - name: Replace destination with complete source
+        run: |
+          rsync -a --delete --exclude='/.git/' /tmp/AristaPanel/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to import."
+          else
+            git commit -m "Import complete AristaPanel project for testing"
+            git push origin HEAD:main
+          fi
