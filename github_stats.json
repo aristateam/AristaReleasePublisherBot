@@ -1,20 +1,20 @@
 {
   "source": "github",
-  "added": 6051,
+  "added": 6124,
   "protocols": {
-    "vless": 1072,
-    "vmess": 1997,
+    "vless": 1078,
+    "vmess": 2072,
     "trojan": 88,
-    "shadowsocks": 2725,
+    "shadowsocks": 2717,
     "hysteria2": 169,
     "hysteria": 0,
     "other": 0
   },
   "health": {
-    "checked": 7198,
-    "healthy": 5879,
-    "unstable": 135,
-    "dead": 1184,
+    "checked": 7226,
+    "healthy": 5952,
+    "unstable": 72,
+    "dead": 1202,
     "unchecked": 172,
     "max_failures": 3,
     "timeout": 1.5,

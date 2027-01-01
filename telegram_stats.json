@@ -1,25 +1,25 @@
 {
   "source": "telegram",
-  "added": 2269,
+  "added": 2231,
   "protocols": {
-    "vless": 707,
-    "vmess": 246,
-    "trojan": 13,
-    "shadowsocks": 1289,
+    "vless": 678,
+    "vmess": 253,
+    "trojan": 14,
+    "shadowsocks": 1272,
     "hysteria2": 14,
     "hysteria": 0,
     "other": 0
   },
   "health": {
-    "checked": 2552,
-    "healthy": 2248,
-    "unstable": 88,
-    "dead": 216,
-    "unchecked": 21,
+    "checked": 2536,
+    "healthy": 2212,
+    "unstable": 89,
+    "dead": 235,
+    "unchecked": 19,
     "unchecked_protocols": {
       "hysteria2": 14,
-      "vless": 4,
-      "ss": 3
+      "vless": 3,
+      "ss": 2
     }
   }
 }

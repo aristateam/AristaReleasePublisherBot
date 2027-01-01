@@ -1,6 +1,6 @@
 // GITHUB - Port 2083
-// Updated: 2027-01-01 20:32:06
-// Count: 69
+// Updated: 2027-01-01 21:34:16
+// Count: 68
 
 {
   "log": {
@@ -1517,29 +1517,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #63",
-      "server": "usa.gameonlinedota.ir",
-      "server_port": 2083,
-      "uuid": "39984718-7b43-45bf-a976-cac6a9a1b05a",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "play.google.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "WwcL7jIjoJpS2KwWZT8ZOnlpBI1_86shdDv_g1h5WXw",
-          "short_id": "872115a5c32d928d"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #64",
       "server": "download.yasinyones.ir",
       "server_port": 2083,
       "uuid": "933812be-308b-4d73-8628-bc0d1da59417",
@@ -1566,7 +1543,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #65",
+      "tag": "ARISTA #64",
       "server": "192.144.19.35",
       "server_port": 2083,
       "uuid": "09a111fa-7497-540b-97f7-3d717147319f",
@@ -1593,7 +1570,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #66",
+      "tag": "ARISTA #65",
       "server": "188.114.97.6",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
@@ -1617,7 +1594,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #67",
+      "tag": "ARISTA #66",
       "server": "91.107.247.173",
       "server_port": 2083,
       "uuid": "c05d3961-78e2-4f9a-c80b-700b2d297d7d",
@@ -1641,7 +1618,7 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "ARISTA #68",
+      "tag": "ARISTA #67",
       "server": "189.24.64.89",
       "server_port": 2083,
       "method": "chacha20-ietf-poly1305",
@@ -1726,8 +1703,7 @@
         "ARISTA #64",
         "ARISTA #65",
         "ARISTA #66",
-        "ARISTA #67",
-        "ARISTA #68"
+        "ARISTA #67"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

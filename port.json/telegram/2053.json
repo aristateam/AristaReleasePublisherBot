@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2027-01-01 20:32:05
-// Count: 9
+// Updated: 2027-01-01 21:34:16
+// Count: 8
 
 {
   "log": {
@@ -40,54 +40,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "cache.loyalsmile.net",
-      "server_port": 2053,
-      "uuid": "cb5a2b85-eef0-4c67-937f-cf2ed7960720",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "cache.loyalsmile.net",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/cache",
-        "headers": {
-          "Host": "cache.loyalsmile.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "141.193.213.21",
-      "server_port": 2053,
-      "uuid": "8ccfaee8-d991-4218-8062-63c7a13c45e4",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
       "server": "star0.kharabetam.de",
       "server_port": 2053,
       "uuid": "3afeca27-8f56-4573-aa5d-1b6739586e54",
@@ -116,77 +68,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "144.31.179.135",
-      "server_port": 2053,
-      "uuid": "3be8be9d-5afc-481b-966f-ab683914ce59",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.samsung.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y",
-          "short_id": "cc981b746a300649"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #5",
-      "server": "france.gameonlinedota.ir",
-      "server_port": 2053,
-      "uuid": "c9caf9b8-46f6-4fb6-8b1b-97258a9f0c25",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "france.gameonlinedota.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h3",
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #6",
-      "server": "cache.loyalsmile.net",
-      "server_port": 2053,
-      "uuid": "cb5a2b85-eef0-4c67-937f-cf2ed7960720",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "cache.loyalsmile.net",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/%2",
-        "headers": {
-          "Host": "cache.loyalsmile.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #7",
+      "tag": "ARISTA #2",
       "server": "cache.loyalsmile.net",
       "server_port": 2053,
       "uuid": "cb5a2b85-eef0-4c67-937f-cf2ed7960720",
@@ -210,7 +92,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #8",
+      "tag": "ARISTA #3",
       "server": "217.156.49.65",
       "server_port": 2053,
       "uuid": "0fa4488b-6ab4-479f-affa-4c44fc768ddd",
@@ -232,8 +114,102 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "141.193.213.21",
+      "server_port": 2053,
+      "uuid": "8ccfaee8-d991-4218-8062-63c7a13c45e4",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "cache.loyalsmile.net",
+      "server_port": 2053,
+      "uuid": "cb5a2b85-eef0-4c67-937f-cf2ed7960720",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "cache.loyalsmile.net",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/%2",
+        "headers": {
+          "Host": "cache.loyalsmile.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #6",
+      "server": "144.31.179.135",
+      "server_port": 2053,
+      "uuid": "3be8be9d-5afc-481b-966f-ab683914ce59",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.samsung.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y",
+          "short_id": "cc981b746a300649"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #7",
+      "server": "france.gameonlinedota.ir",
+      "server_port": 2053,
+      "uuid": "c9caf9b8-46f6-4fb6-8b1b-97258a9f0c25",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "france.gameonlinedota.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h3",
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "trojan",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #8",
       "server": "159.69.25.32",
       "server_port": 2053,
       "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
@@ -265,8 +241,7 @@
         "ARISTA #5",
         "ARISTA #6",
         "ARISTA #7",
-        "ARISTA #8",
-        "ARISTA #9"
+        "ARISTA #8"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
