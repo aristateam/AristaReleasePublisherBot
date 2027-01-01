@@ -1,6 +1,6 @@
 // COMBINED - Port 80
-// Updated: 2027-01-01 19:01:52
-// Count: 189
+// Updated: 2027-01-01 19:58:13
+// Count: 208
 
 {
   "log": {
@@ -40,6 +40,22 @@
     {
       "type": "vmess",
       "tag": "ARISTA #1",
+      "server": "104.17.0.1",
+      "server_port": 80,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/ws?ed=2048",
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #2",
       "server": "57.128.164.21",
       "server_port": 80,
       "uuid": "256889bd-87f7-4cb5-8842-c4fe42a11829",
@@ -50,22 +66,6 @@
         "path": "/d3d3LmlyYW5ob3N0LmNvbQ==",
         "headers": {
           "Host": "https.http.www.net.com.ramseyv2.ir."
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #2",
-      "server": "145.239.55.210",
-      "server_port": 80,
-      "uuid": "9315d5cd-56fd-40c9-83c8-d5a26aaded8f",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "google.whatsapp.snapp.torob.basalam.fortresshost.ir."
         }
       }
     },
@@ -104,25 +104,9 @@
     {
       "type": "vmess",
       "tag": "ARISTA #5",
-      "server": "104.17.0.1",
+      "server": "3h-unitedstates3.09vpn.com",
       "server_port": 80,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/ws?ed=2048",
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #6",
-      "server": "172.111.146.64",
-      "server_port": 80,
-      "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
+      "uuid": "7f7a1b0a-f643-49f4-b1e1-308bbecad195",
       "security": "auto",
       "domain_resolver": "google",
       "transport": {
@@ -133,7 +117,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #7",
+      "tag": "ARISTA #6",
       "server": "57.129.132.223",
       "server_port": 80,
       "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
@@ -149,23 +133,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #8",
-      "server": "57.129.132.223",
-      "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/vmess/",
-        "headers": {
-          "Host": "57.129.132.223"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #7",
       "server": "172.67.187.145",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -181,46 +149,80 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #10",
-      "server": "57.129.132.223",
+      "tag": "ARISTA #8",
+      "server": "145.239.55.210",
       "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/vmess/",
-        "headers": {}
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #11",
-      "server": "54.37.131.126",
-      "server_port": 80,
-      "uuid": "d6f852a4-7eee-4d79-bca6-824e52193ba1",
+      "uuid": "9315d5cd-56fd-40c9-83c8-d5a26aaded8f",
       "security": "auto",
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "google.whatsapp.snapp.torob.basalam.hesanid8.ir."
+          "Host": "google.whatsapp.snapp.torob.basalam.fortresshost.ir."
         }
       }
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #12",
-      "server": "3h-unitedstates3.09vpn.com",
+      "tag": "ARISTA #9",
+      "server": "104.17.147.222",
       "server_port": 80,
-      "uuid": "7f7a1b0a-f643-49f4-b1e1-308bbecad195",
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
       "security": "auto",
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "/vmess/",
+        "path": "/ws",
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #10",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "in-152.67.8.205-0179"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #11",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "",
         "headers": {}
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #12",
+      "server": "57.129.132.223",
+      "server_port": 80,
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "security": "none",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/",
+        "headers": {
+          "Host": "google.com"
+        }
       }
     },
     {
@@ -242,22 +244,6 @@
     {
       "type": "vmess",
       "tag": "ARISTA #14",
-      "server": "104.17.147.222",
-      "server_port": 80,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #15",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -267,7 +253,23 @@
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "in-152.67.8.205-0179"
+          "Host": "in-152.67.8.205-0184"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #15",
+      "server": "57.129.132.223",
+      "server_port": 80,
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/",
+        "headers": {
+          "Host": "viber.com"
         }
       }
     },
@@ -281,39 +283,39 @@
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "",
+        "path": "/",
         "headers": {}
       }
     },
     {
       "type": "vmess",
       "tag": "ARISTA #17",
-      "server": "57.129.132.223",
+      "server": "152.67.8.205",
       "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
-      "security": "none",
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "/vmess/",
+        "path": "/",
         "headers": {
-          "Host": "google.com"
+          "Host": "in-152.67.8.205-0202"
         }
       }
     },
     {
       "type": "vmess",
       "tag": "ARISTA #18",
-      "server": "132.145.80.230",
+      "server": "152.67.8.205",
       "server_port": 80,
-      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
       "security": "auto",
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "/cctv13.m3u8",
+        "path": "",
         "headers": {
-          "Host": "kr02.a0a.xyz"
+          "Host": "in-152.67.8.205-0200"
         }
       }
     },
@@ -343,36 +345,6 @@
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "/",
-        "headers": {}
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #21",
-      "server": "152.67.8.205",
-      "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "",
-        "headers": {
-          "Host": "in-152.67.8.205-0200"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #22",
-      "server": "152.67.8.205",
-      "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
         "path": "",
         "headers": {
           "Host": "🇮🇳in-152.67.8.205-0210 | 0.0mb"
@@ -381,7 +353,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #23",
+      "tag": "ARISTA #21",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -397,7 +369,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #24",
+      "tag": "ARISTA #22",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -413,7 +385,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #25",
+      "tag": "ARISTA #23",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -429,7 +401,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #26",
+      "tag": "ARISTA #24",
       "server": "104.17.147.222",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -445,7 +417,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #27",
+      "tag": "ARISTA #25",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "",
+        "headers": {
+          "Host": "in-152.67.8.205-0184"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #26",
       "server": "cf.0sm.com",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -456,6 +444,22 @@
         "path": "/ws",
         "headers": {
           "Host": "vmess.lbw666.dpdns.org"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #27",
+      "server": "57.129.132.223",
+      "server_port": 80,
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/",
+        "headers": {
+          "Host": "google.com"
         }
       }
     },
@@ -494,22 +498,6 @@
     {
       "type": "vmess",
       "tag": "ARISTA #30",
-      "server": "57.129.132.223",
-      "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/vmess/",
-        "headers": {
-          "Host": "viber.com"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #31",
       "server": "188.114.97.6",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -525,7 +513,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #32",
+      "tag": "ARISTA #31",
       "server": "188.114.99.137",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -541,7 +529,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #33",
+      "tag": "ARISTA #32",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -557,23 +545,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #34",
-      "server": "152.67.8.205",
-      "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "",
-        "headers": {
-          "Host": "in-152.67.8.205-0184"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #35",
+      "tag": "ARISTA #33",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -589,7 +561,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #36",
+      "tag": "ARISTA #34",
       "server": "132.145.80.230",
       "server_port": 80,
       "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
@@ -605,39 +577,39 @@
     },
     {
       "type": "vmess",
+      "tag": "ARISTA #35",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "🇮🇳in-152.67.8.205-0179 | 0.0mb"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #36",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "",
+        "headers": {
+          "Host": "in-152.67.8.205-0282"
+        }
+      }
+    },
+    {
+      "type": "vmess",
       "tag": "ARISTA #37",
-      "server": "152.67.8.205",
-      "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "🇮🇳in-152.67.8.205-0112 | 0.031mb"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #38",
-      "server": "152.67.8.205",
-      "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "🇮🇳in-152.67.8.205-0297 | 3.97mb"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #39",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -653,7 +625,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #40",
+      "tag": "ARISTA #38",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "🇮🇳IN-152.67.8.205-0205 | 0.0MB"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #39",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -669,7 +657,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #41",
+      "tag": "ARISTA #40",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -680,6 +668,22 @@
         "path": "",
         "headers": {
           "Host": "in-152.67.8.205-0210"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #41",
+      "server": "57.129.132.223",
+      "server_port": 80,
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/?ed#",
+        "headers": {
+          "Host": "google.com"
         }
       }
     },
@@ -741,7 +745,7 @@
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "🇮🇳in-152.67.8.205-0165 | 0.0mb"
+          "Host": "🇮🇳in-152.67.8.205-0132 | 3.18mb"
         }
       }
     },
@@ -757,7 +761,7 @@
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "in-152.67.8.205-0204"
+          "Host": "🇮🇳IN-152.67.8.205-0193 | 1.166MB"
         }
       }
     },
@@ -773,7 +777,7 @@
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "in-152.67.8.205-0202"
+          "Host": "🇮🇳in-152.67.8.205-0128 | 4.066mb"
         }
       }
     },
@@ -787,9 +791,9 @@
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "",
+        "path": "/",
         "headers": {
-          "Host": "🇮🇳in-152.67.8.205-0183 | 1.37mb"
+          "Host": "🇮🇳in-152.67.8.205-0191 | 0.0mb"
         }
       }
     },
@@ -805,7 +809,7 @@
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "🇮🇳in-152.67.8.205-0279 | 3.849mb"
+          "Host": "in-152.67.8.205-0204"
         }
       }
     },
@@ -821,13 +825,61 @@
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "🇮🇳in-152.67.8.205-0128 | 4.066mb"
+          "Host": "🇮🇳IN-152.67.8.205-0278 | 0.164MB"
         }
       }
     },
     {
       "type": "vmess",
       "tag": "ARISTA #51",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "🇮🇳in-152.67.8.205-0279 | 3.849mb"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #52",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "in-152.67.8.205-0210"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #53",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "",
+        "headers": {
+          "Host": "in-152.67.8.205-0278"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #54",
       "server": "3h-kazakhstan1.09vpn.com",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -843,7 +895,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #52",
+      "tag": "ARISTA #55",
       "server": "3h-kazakhstan1.09vpn.com",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -859,7 +911,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #53",
+      "tag": "ARISTA #56",
       "server": "38.107.234.57",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -873,7 +925,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #54",
+      "tag": "ARISTA #57",
+      "server": "132.145.80.230",
+      "server_port": 80,
+      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/cctv13.m3u8",
+        "headers": {
+          "Host": "none"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #58",
       "server": "38.107.234.57",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -889,7 +957,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #55",
+      "tag": "ARISTA #59",
       "server": "38.107.234.57",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -905,7 +973,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #56",
+      "tag": "ARISTA #60",
       "server": "38.107.234.57",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -922,7 +990,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #57",
+      "tag": "ARISTA #61",
       "server": "3h-kazakhstan1.09vpn.com",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -936,23 +1004,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #58",
-      "server": "152.67.8.205",
-      "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "",
-        "headers": {
-          "Host": "in-152.67.8.205-0282"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #59",
+      "tag": "ARISTA #62",
       "server": "38.107.234.57",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -968,39 +1020,21 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #60",
-      "server": "152.67.8.205",
+      "tag": "ARISTA #63",
+      "server": "172.111.146.64",
       "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
       "security": "auto",
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "",
-        "headers": {
-          "Host": "in-152.67.8.205-0278"
-        }
+        "path": "/vmess/",
+        "headers": {}
       }
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #61",
-      "server": "152.67.8.205",
-      "server_port": 80,
-      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "in-152.67.8.205-0210"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #62",
+      "tag": "ARISTA #64",
       "server": "57.129.132.223",
       "server_port": 80,
       "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
@@ -1014,16 +1048,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #63",
-      "server": "217.142.138.61",
+      "tag": "ARISTA #65",
+      "server": "57.129.132.223",
       "server_port": 80,
-      "uuid": "ac1b933d-afff-4487-93ef-f57130a55dff",
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
       "security": "auto",
-      "domain_resolver": "google"
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/?ed",
+        "headers": {
+          "Host": "google.com"
+        }
+      }
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #64",
+      "tag": "ARISTA #66",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -1039,7 +1080,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #65",
+      "tag": "ARISTA #67",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "",
+        "headers": {
+          "Host": "in-152.67.8.205-0132"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #68",
       "server": "38.107.234.57",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -1055,7 +1112,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #66",
+      "tag": "ARISTA #69",
       "server": "3h-kazakhstan1.09vpn.com",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -1071,7 +1128,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #67",
+      "tag": "ARISTA #70",
       "server": "104.21.0.1",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -1087,7 +1144,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #68",
+      "tag": "ARISTA #71",
       "server": "saas.sin.fan",
       "server_port": 80,
       "uuid": "08d8a02f-115b-484b-8055-14983e4add13",
@@ -1103,7 +1160,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #69",
+      "tag": "ARISTA #72",
+      "server": "57.129.132.223",
+      "server_port": 80,
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/",
+        "headers": {
+          "Host": "57.129.132.223"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #73",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
@@ -1119,7 +1192,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #70",
+      "tag": "ARISTA #74",
       "server": "172.111.146.64",
       "server_port": 80,
       "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
@@ -1135,7 +1208,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #71",
+      "tag": "ARISTA #75",
       "server": "172.111.146.64",
       "server_port": 80,
       "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
@@ -1149,7 +1222,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #72",
+      "tag": "ARISTA #76",
+      "server": "132.145.80.230",
+      "server_port": 80,
+      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/cctv13.m3u8",
+        "headers": {
+          "Host": "kr02.a0a.xyz"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #77",
       "server": "54.37.131.126",
       "server_port": 80,
       "uuid": "6deef9ad-1357-443d-f95c-cb18952c20b3",
@@ -1165,7 +1254,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #73",
+      "tag": "ARISTA #78",
       "server": "145.239.55.210",
       "server_port": 80,
       "uuid": "067fcd63-b215-4abd-8529-ae929a9971a9",
@@ -1181,7 +1270,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #74",
+      "tag": "ARISTA #79",
       "server": "168.138.43.75",
       "server_port": 80,
       "uuid": "11c3627f-31e8-4695-dfbd-34076e2f1f5d",
@@ -1197,7 +1286,23 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #75",
+      "tag": "ARISTA #80",
+      "server": "54.37.131.126",
+      "server_port": 80,
+      "uuid": "d6f852a4-7eee-4d79-bca6-824e52193ba1",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "google.whatsapp.snapp.torob.basalam.hesanid8.ir."
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #81",
       "server": "91.107.169.224",
       "server_port": 80,
       "uuid": "014f8bf6-9221-4f99-838f-4c16ca90334f",
@@ -1206,7 +1311,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #76",
+      "tag": "ARISTA #82",
       "server": "168.138.43.75",
       "server_port": 80,
       "uuid": "11c3627f-31e8-4695-dfbd-34076e2f1f5d",
@@ -1220,7 +1325,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #77",
+      "tag": "ARISTA #83",
       "server": "38.107.234.57",
       "server_port": 80,
       "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
@@ -1236,7 +1341,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #78",
+      "tag": "ARISTA #84",
       "server": "www.wn03.cc",
       "server_port": 80,
       "uuid": "2f38f848-a899-4c87-9807-207a41615e3c",
@@ -1252,7 +1357,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #79",
+      "tag": "ARISTA #85",
       "server": "188.114.96.19",
       "server_port": 80,
       "uuid": "aed88e79-5762-4d2f-86fa-f438f32a7654",
@@ -1268,7 +1373,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #80",
+      "tag": "ARISTA #86",
       "server": "168.138.43.75",
       "server_port": 80,
       "uuid": "11c3627f-31e8-4695-dfbd-34076e2f1f5d",
@@ -1284,7 +1389,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #81",
+      "tag": "ARISTA #87",
       "server": "57.128.164.21",
       "server_port": 80,
       "uuid": "10029c03-5d2f-4185-aab2-cbf91eef7361",
@@ -1390,7 +1495,13 @@
         "ARISTA #78",
         "ARISTA #79",
         "ARISTA #80",
-        "ARISTA #81"
+        "ARISTA #81",
+        "ARISTA #82",
+        "ARISTA #83",
+        "ARISTA #84",
+        "ARISTA #85",
+        "ARISTA #86",
+        "ARISTA #87"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

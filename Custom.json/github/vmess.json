@@ -86,6 +86,41 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #2",
+      "settings": {
+        "vnext": [
+          {
+            "address": "chatgpt.com",
+            "port": 8443,
+            "users": [
+              {
+                "id": "60441548-b68e-43b2-8191-e3b884be4b3c",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "v2ray1.dozapp.xyz",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/lMnsZUN4/",
+          "headers": {
+            "Host": "v2ray1.dozapp.xyz"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #3",
       "settings": {
         "vnext": [
@@ -404,6 +439,41 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #12",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.gptcloudai.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.gptcloudai.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.gptcloudai.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #13",
       "settings": {
         "vnext": [
@@ -687,6 +757,111 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #21",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowssearchtools.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowssearchtools.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #22",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowssearchtools.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowssearchtools.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #23",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.gptcloudai.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.gptcloudai.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.gptcloudai.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #24",
       "settings": {
         "vnext": [
@@ -792,6 +967,76 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #27",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowssearchtools.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowssearchtools.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #28",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.gptcloudai.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.gptcloudai.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.gptcloudai.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #29",
       "settings": {
         "vnext": [
@@ -856,6 +1101,41 @@
           "path": "/ws",
           "headers": {
             "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #31",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.gptcloudai.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.gptcloudai.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.gptcloudai.com"
           }
         }
       }
@@ -929,6 +1209,81 @@
           "path": "/lMnsZUN4/",
           "headers": {
             "Host": "v2ray1.dozapp.xyz"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #34",
+      "settings": {
+        "vnext": [
+          {
+            "address": "wwww.speedtest.org",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "ios",
+          "alpn": [
+            "h3",
+            "h2",
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #35",
+      "settings": {
+        "vnext": [
+          {
+            "address": "wwww.speedtest.org",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
           }
         }
       }
@@ -1253,6 +1608,41 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #45",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowsmsidownloads.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #46",
       "settings": {
         "vnext": [
@@ -1463,6 +1853,41 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #52",
+      "settings": {
+        "vnext": [
+          {
+            "address": "nomino.11hi8itbaf.workers.dev",
+            "port": 443,
+            "users": [
+              {
+                "id": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "nomino.11hi8itbaf.workers.dev",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/guanwang.awsno.com/hls/cctv5phd.m3u8",
+          "headers": {
+            "Host": "nomino.11hi8itbaf.workers.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #53",
       "settings": {
         "vnext": [
@@ -1527,6 +1952,41 @@
           "path": "/truth",
           "headers": {
             "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #55",
+      "settings": {
+        "vnext": [
+          {
+            "address": "chatgpt.com",
+            "port": 8443,
+            "users": [
+              {
+                "id": "60441548-b68e-43b2-8191-e3b884be4b3c",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "v2ray1.dozapp.xyz",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/lMnsZUN4/",
+          "headers": {
+            "Host": "v2ray1.dozapp.xyz"
           }
         }
       }
@@ -1883,6 +2343,76 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #66",
+      "settings": {
+        "vnext": [
+          {
+            "address": "nomino.11hi8itbaf.workers.dev",
+            "port": 443,
+            "users": [
+              {
+                "id": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "nomino.11hi8itbaf.workers.dev",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/guanwang.awsno.com/hls/cctv5phd.m3u8",
+          "headers": {
+            "Host": "nomino.11hi8itbaf.workers.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #67",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowsmsidownloads.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #68",
       "settings": {
         "vnext": [
@@ -1912,6 +2442,41 @@
           "path": "/ws",
           "headers": {
             "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #69",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowsmsidownloads.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
           }
         }
       }
@@ -2516,6 +3081,41 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #87",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.gptcloudai.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.gptcloudai.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.gptcloudai.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #88",
       "settings": {
         "vnext": [
@@ -2551,11 +3151,81 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #89",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowsmsidownloads.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #90",
       "settings": {
         "vnext": [
           {
             "address": "172.67.156.116",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #91",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.090227.xyz",
             "port": 443,
             "users": [
               {
@@ -2726,6 +3396,41 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #96",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowssearchtools.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowssearchtools.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #97",
       "settings": {
         "vnext": [
@@ -2755,6 +3460,41 @@
           "path": "/truth",
           "headers": {
             "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #98",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.877771.xyz",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
           }
         }
       }
@@ -2866,6 +3606,41 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #102",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.877771.xyz",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #103",
       "settings": {
         "vnext": [
@@ -2901,11 +3676,291 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #104",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowssearchtools.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowssearchtools.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #105",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.0sm.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #106",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.0sm.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #107",
       "settings": {
         "vnext": [
           {
             "address": "188.114.99.137",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #108",
+      "settings": {
+        "vnext": [
+          {
+            "address": "nomino.11hi8itbaf.workers.dev",
+            "port": 443,
+            "users": [
+              {
+                "id": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "nomino.11hi8itbaf.workers.dev",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/guanwang.awsno.com/hls/cctv5phd.m3u8",
+          "headers": {
+            "Host": "nomino.11hi8itbaf.workers.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #109",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.090227.xyz",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #110",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.0sm.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #111",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowssearchtools.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowssearchtools.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #112",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.090227.xyz",
             "port": 443,
             "users": [
               {
@@ -3041,11 +4096,81 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #116",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowssearchtools.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowssearchtools.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowssearchtools.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #117",
       "settings": {
         "vnext": [
           {
             "address": "188.114.96.3",
+            "port": 443,
+            "users": [
+              {
+                "id": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "vmess.lbw666.dpdns.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws",
+          "headers": {
+            "Host": "vmess.lbw666.dpdns.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #118",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cf.877771.xyz",
             "port": 443,
             "users": [
               {
@@ -3391,6 +4516,146 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #128",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowsmsidownloads.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #129",
+      "settings": {
+        "vnext": [
+          {
+            "address": "wwww.speedtest.org",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #130",
+      "settings": {
+        "vnext": [
+          {
+            "address": "guanwang.awsno.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+                "alterId": 64,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "guanwang.awsno.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/hls/cctv5phd.m3u8",
+          "headers": {
+            "Host": "guanwang.awsno.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #131",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.windowsmsidownloads.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.windowsmsidownloads.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.windowsmsidownloads.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #132",
       "settings": {
         "vnext": [
@@ -3519,6 +4784,76 @@
           "path": "/lMnsZUN4/",
           "headers": {
             "Host": "v2ray1.dozapp.xyz"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇩🇪de #136",
+      "settings": {
+        "vnext": [
+          {
+            "address": "hgky2opr5Fr3nKjG.v.3dns.vip",
+            "port": 443,
+            "users": [
+              {
+                "id": "545a503ba94849b38105e6a0fbc493e8",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "hgky2opr5Fr3nKjG.v.3dns.vip",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws-vmess",
+          "headers": {
+            "Host": "hgky2opr5Fr3nKjG.v.3dns.vip"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇩🇪de #137",
+      "settings": {
+        "vnext": [
+          {
+            "address": "AUSbEb7vTjqR13wy.v.3dns.vip",
+            "port": 443,
+            "users": [
+              {
+                "id": "545a503ba94849b38105e6a0fbc493e8",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "AUSbEb7vTjqR13wy.v.3dns.vip",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/ws-vmess",
+          "headers": {
+            "Host": "AUSbEb7vTjqR13wy.v.3dns.vip"
           }
         }
       }
@@ -10752,6 +12087,35 @@
           {
             "address": "87.86.208.15",
             "port": 11371,
+            "users": [
+              {
+                "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "xmfhlpy.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇬🇧gb #388",
+      "settings": {
+        "vnext": [
+          {
+            "address": "leviko-gb3457.shopingggg.ir",
+            "port": 1270,
             "users": [
               {
                 "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
@@ -42506,6 +43870,163 @@
     },
     {
       "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇭🇰hk #1482",
+      "settings": {
+        "vnext": [
+          {
+            "address": "ven.spread-dev.com",
+            "port": 8566,
+            "users": [
+              {
+                "id": "213c7cab-7214-4dbd-bb39-3fc149c6787a",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "ven.spread-dev.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/b27d73a/",
+          "headers": {
+            "Host": "ven.spread-dev.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇩🇪de #1483",
+      "settings": {
+        "vnext": [
+          {
+            "address": "leviko-de5285.shopingggg.ir",
+            "port": 1270,
+            "users": [
+              {
+                "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "xmfhlpy.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇩🇪de #1484",
+      "settings": {
+        "vnext": [
+          {
+            "address": "leviko-de2826.shopingggg.ir",
+            "port": 1270,
+            "users": [
+              {
+                "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "xmfhlpy.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇫🇷fr #1485",
+      "settings": {
+        "vnext": [
+          {
+            "address": "leviko-fr9337.shopingggg.ir",
+            "port": 1270,
+            "users": [
+              {
+                "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "xmfhlpy.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #1486",
+      "settings": {
+        "vnext": [
+          {
+            "address": "time.is",
+            "port": 443,
+            "users": [
+              {
+                "id": "b526926d-1474-4f41-985e-8b877cb840cd",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "shs111.kejixiaoqi666.store",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "shs111.kejixiaoqi666.store"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
       "tag": "proxy-@aristapanel🇺🇸us #1487",
       "settings": {
         "vnext": [
@@ -42785,36 +44306,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1496",
-      "settings": {
-        "vnext": [
-          {
-            "address": "38.91.100.217",
-            "port": 1270,
-            "users": [
-              {
-                "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
-                "alterId": 0,
-                "security": "auto",
-                "level": 8
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "tls",
-        "tlsSettings": {
-          "allowInsecure": false,
-          "serverName": "xmfhlpy.com",
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇳🇱nl #1497",
+      "tag": "proxy-@aristapanel🇳🇱nl #1496",
       "settings": {
         "vnext": [
           {
@@ -42843,7 +44335,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇬🇧gb #1498",
+      "tag": "proxy-@aristapanel🇬🇧gb #1497",
       "settings": {
         "vnext": [
           {
@@ -42872,7 +44364,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1499",
+      "tag": "proxy-@aristapanel🇺🇸us #1498",
       "settings": {
         "vnext": [
           {
@@ -42907,7 +44399,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1500",
+      "tag": "proxy-@aristapanel🇺🇸us #1499",
       "settings": {
         "vnext": [
           {
@@ -42936,7 +44428,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1501",
+      "tag": "proxy-@aristapanel🇺🇸us #1500",
       "settings": {
         "vnext": [
           {
@@ -42965,7 +44457,42 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1503",
+      "tag": "proxy-@aristapanel🇸🇬sg #1501",
+      "settings": {
+        "vnext": [
+          {
+            "address": "sg2.spread-dev.com",
+            "port": 8443,
+            "users": [
+              {
+                "id": "aaaf53ab-27da-4957-b136-ccf2414db0a4",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "sg2.spread-dev.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/a596c1dbbd730/",
+          "headers": {
+            "Host": "sg2.spread-dev.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #1502",
       "settings": {
         "vnext": [
           {
@@ -42994,7 +44521,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇫🇷fr #1504",
+      "tag": "proxy-@aristapanel🇫🇷fr #1503",
       "settings": {
         "vnext": [
           {
@@ -43023,7 +44550,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1505",
+      "tag": "proxy-@aristapanel🇺🇸us #1504",
       "settings": {
         "vnext": [
           {
@@ -43052,7 +44579,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1506",
+      "tag": "proxy-@aristapanel🇺🇸us #1505",
       "settings": {
         "vnext": [
           {
@@ -43081,7 +44608,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1507",
+      "tag": "proxy-@aristapanel🇺🇸us #1506",
       "settings": {
         "vnext": [
           {
@@ -43110,7 +44637,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇭🇰hk #1508",
+      "tag": "proxy-@aristapanel🇭🇰hk #1507",
       "settings": {
         "vnext": [
           {
@@ -43139,7 +44666,69 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇨🇿cz #1511",
+      "tag": "proxy-@aristapanel🇺🇸us #1508",
+      "settings": {
+        "vnext": [
+          {
+            "address": "guanwang.awsno.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "guanwang.awsno.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇫🇷fr #1509",
+      "settings": {
+        "vnext": [
+          {
+            "address": "node-uk.connectsuite.org",
+            "port": 2053,
+            "users": [
+              {
+                "id": "72f2cbe4-2874-45b7-b6aa-b93077c10c72",
+                "alterId": 0,
+                "security": "auto",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "node-uk.connectsuite.org",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇨🇿cz #1510",
       "settings": {
         "vnext": [
           {
@@ -43168,7 +44757,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇳🇴no #1512",
+      "tag": "proxy-@aristapanel🇳🇴no #1511",
       "settings": {
         "vnext": [
           {
@@ -43197,7 +44786,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇬🇧gb #1513",
+      "tag": "proxy-@aristapanel🇬🇧gb #1512",
       "settings": {
         "vnext": [
           {
@@ -43226,7 +44815,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1514",
+      "tag": "proxy-@aristapanel🇺🇸us #1513",
       "settings": {
         "vnext": [
           {
@@ -43255,7 +44844,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇬🇧gb #1515",
+      "tag": "proxy-@aristapanel🇬🇧gb #1514",
       "settings": {
         "vnext": [
           {
@@ -43284,7 +44873,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇩🇪de #1516",
+      "tag": "proxy-@aristapanel🇩🇪de #1515",
       "settings": {
         "vnext": [
           {
@@ -43313,7 +44902,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇦ua #1517",
+      "tag": "proxy-@aristapanel🇺🇦ua #1516",
       "settings": {
         "vnext": [
           {
@@ -43342,7 +44931,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1518",
+      "tag": "proxy-@aristapanel🇺🇸us #1517",
       "settings": {
         "vnext": [
           {
@@ -43371,7 +44960,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇲🇽mx #1519",
+      "tag": "proxy-@aristapanel🇲🇽mx #1518",
       "settings": {
         "vnext": [
           {
@@ -43400,7 +44989,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇺🇸us #1520",
+      "tag": "proxy-@aristapanel🇺🇸us #1519",
       "settings": {
         "vnext": [
           {
@@ -43429,7 +45018,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇬🇧gb #1521",
+      "tag": "proxy-@aristapanel🇬🇧gb #1520",
       "settings": {
         "vnext": [
           {
@@ -43458,7 +45047,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇨🇿cz #1522",
+      "tag": "proxy-@aristapanel🇨🇿cz #1521",
       "settings": {
         "vnext": [
           {
@@ -43487,7 +45076,7 @@
     },
     {
       "protocol": "vmess",
-      "tag": "proxy-@aristapanel🇬🇧gb #1523",
+      "tag": "proxy-@aristapanel🇬🇧gb #1522",
       "settings": {
         "vnext": [
           {
@@ -43511,6 +45100,44 @@
           "allowInsecure": false,
           "serverName": "185.176.204.17",
           "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "tag": "proxy-@aristapanel🇺🇸us #1523",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.gptcloudai.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+                "alterId": 0,
+                "security": "chacha20-poly1305",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.gptcloudai.com",
+          "fingerprint": "firefox",
+          "alpn": [
+            "h3"
+          ]
+        },
+        "wsSettings": {
+          "path": "/truth",
+          "headers": {
+            "Host": "www.gptcloudai.com"
+          }
         }
       }
     },

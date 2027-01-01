@@ -1,21 +1,21 @@
 // TELEGRAM JSON Conversion Summary
-// Updated: 2027-01-01 19:01:53
+// Updated: 2027-01-01 19:58:13
 
 {
   "source": "TELEGRAM",
-  "updated": "2027-01-01 19:01:53",
+  "updated": "2027-01-01 19:58:13",
   "categories": {
     "vmess": {
-      "ALL": 275
+      "ALL": 261
     },
     "vless": {
-      "ALL": 788
+      "ALL": 754
     },
     "trojan": {
-      "ALL": 17
+      "ALL": 14
     },
     "ss": {
-      "ALL": 1349
+      "ALL": 1318
     },
     "hysteria2": {
       "ALL": 7
@@ -34,6 +34,6 @@
     }
   },
   "ALL": {
-    "ALL": 2436
+    "ALL": 2354
   }
 }
