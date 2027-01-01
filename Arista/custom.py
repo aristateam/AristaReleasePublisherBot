@@ -315,10 +315,7 @@ def _convert_vless(parsed, index, settings):
     user = str(parsed["user"] or "").strip()
     if not UUID_RE.fullmatch(user):
         return None
-    cleanips = [item.strip() for item in str(_priority(settings, params, "cleanip", "cleanip") or "").split(",") if item.strip()]
-    if any(not _valid_ip(item) for item in cleanips):
-        return None
-    server = cleanips[0] if cleanips else parsed["server"]
+    server = parsed["server"]
     if not _valid_host(server):
         return None
     domain_value = _priority(settings, params, "domain", "domain") or params.get("host") or ""
@@ -419,8 +416,7 @@ def _convert_ss(parsed, index, settings):
     password = parsed.get("password") or ""
     if method not in SS_METHODS or not password:
         return None
-    cleanips = [item.strip() for item in str(settings.get("cleanip") or "").split(",") if item.strip()]
-    server = cleanips[0] if cleanips else parsed["server"]
+    server = parsed["server"]
     port = _port(parsed["port"])
     if not server or not port:
         return None
@@ -436,10 +432,7 @@ def _convert_ss(parsed, index, settings):
 
 def _convert_hysteria2(parsed, index, settings):
     params = parsed["params"]
-    cleanips = [item.strip() for item in str(_priority(settings, params, "cleanip", "cleanip") or "").split(",") if item.strip()]
-    if any(not _valid_ip(item) for item in cleanips):
-        return None
-    server = cleanips[0] if cleanips else parsed["server"]
+    server = parsed["server"]
     if not server:
         return None
     port = _port(parsed["port"])
@@ -474,11 +467,7 @@ def _convert_hysteria2(parsed, index, settings):
 
 def _convert_vmess(parsed, index, settings):
     data = parsed["data"]
-    cleanip = _priority(settings, data, "cleanip", "add") or data.get("add") or ""
-    cleanips = [item.strip() for item in str(cleanip).split(",") if item.strip()]
-    if any(not _valid_ip(item) for item in cleanips):
-        return None
-    server = cleanips[0] if cleanips else data.get("add")
+    server = data.get("add")
     if not server:
         return None
     port = _port(data.get("port"))
@@ -527,10 +516,7 @@ def _convert_vmess(parsed, index, settings):
 
 def _convert_trojan(parsed, index, settings):
     params = parsed["params"]
-    cleanips = [item.strip() for item in str(_priority(settings, params, "cleanip", "cleanip") or "").split(",") if item.strip()]
-    if any(not _valid_ip(item) for item in cleanips):
-        return None
-    server = cleanips[0] if cleanips else parsed["server"]
+    server = parsed["server"]
     port = _port(parsed["port"])
     if not server or not port:
         return None
