@@ -240,7 +240,86 @@ def _parse(link):
     except Exception:
         return None
 
-def _base_config(outbounds):
+
+def _adaptive_identity(parsed):
+    protocol = parsed.get("protocol", "")
+    transport = parsed.get("transport", {})
+    security = parsed.get("security", {})
+    data = parsed.get("data", {})
+    options = parsed.get("options", {})
+    return (
+        protocol,
+        _host(parsed.get("server", "")).lower(),
+        str(parsed.get("port", "")),
+        str(parsed.get("user", data.get("id", ""))),
+        str(parsed.get("method", "")),
+        str(parsed.get("password", "")),
+        str(transport.get("type", data.get("net", "quic" if protocol == "hysteria2" else "tcp"))).lower(),
+        str(security.get("type", "tls" if str(data.get("tls", "")).lower() == "tls" else "none")).lower(),
+        str(security.get("sni", data.get("sni", ""))).lower(),
+        str(security.get("publicKey", "")),
+        str(security.get("shortId", "")),
+        str(transport.get("host", data.get("host", ""))).lower(),
+        str(transport.get("path", data.get("path", parsed.get("path", "")))),
+        str(transport.get("serviceName", "")),
+        str(options.get("obfs", "")),
+        str(options.get("obfsPassword", ""))
+    )
+
+
+def _adaptive_score(parsed, settings):
+    adaptive = settings.get("adaptive", {})
+    if not isinstance(adaptive, dict):
+        adaptive = {}
+    protocol = parsed.get("protocol", "")
+    transport = parsed.get("transport", {}).get("type")
+    if protocol == "vmess":
+        transport = parsed.get("data", {}).get("net") or transport
+    if protocol == "hysteria2":
+        transport = "quic"
+    transport = str(transport or "tcp").lower()
+    security = parsed.get("security", {})
+    score = 50
+    if _valid_host(parsed.get("server", "")) and _port(parsed.get("port")):
+        score += 10
+    if security.get("reality"):
+        score += 8
+    elif security.get("tls") or (protocol == "vmess" and str(parsed.get("data", {}).get("tls", "")).lower() == "tls"):
+        score += 6
+    if transport in NETWORKS or transport == "quic":
+        score += 4
+    if security.get("fingerprint") or parsed.get("data", {}).get("fp"):
+        score += 2
+    preferred_protocols = adaptive.get("preferred_protocols", [])
+    preferred_transports = adaptive.get("preferred_transports", [])
+    if isinstance(preferred_protocols, list) and protocol in preferred_protocols:
+        score += max(1, 20 - preferred_protocols.index(protocol) * 2)
+    if isinstance(preferred_transports, list) and transport in preferred_transports:
+        score += max(1, 12 - preferred_transports.index(transport) * 2)
+    return score
+
+
+def _adaptive_options(settings):
+    adaptive = settings.get("adaptive", {})
+    if not isinstance(adaptive, dict):
+        adaptive = {}
+    interval = str(adaptive.get("probe_interval", "30s")).strip()
+    if not re.fullmatch(r"[1-9][0-9]*(?:s|m|h)", interval):
+        interval = "30s"
+    probe_url = str(adaptive.get("probe_url", "https://www.gstatic.com/generate_204")).strip()
+    try:
+        parsed_url = urlsplit(probe_url)
+        if parsed_url.scheme != "https" or not _valid_host(parsed_url.hostname or ""):
+            probe_url = "https://www.gstatic.com/generate_204"
+    except Exception:
+        probe_url = "https://www.gstatic.com/generate_204"
+    return {
+        "probeInterval": interval,
+        "probeUrl": probe_url,
+        "enableConcurrency": bool(adaptive.get("enable_concurrency", True))
+    }
+
+def _base_config(outbounds, adaptive=None):
     config = {
         "log": {"loglevel": "warning"},
         "version": {"min": "1.8.0"},
@@ -283,10 +362,11 @@ def _base_config(outbounds):
             "strategy": {"type": "leastPing"},
             "tag": "proxy-round"
         }]
+        adaptive = adaptive or {}
         config["observatory"] = {
-            "enableConcurrency": True,
-            "probeInterval": "30s",
-            "probeUrl": "https://www.gstatic.com/generate_204",
+            "enableConcurrency": adaptive.get("enableConcurrency", True),
+            "probeInterval": adaptive.get("probeInterval", "30s"),
+            "probeUrl": adaptive.get("probeUrl", "https://www.gstatic.com/generate_204"),
             "subjectSelector": ["proxy-"]
         }
         config["routing"]["rules"].append({
@@ -561,11 +641,17 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
     lineage = lineage or {}
     outbounds = []
     has_fragment = False
+    seen = set()
+    candidates = []
     converters = {
         "vless": _convert_vless, "ss": _convert_ss,
         "hysteria2": _convert_hysteria2, "vmess": _convert_vmess,
         "trojan": _convert_trojan
     }
+    adaptive = settings.get("adaptive", {})
+    if not isinstance(adaptive, dict):
+        adaptive = {}
+    enabled = adaptive.get("enabled", True) is not False
     for index, config in enumerate(configs):
         parsed = _parse(config)
         if not parsed:
@@ -579,6 +665,10 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
             outbound = None
         if not outbound:
             continue
+        identity = _adaptive_identity(parsed)
+        if enabled and identity in seen:
+            continue
+        seen.add(identity)
         metadata = lineage.get(str(config), {}) if isinstance(lineage, dict) else {}
         if metadata.get("source"):
             outbound["_source"] = str(metadata["source"])
@@ -586,6 +676,19 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
             outbound["_sources"] = [str(value) for value in metadata["sources"]]
         if not outbound["tag"].startswith("proxy-"):
             outbound["tag"] = "proxy-" + outbound["tag"]
+        score = _adaptive_score(parsed, settings) if enabled else 0
+        candidates.append((score, index, parsed, outbound))
+    if enabled:
+        candidates.sort(key=lambda item: (-item[0], item[1]))
+    max_candidates = adaptive.get("max_candidates") if enabled else None
+    if max_candidates not in (None, "", 0, "0"):
+        try:
+            limit = int(max_candidates)
+            if limit > 0:
+                candidates = candidates[:limit]
+        except (TypeError, ValueError):
+            pass
+    for _, _, parsed, outbound in candidates:
         if settings.get("fragment", {}).get("enabled") and parsed["protocol"] != "hysteria2":
             has_fragment = True
         outbounds.append(outbound)
@@ -603,7 +706,7 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
         {"protocol": "freedom", "tag": "direct", "settings": {}},
         {"protocol": "freedom", "tag": "dns-out", "settings": {}}
     ])
-    return _base_config(outbounds)
+    return _base_config(outbounds, _adaptive_options(settings) if enabled else None)
 
 
 def read_source_configs(source, root="."):
