@@ -1,0 +1,133 @@
+# TELEGRAM - HYSTERIA2 - ALL
+# Updated: 2027-01-01 17:39:01
+# Count: 5
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 178.22.122.100
+  - 185.51.200.2
+  - 10.202.10.202
+  nameserver:
+  - https://dns.shecan.ir/dns-query
+  - https://dns.403.online/dns-query
+  - https://dns.begzar.ir/dns-query
+  - tls://dns.shecan.ir
+  - tls://dns.403.online
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  - tls://1.1.1.1
+  - tls://8.8.8.8
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080
+      - 8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+rules:
+- MATCH,🎯 ARISTA CORE
+proxies:
+- name: 'arista🇳🇱nl #1'
+  type: hysteria2
+  server: 147.45.149.88
+  port: 8443
+  password: NL2026hy
+  sni: nl.nobelchat.ru
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: SalamanderNL2026
+- name: 'arista🇩🇪de #2'
+  type: hysteria2
+  server: 31.76.27.151
+  port: 48295
+  password: 5wnfo81jw35128k0
+  sni: 31.76.27.151
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: 141bykif4148rtll
+- name: 'arista🇳🇱nl #3'
+  type: hysteria2
+  server: jdvyeet.figlimigli.ink
+  port: 43862
+  password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
+  sni: jdvyeet.figlimigli.ink
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
+- name: 'arista🇩🇪de #4'
+  type: hysteria2
+  server: 5.175.249.174
+  port: 35000
+  password: b4bd0613-ff7c-4f2f-954d-185915e6ddad
+  sni: api.kermanshahi.org
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: '@JavidnamanIran-Javid-SHAH-KingRezaPahlavi'
+- name: 'arista🇩🇪de #5'
+  type: hysteria2
+  server: 195.128.101.253
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: ka2.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
+proxy-groups:
+- name: 🚀 ARISTA LOW LATENCY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  timeout: 3000
+  proxies: &id001
+  - 'arista🇳🇱nl #1'
+  - 'arista🇩🇪de #2'
+  - 'arista🇳🇱nl #3'
+  - 'arista🇩🇪de #4'
+  - 'arista🇩🇪de #5'
+- name: 🎬 ARISTA STREAM
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: ⚖️ ARISTA BALANCE
+  type: load-balance
+  strategy: consistent-hashing
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: 🎯 ARISTA CORE
+  type: select
+  proxies:
+  - 🚀 ARISTA LOW LATENCY
+  - 🎬 ARISTA STREAM
+  - ⚖️ ARISTA BALANCE
+  - DIRECT
+  - REJECT

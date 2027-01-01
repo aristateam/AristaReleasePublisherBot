@@ -1,0 +1,21 @@
+// COMBINED - WIREGUARD - ALL
+// Updated: 2027-01-01 17:39:24
+// Count: 0
+
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "inbounds": [],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "final": "direct",
+    "rules": []
+  }
+}

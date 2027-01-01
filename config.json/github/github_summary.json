@@ -1,0 +1,39 @@
+// GITHUB JSON Conversion Summary
+// Updated: 2027-01-01 17:39:25
+
+{
+  "source": "GITHUB",
+  "updated": "2027-01-01 17:39:25",
+  "categories": {
+    "vmess": {
+      "ALL": 2022
+    },
+    "vless": {
+      "ALL": 1028
+    },
+    "trojan": {
+      "ALL": 85
+    },
+    "ss": {
+      "ALL": 2697
+    },
+    "hysteria2": {
+      "ALL": 169
+    },
+    "hysteria": {
+      "ALL": 0
+    },
+    "tuic": {
+      "ALL": 0
+    },
+    "wireguard": {
+      "ALL": 0
+    },
+    "other": {
+      "ALL": 0
+    }
+  },
+  "ALL": {
+    "ALL": 6001
+  }
+}
