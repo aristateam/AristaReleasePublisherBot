@@ -18,6 +18,7 @@ const PORTS = ["80", "443", "8080", "8443", "2096", "2087", "2053", "8880", "208
 const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria", "hysteria2", "tuic", "wireguard", "other"];
 const FEATURE_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
 const SECURITY_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
+const CUSTOM_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
 
 const CLIENT_CONFIG = {
   hiddify: { format: 'txt', displayName: 'Hiddify' },
@@ -80,6 +81,12 @@ function buildSecuritySubscriptionUrl(format, source, protocol = "ALL") {
     return `${CONFIG.GITHUB_RAW}${folder}/${source}/ALL`;
   }
   return `${CONFIG.GITHUB_RAW}${folder}/${source}/${protocol}.${format}`;
+}
+
+function buildCustomSubscriptionUrl(source, protocol = "ALL") {
+  if (!["telegram", "github"].includes(source) || !CUSTOM_PROTOCOLS.includes(protocol)) return null;
+  const filename = protocol === "ALL" ? "All.json" : `${protocol}.json`;
+  return `${CONFIG.GITHUB_RAW}Custom.json/${source}/${filename}`;
 }
 
 function buildPortSubscriptionUrl(format, source, port) {
@@ -566,6 +573,7 @@ function mainMenu() {
       { text: "🧠 SmartConfigMixer", data: "feature|smart" },
       { text: "⚙️ optimizeConfigs", data: "feature|optimize" },
     ],
+    [{ text: "🧩 V2Ray Custom", data: "custom_menu" }],
     [{ text: "🛡️ Security", data: "security_menu" }],
     [{ text: "⚡ لینک سریع", data: "quick_help" }],
     [{ text: "ℹ️ راهنما", data: "help" }],
@@ -636,6 +644,29 @@ function protocolFormatMenu() {
     ],
     backBtn(),
   ]);
+}
+
+function customSourceMenu() {
+  return makeKeyboard([
+    [
+      { text: "📡 Telegram", data: "customsrc|telegram" },
+      { text: "🐙 GitHub", data: "customsrc|github" },
+    ],
+    backBtn(),
+  ]);
+}
+
+function customProtocolMenu(source) {
+  const buttons = CUSTOM_PROTOCOLS.map(protocol => ({
+    text: protocol === "ALL" ? "♾ ALL" : protocol.toUpperCase(),
+    data: `customproto|${source}|${protocol}`,
+  }));
+  const rows = [];
+  for (let i = 0; i < buttons.length; i += 3) {
+    rows.push(buttons.slice(i, i + 3));
+  }
+  rows.push(backBtn("custom_menu"));
+  return makeKeyboard(rows);
 }
 
 function securityFormatMenu() {
@@ -833,6 +864,7 @@ function getHelpText() {
   text += "• دانلود کارینگ\n\n";
   text += "🧠 <b>قابلیت‌های ویژه:</b>\n";
   text += "SmartConfigMixer و optimizeConfigs در فرمت‌های TXT، JSON و YAML\n\n";
+  text += "V2Ray Custom در فرمت JSON با منابع Telegram و GitHub\n";
   text += "🧩 <b>پروتکل‌های پشتیبانی‌شده:</b>\n";
   text += "ALL • VLESS • VMESS • TROJAN • SS • HYSTERIA • HYSTERIA2 • TUIC • WIREGUARD • OTHER\n\n";
   text += "⚡ <b>لینک سریع</b>\n";
@@ -1290,6 +1322,11 @@ async function processTextCommand(chatId, userId, text) {
   const cmd = getCommand(text);
   const state = getUserState(userId);
 
+  if (cmd === "custom" || cmd === "v2ray custom" || cmd === "کاستوم" || cmd === "وی تو ری کاستوم") {
+    await sendMessage(chatId, "🧩 <b>اشتراک‌های V2Ray Custom</b>\n\nمنبع را انتخاب کنید:", customSourceMenu());
+    return true;
+  }
+
   if (cmd === "security" || cmd === "امنیتی" || cmd === "سکیوریتی") {
     await sendMessage(chatId, "🛡️ <b>اشتراک‌های Security</b>\n\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
     return true;
@@ -1653,6 +1690,24 @@ async function callbackHandler(query) {
       getQuickHelpText(),
       makeKeyboard([backBtn()])
     );
+  }
+
+  if (data === "custom_menu") {
+    return editMessage(chatId, msgId, "🧩 <b>اشتراک‌های V2Ray Custom</b>\n\nمنبع را انتخاب کنید:", customSourceMenu());
+  }
+
+  if (data.startsWith("customsrc|")) {
+    const source = data.split("|")[1];
+    if (!["telegram", "github"].includes(source)) return editMessage(chatId, msgId, "❌ منبع نامعتبر است.", customSourceMenu());
+    return editMessage(chatId, msgId, "🧩 پروتکل V2Ray Custom را انتخاب کنید:", customProtocolMenu(source));
+  }
+
+  if (data.startsWith("customproto|")) {
+    const [, source, protocol] = data.split("|");
+    const link = buildCustomSubscriptionUrl(source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک V2Ray Custom معتبر نیست.", customSourceMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "custom_menu" });
+    return editMessage(chatId, msgId, "✅ لینک V2Ray Custom آماده است.\n\nبرای دریافت روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("custom_menu"));
   }
 
   if (data === "security_menu") {
