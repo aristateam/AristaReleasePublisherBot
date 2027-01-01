@@ -456,8 +456,6 @@ def _convert_vmess(parsed, index, settings):
     tls_raw = str(_priority(settings, data, "tls", "tls") or data.get("tls") or "").lower()
     tls = tls_raw in {"tls", "true", "on", "enabled"} or (tls_raw not in {"disabled", "false", "none", "off"} and str(data.get("tls") or "").lower() == "tls")
     scy = str(data.get("scy") or "auto").lower()
-    if scy not in {"auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero"}:
-        scy = "auto"
     name = data.get("ps") or "VMess"
     aid_match = re.match(r"^\s*([+-]?\d+)", str(data.get("aid") or ""))
     alter_id = int(aid_match.group(1), 10) if aid_match else 0
