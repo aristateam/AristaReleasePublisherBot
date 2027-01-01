@@ -9,7 +9,6 @@ from urllib.parse import parse_qs, unquote, urlsplit
 PROTOCOLS = ("vless", "vmess", "ss", "trojan", "hysteria2")
 SOURCES = ("combined", "github", "telegram")
 OUTPUTS = ("All", "vless", "vmess", "trojan", "ss", "hysteria2")
-UUID_RE = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 NETWORKS = {"tcp", "ws", "grpc", "http", "h2", "httpupgrade", "splithttp", "xhttp"}
 SS_METHODS = {
     "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm",
@@ -56,44 +55,8 @@ def _path(value):
     return value or "/"
 
 
-def _valid_host(value):
-    value = _host(value)
-    if not value or len(value) > 253:
-        return False
-    try:
-        ipaddress.ip_address(value)
-        return True
-    except ValueError:
-        pass
-    if value in ("localhost", "localhost.localdomain"):
-        return True
-    if value.endswith("."):
-        return False
-    labels = value.split(".")
-    return len(labels) >= 2 and all(
-        label and len(label) <= 63 and not label.startswith("-")
-        and not label.endswith("-") and re.fullmatch(r"[A-Za-z0-9-]+", label)
-        for label in labels
-    )
-
-
-def _valid_ip(value):
-    try:
-        ipaddress.ip_address(value)
-        return True
-    except ValueError:
-        return False
-
-
 def _port(value):
-    match = re.match(r"^\s*([+-]?\d+)", str(value or ""))
-    if not match:
-        return None
-    try:
-        result = int(match.group(1), 10)
-        return result if 1 <= result <= 65535 else None
-    except (TypeError, ValueError):
-        return None
+    return int(str(value).strip())
 
 
 def _params(url):
@@ -241,39 +204,6 @@ def _parse(link):
         return None
 
 
-def _adaptive_identity(parsed):
-    protocol = parsed.get("protocol", "")
-    transport = parsed.get("transport", {})
-    security = parsed.get("security", {})
-    data = parsed.get("data", {})
-    options = parsed.get("options", {})
-    return (
-        protocol,
-        _host(parsed.get("server", "")).lower(),
-        str(parsed.get("port", "")),
-        str(parsed.get("user", data.get("id", ""))),
-        str(parsed.get("method", "")),
-        str(parsed.get("password", "")),
-        str(transport.get("type", data.get("net", "quic" if protocol == "hysteria2" else "tcp"))).lower(),
-        str(security.get("type", "tls" if str(data.get("tls", "")).lower() == "tls" else "none")).lower(),
-        str(security.get("sni", data.get("sni", ""))).lower(),
-        str(security.get("publicKey", "")),
-        str(security.get("shortId", "")),
-        str(transport.get("host", data.get("host", ""))).lower(),
-        str(transport.get("path", data.get("path", parsed.get("path", "")))),
-        str(transport.get("serviceName", "")),
-        str(options.get("obfs", "")),
-        str(options.get("obfsPassword", "")),
-        str(options.get("plugin", "")),
-        str(security.get("fingerprint", data.get("fp", ""))).lower(),
-        str(security.get("alpn", data.get("alpn", ""))).lower(),
-        str(security.get("flow", "")),
-        str(transport.get("mode", data.get("mode", ""))),
-        str(transport.get("headerType", "")),
-        str(transport.get("type", data.get("net", ""))).lower()
-    )
-
-
 def _adaptive_score(parsed, settings):
     adaptive = settings.get("adaptive", {})
     if not isinstance(adaptive, dict):
@@ -287,7 +217,7 @@ def _adaptive_score(parsed, settings):
     transport = str(transport or "tcp").lower()
     security = parsed.get("security", {})
     score = 50
-    if _valid_host(parsed.get("server", "")) and _port(parsed.get("port")):
+    if parsed.get("server") and parsed.get("port"):
         score += 10
     if security.get("reality"):
         score += 8
@@ -403,35 +333,21 @@ def _tls_settings(sni, fingerprint, alpn):
 def _convert_vless(parsed, index, settings):
     params = parsed["params"]
     user = str(parsed["user"] or "").strip()
-    if not UUID_RE.fullmatch(user):
-        return None
     server = parsed["server"]
-    if not _valid_host(server):
-        return None
     domain_value = _priority(settings, params, "domain", "domain") or params.get("host") or ""
     host_value = _priority(settings, params, "domain", "host") or domain_value or parsed.get("transport", {}).get("host") or ""
     normalized_host = _host(host_value)
-    if normalized_host and not _valid_host(normalized_host):
-        return None
     sni_value = _priority(settings, params, "sni", "sni") or parsed.get("security", {}).get("sni") or host_value or parsed["server"]
     sni = _host(sni_value)
-    if not sni or _valid_ip(sni):
+    if not sni:
         sni = _host(domain_value or host_value or parsed["server"] or "cloudflare.com")
-    if not sni or _valid_ip(sni) or not _valid_host(sni):
-        sni = "cloudflare.com"
     fp = str(_priority(settings, params, "fingerprint", "fp", "fingerprint") or parsed.get("security", {}).get("fingerprint") or "chrome").lower()
-    if fp not in {"chrome", "firefox", "edge", "safari", "360", "qq", "ios", "android"}:
-        fp = "chrome"
     network_raw = str(_priority(settings, params, "network", "type") or parsed.get("transport", {}).get("type") or "tcp").lower()
     network = network_raw if network_raw in NETWORKS else "tcp"
     tls_raw = str(_priority(settings, params, "tls", "security", "tls") or params.get("security") or "").lower()
     reality = bool(parsed.get("security", {}).get("reality")) or tls_raw == "reality"
     tls = reality or (tls_raw not in {"disabled", "false", "none", "off"} and (tls_raw in {"tls", "true", "on", "enabled"} or bool(parsed.get("security", {}).get("tls"))))
-    if not tls:
-        return None
     reality_network = {"tcp": "raw", "splithttp": "xhttp"}.get(network, network)
-    if reality and reality_network not in {"raw", "grpc", "xhttp"}:
-        return None
     port = _port(parsed["port"])
     if not port:
         return None
@@ -446,15 +362,6 @@ def _convert_vless(parsed, index, settings):
     if reality:
         public_key = parsed.get("security", {}).get("publicKey") or params.get("pbk") or params.get("public-key") or params.get("publicKey") or ""
         short_id = parsed.get("security", {}).get("shortId") or params.get("sid") or params.get("short-id") or params.get("shortId") or ""
-        if not re.fullmatch(r"[A-Za-z0-9_-]{43}", public_key):
-            return None
-        try:
-            if len(base64.urlsafe_b64decode(public_key + "=")) != 32:
-                return None
-        except Exception:
-            return None
-        if short_id and (not re.fullmatch(r"[0-9a-fA-F]{2,16}", short_id) or len(short_id) % 2):
-            return None
         stream["realitySettings"] = {
             "show": False, "publicKey": public_key, "shortId": short_id.lower(),
             "spiderX": "/", "serverName": sni, "fingerprint": fp
@@ -473,8 +380,6 @@ def _convert_vless(parsed, index, settings):
         if early:
             try:
                 early = int(early)
-                if not 0 <= early <= 65535:
-                    return None
                 stream["wsSettings"]["maxEarlyData"] = early
                 stream["wsSettings"]["earlyDataHeaderName"] = params.get("eh") or params.get("early-data-header-name") or "Sec-WebSocket-Protocol"
             except ValueError:
@@ -504,12 +409,10 @@ def _convert_vless(parsed, index, settings):
 def _convert_ss(parsed, index, settings):
     method = str(parsed.get("method") or "").strip().lower()
     password = parsed.get("password") or ""
-    if method not in SS_METHODS or not password:
+    if not method or not password:
         return None
     server = parsed["server"]
     port = _port(parsed["port"])
-    if not server or not port:
-        return None
     name = parsed["fragment"] or "Shadowsocks"
     outbound = {
         "protocol": "shadowsocks", "tag": f"{name} #{index + 1}",
@@ -523,11 +426,7 @@ def _convert_ss(parsed, index, settings):
 def _convert_hysteria2(parsed, index, settings):
     params = parsed["params"]
     server = parsed["server"]
-    if not server:
-        return None
     port = _port(parsed["port"])
-    if not port:
-        return None
     domain_value = _priority(settings, params, "domain", "domain") or ""
     host_value = _priority(settings, params, "domain", "host") or domain_value
     sni = _host(_priority(settings, params, "sni", "sni") or parsed.get("security", {}).get("sni") or host_value or domain_value or parsed["server"])
@@ -558,11 +457,7 @@ def _convert_hysteria2(parsed, index, settings):
 def _convert_vmess(parsed, index, settings):
     data = parsed["data"]
     server = data.get("add")
-    if not server:
-        return None
     port = _port(data.get("port"))
-    if not port:
-        return None
     host_value = _priority(settings, data, "domain", "host") or data.get("host") or ""
     sni_value = _priority(settings, {}, "sni") or host_value or data.get("sni") or data.get("add") or ""
     sni = _host(sni_value)
@@ -608,8 +503,6 @@ def _convert_trojan(parsed, index, settings):
     params = parsed["params"]
     server = parsed["server"]
     port = _port(parsed["port"])
-    if not server or not port:
-        return None
     domain = _priority(settings, params, "domain", "domain") or ""
     host_value = _priority(settings, params, "domain", "host") or domain
     sni = _host(_priority(settings, params, "sni", "sni") or parsed.get("security", {}).get("sni") or host_value or domain or parsed["server"])
@@ -651,7 +544,6 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
     lineage = lineage or {}
     outbounds = []
     has_fragment = False
-    seen = set()
     candidates = []
     converters = {
         "vless": _convert_vless, "ss": _convert_ss,
@@ -675,10 +567,6 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
             outbound = None
         if not outbound:
             continue
-        identity = _adaptive_identity(parsed)
-        if enabled and identity in seen:
-            continue
-        seen.add(identity)
         metadata = lineage.get(str(config), {}) if isinstance(lineage, dict) else {}
         if metadata.get("source"):
             outbound["_source"] = str(metadata["source"])
