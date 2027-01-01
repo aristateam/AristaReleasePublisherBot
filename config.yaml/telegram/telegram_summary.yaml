@@ -1,19 +1,19 @@
 # TELEGRAM YAML Conversion Summary
-# Updated: 2027-01-01 19:57:50
+# Updated: 2027-01-01 20:31:35
 
 source: TELEGRAM
-updated: '2027-01-01 19:57:50'
+updated: '2027-01-01 20:31:35'
 categories:
   vmess:
-    ALL: 261
+    ALL: 246
   vless:
-    ALL: 754
+    ALL: 707
   trojan:
-    ALL: 14
+    ALL: 13
   ss:
-    ALL: 1318
+    ALL: 1289
   hysteria2:
-    ALL: 7
+    ALL: 14
   hysteria:
     ALL: 0
   tuic:
@@ -23,4 +23,4 @@ categories:
   other:
     ALL: 0
 ALL:
-  ALL: 2354
+  ALL: 2269
