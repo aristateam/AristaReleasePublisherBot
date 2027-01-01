@@ -1,6 +1,6 @@
 # GITHUB - VMESS - ALL
-# Updated: 2027-01-01 18:27:25
-# Count: 1524
+# Updated: 2027-01-01 19:01:50
+# Count: 1523
 
 mixed-port: 7890
 allow-lan: false
@@ -20074,20 +20074,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: '@aristapanel🇺🇸us #1496'
-  type: vmess
-  server: 38.91.100.217
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: '@aristapanel🇳🇱nl #1497'
+- name: '@aristapanel🇳🇱nl #1496'
   type: vmess
   server: 95.155.131.132
   port: 11371
@@ -20100,7 +20087,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: '@aristapanel🇬🇧gb #1498'
+- name: '@aristapanel🇬🇧gb #1497'
   type: vmess
   server: 185.122.130.15
   port: 11371
@@ -20113,7 +20100,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: '@aristapanel🇺🇸us #1499'
+- name: '@aristapanel🇺🇸us #1498'
   type: vmess
   server: 172.64.145.93
   port: 443
@@ -20130,7 +20117,7 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: '@aristapanel🇺🇸us #1500'
+- name: '@aristapanel🇺🇸us #1499'
   type: vmess
   server: 45.43.192.24
   port: 11371
@@ -20143,7 +20130,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 45.43.192.24
-- name: '@aristapanel🇺🇸us #1501'
+- name: '@aristapanel🇺🇸us #1500'
   type: vmess
   server: 38.91.100.217
   port: 1270
@@ -20156,7 +20143,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 38.91.100.217
-- name: '@aristapanel🇸🇬sg #1502'
+- name: '@aristapanel🇸🇬sg #1501'
   type: vmess
   server: sg2.spread-dev.com
   port: 8443
@@ -20173,7 +20160,7 @@ proxies:
     path: /a596c1dbbd730/
     headers:
       Host: sg2.spread-dev.com
-- name: '@aristapanel🇺🇸us #1503'
+- name: '@aristapanel🇺🇸us #1502'
   type: vmess
   server: 188.208.48.17
   port: 1270
@@ -20186,7 +20173,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 188.208.48.17
-- name: '@aristapanel🇫🇷fr #1504'
+- name: '@aristapanel🇫🇷fr #1503'
   type: vmess
   server: 23.162.152.28
   port: 1270
@@ -20199,7 +20186,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 23.162.152.28
-- name: '@aristapanel🇺🇸us #1505'
+- name: '@aristapanel🇺🇸us #1504'
   type: vmess
   server: 188.208.51.8
   port: 1270
@@ -20212,7 +20199,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 188.208.51.8
-- name: '@aristapanel🇺🇸us #1506'
+- name: '@aristapanel🇺🇸us #1505'
   type: vmess
   server: 45.43.206.60
   port: 11371
@@ -20225,7 +20212,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 45.43.206.60
-- name: '@aristapanel🇺🇸us #1507'
+- name: '@aristapanel🇺🇸us #1506'
   type: vmess
   server: 45.43.206.17
   port: 1270
@@ -20238,7 +20225,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 45.43.206.17
-- name: '@aristapanel🇭🇰hk #1508'
+- name: '@aristapanel🇭🇰hk #1507'
   type: vmess
   server: 151.247.78.17
   port: 1270
@@ -20251,7 +20238,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 151.247.78.17
-- name: '@aristapanel🇺🇸us #1509'
+- name: '@aristapanel🇺🇸us #1508'
   type: vmess
   server: guanwang.awsno.com
   port: 443
@@ -20264,7 +20251,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: guanwang.awsno.com
-- name: '@aristapanel🇫🇷fr #1510'
+- name: '@aristapanel🇫🇷fr #1509'
   type: vmess
   server: node-uk.connectsuite.org
   port: 2053
@@ -20280,7 +20267,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: '@aristapanel🇨🇿cz #1511'
+- name: '@aristapanel🇨🇿cz #1510'
   type: vmess
   server: 193.151.161.8
   port: 1270
@@ -20293,7 +20280,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 193.151.161.8
-- name: '@aristapanel🇳🇴no #1512'
+- name: '@aristapanel🇳🇴no #1511'
   type: vmess
   server: 84.75.165.26
   port: 1270
@@ -20306,7 +20293,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 84.75.165.26
-- name: '@aristapanel🇬🇧gb #1513'
+- name: '@aristapanel🇬🇧gb #1512'
   type: vmess
   server: 87.86.208.6
   port: 11371
@@ -20319,7 +20306,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 87.86.208.6
-- name: '@aristapanel🇺🇸us #1514'
+- name: '@aristapanel🇺🇸us #1513'
   type: vmess
   server: 87.229.48.17
   port: 1270
@@ -20332,7 +20319,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 87.229.48.17
-- name: '@aristapanel🇬🇧gb #1515'
+- name: '@aristapanel🇬🇧gb #1514'
   type: vmess
   server: 82.110.60.60
   port: 11371
@@ -20345,7 +20332,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 82.110.60.60
-- name: '@aristapanel🇩🇪de #1516'
+- name: '@aristapanel🇩🇪de #1515'
   type: vmess
   server: 178.208.186.8
   port: 1270
@@ -20358,7 +20345,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 178.208.186.8
-- name: '@aristapanel🇺🇦ua #1517'
+- name: '@aristapanel🇺🇦ua #1516'
   type: vmess
   server: 91.124.168.17
   port: 1270
@@ -20371,7 +20358,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: '@aristapanel🇺🇸us #1518'
+- name: '@aristapanel🇺🇸us #1517'
   type: vmess
   server: 188.208.48.8
   port: 1270
@@ -20384,7 +20371,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 188.208.48.8
-- name: '@aristapanel🇲🇽mx #1519'
+- name: '@aristapanel🇲🇽mx #1518'
   type: vmess
   server: 178.93.231.6
   port: 11371
@@ -20397,7 +20384,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 178.93.231.6
-- name: '@aristapanel🇺🇸us #1520'
+- name: '@aristapanel🇺🇸us #1519'
   type: vmess
   server: 45.43.192.6
   port: 11371
@@ -20410,7 +20397,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 45.43.192.6
-- name: '@aristapanel🇬🇧gb #1521'
+- name: '@aristapanel🇬🇧gb #1520'
   type: vmess
   server: 82.110.60.44
   port: 1270
@@ -20423,7 +20410,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 82.110.60.44
-- name: '@aristapanel🇨🇿cz #1522'
+- name: '@aristapanel🇨🇿cz #1521'
   type: vmess
   server: 82.152.192.52
   port: 1270
@@ -20436,7 +20423,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 82.152.192.52
-- name: '@aristapanel🇬🇧gb #1523'
+- name: '@aristapanel🇬🇧gb #1522'
   type: vmess
   server: 185.176.204.17
   port: 1270
@@ -20449,7 +20436,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 185.176.204.17
-- name: '@aristapanel🇺🇸us #1524'
+- name: '@aristapanel🇺🇸us #1523'
   type: vmess
   server: www.gptcloudai.com
   port: 443
@@ -21971,35 +21958,34 @@ proxy-groups:
   - '@aristapanel🇨🇦ca #1493'
   - '@aristapanel🇺🇸us #1494'
   - '@aristapanel🇺🇸us #1495'
-  - '@aristapanel🇺🇸us #1496'
-  - '@aristapanel🇳🇱nl #1497'
-  - '@aristapanel🇬🇧gb #1498'
+  - '@aristapanel🇳🇱nl #1496'
+  - '@aristapanel🇬🇧gb #1497'
+  - '@aristapanel🇺🇸us #1498'
   - '@aristapanel🇺🇸us #1499'
   - '@aristapanel🇺🇸us #1500'
-  - '@aristapanel🇺🇸us #1501'
-  - '@aristapanel🇸🇬sg #1502'
-  - '@aristapanel🇺🇸us #1503'
-  - '@aristapanel🇫🇷fr #1504'
+  - '@aristapanel🇸🇬sg #1501'
+  - '@aristapanel🇺🇸us #1502'
+  - '@aristapanel🇫🇷fr #1503'
+  - '@aristapanel🇺🇸us #1504'
   - '@aristapanel🇺🇸us #1505'
   - '@aristapanel🇺🇸us #1506'
-  - '@aristapanel🇺🇸us #1507'
-  - '@aristapanel🇭🇰hk #1508'
-  - '@aristapanel🇺🇸us #1509'
-  - '@aristapanel🇫🇷fr #1510'
-  - '@aristapanel🇨🇿cz #1511'
-  - '@aristapanel🇳🇴no #1512'
-  - '@aristapanel🇬🇧gb #1513'
-  - '@aristapanel🇺🇸us #1514'
-  - '@aristapanel🇬🇧gb #1515'
-  - '@aristapanel🇩🇪de #1516'
-  - '@aristapanel🇺🇦ua #1517'
-  - '@aristapanel🇺🇸us #1518'
-  - '@aristapanel🇲🇽mx #1519'
-  - '@aristapanel🇺🇸us #1520'
-  - '@aristapanel🇬🇧gb #1521'
-  - '@aristapanel🇨🇿cz #1522'
-  - '@aristapanel🇬🇧gb #1523'
-  - '@aristapanel🇺🇸us #1524'
+  - '@aristapanel🇭🇰hk #1507'
+  - '@aristapanel🇺🇸us #1508'
+  - '@aristapanel🇫🇷fr #1509'
+  - '@aristapanel🇨🇿cz #1510'
+  - '@aristapanel🇳🇴no #1511'
+  - '@aristapanel🇬🇧gb #1512'
+  - '@aristapanel🇺🇸us #1513'
+  - '@aristapanel🇬🇧gb #1514'
+  - '@aristapanel🇩🇪de #1515'
+  - '@aristapanel🇺🇦ua #1516'
+  - '@aristapanel🇺🇸us #1517'
+  - '@aristapanel🇲🇽mx #1518'
+  - '@aristapanel🇺🇸us #1519'
+  - '@aristapanel🇬🇧gb #1520'
+  - '@aristapanel🇨🇿cz #1521'
+  - '@aristapanel🇬🇧gb #1522'
+  - '@aristapanel🇺🇸us #1523'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

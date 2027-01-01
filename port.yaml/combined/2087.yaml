@@ -1,5 +1,5 @@
 # COMBINED - Port 2087
-# Updated: 2027-01-01 18:26:53
+# Updated: 2027-01-01 19:01:27
 # Count: 21
 
 mixed-port: 7890
@@ -65,17 +65,6 @@ proxies:
   type: vless
   server: a7.memqexa.ir
   port: 2087
-  uuid: 2a2c5e6c-6e17-44c0-7263-5504e6919cf6
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: a7.memqexa.ir
-- name: 'arista🇮🇷ir #3'
-  type: vless
-  server: a7.memqexa.ir
-  port: 2087
   uuid: f5616c20-1239-44f2-548d-11c2626f73e5
   network: xhttp
   tls: true
@@ -83,20 +72,30 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: a7.memqexa.ir
+- name: 'arista🇹🇷tr #3'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
 - name: 'arista🇮🇷ir #4'
   type: vless
   server: a7.memqexa.ir
   port: 2087
-  uuid: f3309525-f594-4ef5-087e-d67f8eea2f76
-  network: tcp
-  tls: false
+  uuid: 2a2c5e6c-6e17-44c0-7263-5504e6919cf6
+  network: xhttp
+  tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chro…
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
 - name: 'arista🇮🇷ir #5'
   type: vless
   server: a10.wufdov.ir
@@ -112,36 +111,20 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: a10.wufdov.ir
-- name: 'arista🇮🇷ir #6'
+- name: 'arista🇹🇷tr #6'
   type: vless
-  server: a10.wufdov.ir
+  server: game.celvixo.ir
   port: 2087
-  uuid: 92e876ad-c31b-4ba3-2c1b-2a09c8b1e25e
-  network: tcp
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrom…
-- name: 'arista🇮🇷ir #7'
-  type: vless
-  server: a8.tivqen.ir
-  port: 2087
-  uuid: 82a086c2-a977-4e74-5aed-d024effd93b3
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a8.tivqen.ir
-- name: 'arista🇺🇸us #8'
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇺🇸us #7'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -156,7 +139,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #9'
+- name: 'arista🇹🇷tr #8'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -169,32 +152,49 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #10'
+- name: 'arista🇮🇷ir #9'
   type: vless
-  server: game.celvixo.ir
+  server: a7.memqexa.ir
   port: 2087
-  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
-  network: ws
+  uuid: f3309525-f594-4ef5-087e-d67f8eea2f76
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #11'
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chro…
+- name: 'arista🇮🇷ir #10'
   type: vless
-  server: game.celvixo.ir
+  server: a10.wufdov.ir
   port: 2087
-  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
-  network: ws
+  uuid: 92e876ad-c31b-4ba3-2c1b-2a09c8b1e25e
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrom…
+- name: 'arista🇮🇷ir #11'
+  type: vless
+  server: a8.tivqen.ir
+  port: 2087
+  uuid: 82a086c2-a977-4e74-5aed-d024effd93b3
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a8.tivqen.ir
 - name: '@aristapanel🇩🇪de #12'
   type: vless
   server: 5.231.240.131
@@ -351,15 +351,15 @@ proxy-groups:
   proxies: &id001
   - 'arista🇮🇷ir #1'
   - 'arista🇮🇷ir #2'
-  - 'arista🇮🇷ir #3'
+  - 'arista🇹🇷tr #3'
   - 'arista🇮🇷ir #4'
   - 'arista🇮🇷ir #5'
-  - 'arista🇮🇷ir #6'
-  - 'arista🇮🇷ir #7'
-  - 'arista🇺🇸us #8'
-  - 'arista🇹🇷tr #9'
-  - 'arista🇹🇷tr #10'
-  - 'arista🇹🇷tr #11'
+  - 'arista🇹🇷tr #6'
+  - 'arista🇺🇸us #7'
+  - 'arista🇹🇷tr #8'
+  - 'arista🇮🇷ir #9'
+  - 'arista🇮🇷ir #10'
+  - 'arista🇮🇷ir #11'
   - '@aristapanel🇩🇪de #12'
   - '@aristapanel🇮🇷ir #13'
   - '@aristapanel🇮🇷ir #14'

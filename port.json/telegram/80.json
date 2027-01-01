@@ -1,6 +1,6 @@
 // TELEGRAM - Port 80
-// Updated: 2027-01-01 18:27:29
-// Count: 15
+// Updated: 2027-01-01 19:01:53
+// Count: 12
 
 {
   "log": {
@@ -40,22 +40,6 @@
     {
       "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "145.239.55.210",
-      "server_port": 80,
-      "uuid": "9315d5cd-56fd-40c9-83c8-d5a26aaded8f",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "google.whatsapp.snapp.torob.basalam.fortresshost.ir."
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #2",
       "server": "57.128.164.21",
       "server_port": 80,
       "uuid": "256889bd-87f7-4cb5-8842-c4fe42a11829",
@@ -66,6 +50,22 @@
         "path": "/d3d3LmlyYW5ob3N0LmNvbQ==",
         "headers": {
           "Host": "https.http.www.net.com.ramseyv2.ir."
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #2",
+      "server": "145.239.55.210",
+      "server_port": 80,
+      "uuid": "9315d5cd-56fd-40c9-83c8-d5a26aaded8f",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "google.whatsapp.snapp.torob.basalam.fortresshost.ir."
         }
       }
     },
@@ -104,52 +104,6 @@
     {
       "type": "vmess",
       "tag": "ARISTA #5",
-      "server": "57.129.132.223",
-      "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
-        "headers": {
-          "Host": "google.com"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #6",
-      "server": "132.145.80.230",
-      "server_port": 80,
-      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/cctv13.m3u8",
-        "headers": {
-          "Host": "kr02.a0a.xyz"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #7",
-      "server": "57.129.132.223",
-      "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
-      "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/vmess/",
-        "headers": {}
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "ARISTA #8",
       "server": "104.17.0.1",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -165,7 +119,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #6",
       "server": "172.111.146.64",
       "server_port": 80,
       "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
@@ -179,21 +133,39 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #10",
-      "server": "3h-unitedstates3.09vpn.com",
+      "tag": "ARISTA #7",
+      "server": "57.129.132.223",
       "server_port": 80,
-      "uuid": "7f7a1b0a-f643-49f4-b1e1-308bbecad195",
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+        "headers": {
+          "Host": "google.com"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "ARISTA #8",
+      "server": "57.129.132.223",
+      "server_port": 80,
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
       "security": "auto",
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
         "path": "/vmess/",
-        "headers": {}
+        "headers": {
+          "Host": "57.129.132.223"
+        }
       }
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #11",
+      "tag": "ARISTA #9",
       "server": "172.67.187.145",
       "server_port": 80,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
@@ -209,7 +181,7 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #12",
+      "tag": "ARISTA #10",
       "server": "57.129.132.223",
       "server_port": 80,
       "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
@@ -218,14 +190,12 @@
       "transport": {
         "type": "ws",
         "path": "/vmess/",
-        "headers": {
-          "Host": "google.com"
-        }
+        "headers": {}
       }
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #13",
+      "tag": "ARISTA #11",
       "server": "54.37.131.126",
       "server_port": 80,
       "uuid": "d6f852a4-7eee-4d79-bca6-824e52193ba1",
@@ -241,42 +211,16 @@
     },
     {
       "type": "vmess",
-      "tag": "ARISTA #14",
-      "server": "57.129.132.223",
+      "tag": "ARISTA #12",
+      "server": "3h-unitedstates3.09vpn.com",
       "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "uuid": "7f7a1b0a-f643-49f4-b1e1-308bbecad195",
       "security": "auto",
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
         "path": "/vmess/",
-        "headers": {
-          "Host": "57.129.132.223"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #15",
-      "server": "vkru.juk.su",
-      "server_port": 80,
-      "uuid": "8ebd4fc0-ec85-4785-94cc-ce000378f94a",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "cdn.juk.su",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "alpn": [
-          "h2"
-        ]
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "grpc"
+        "headers": {}
       }
     },
     {
@@ -302,10 +246,7 @@
         "ARISTA #9",
         "ARISTA #10",
         "ARISTA #11",
-        "ARISTA #12",
-        "ARISTA #13",
-        "ARISTA #14",
-        "ARISTA #15"
+        "ARISTA #12"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

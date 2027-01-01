@@ -1,5 +1,5 @@
 // TELEGRAM - Port 2087
-// Updated: 2027-01-01 18:27:29
+// Updated: 2027-01-01 19:01:53
 // Count: 6
 
 {
@@ -51,7 +51,7 @@
       "tag": "ARISTA #2",
       "server": "a7.memqexa.ir",
       "server_port": 2087,
-      "uuid": "2a2c5e6c-6e17-44c0-7263-5504e6919cf6",
+      "uuid": "f5616c20-1239-44f2-548d-11c2626f73e5",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
@@ -68,7 +68,7 @@
       "tag": "ARISTA #3",
       "server": "a7.memqexa.ir",
       "server_port": 2087,
-      "uuid": "f5616c20-1239-44f2-548d-11c2626f73e5",
+      "uuid": "2a2c5e6c-6e17-44c0-7263-5504e6919cf6",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
@@ -105,28 +105,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #5",
-      "server": "a8.tivqen.ir",
-      "server_port": 2087,
-      "uuid": "82a086c2-a977-4e74-5aed-d024effd93b3",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "a8.tivqen.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1",
-          "h3"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #6",
       "server": "fu.baiproxy.us.ci",
       "server_port": 2087,
       "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
@@ -146,6 +124,28 @@
         "headers": {
           "Host": "fu.baiproxy.us.ci"
         }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #6",
+      "server": "a8.tivqen.ir",
+      "server_port": 2087,
+      "uuid": "82a086c2-a977-4e74-5aed-d024effd93b3",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a8.tivqen.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
       }
     },
     {

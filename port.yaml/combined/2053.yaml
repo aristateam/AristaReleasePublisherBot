@@ -1,5 +1,5 @@
 # COMBINED - Port 2053
-# Updated: 2027-01-01 18:26:53
+# Updated: 2027-01-01 19:01:27
 # Count: 15
 
 mixed-port: 7890
@@ -64,22 +64,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'arista🇮🇷ir #2'
-  type: vless
-  server: cache.loyalsmile.net
-  port: 2053
-  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cache.loyalsmile.net
-  ws-opts:
-    path: '%2'
-    headers:
-      Host: cache.loyalsmile.net
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -98,7 +83,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇮🇷ir #4'
+- name: 'arista🇮🇷ir #3'
   type: vless
   server: cache.loyalsmile.net
   port: 2053
@@ -113,22 +98,22 @@ proxies:
     path: /cache
     headers:
       Host: cache.loyalsmile.net
-- name: 'arista🇷🇺ru #5'
+- name: 'arista🇺🇸us #4'
   type: vless
-  server: 178.20.46.61
+  server: 141.193.213.21
   port: 2053
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  network: tcp
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: qq
-  servername: spbu.ru
-  reality-opts:
-    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
-    short-id: "be6f7f3b9e3a816c"
-- name: 'arista🇭🇰hk #6'
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+- name: 'arista🇭🇰hk #5'
   type: vless
   server: 16.106.48.199
   port: 2053
@@ -143,7 +128,7 @@ proxies:
   reality-opts:
     public-key: IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI
     short-id: "855e3367"
-- name: 'arista🇮🇷ir #7'
+- name: 'arista🇮🇷ir #6'
   type: vless
   server: france.gameonlinedota.ir
   port: 2053
@@ -159,35 +144,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: france.gameonlinedota.ir
-- name: 'arista🇺🇸us #8'
-  type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 'arista🇺🇸us #9'
-  type: vless
-  server: 179.253.95.188
-  port: 2053
-  uuid: 932fc3dd-5fb7-439b-8a2f-22280fdcea86
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
-- name: 'arista🇩🇪de #10'
+- name: 'arista🇩🇪de #7'
   type: vless
   server: sop.fars-remen.ir
   port: 2053
@@ -196,7 +153,17 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'arista🇸🇪se #11'
+- name: 'arista🇮🇷ir #8'
+  type: vless
+  server: 80.244.7.53
+  port: 2053
+  uuid: ef0214cd-47e7-432c-ac82-3051648e1170
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: 80.244.7.53
+- name: 'arista🇸🇪se #9'
   type: vless
   server: 144.31.179.135
   port: 2053
@@ -211,6 +178,36 @@ proxies:
   reality-opts:
     public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
     short-id: "cc981b746a300649"
+- name: 'arista🇷🇺ru #10'
+  type: vless
+  server: 178.20.46.61
+  port: 2053
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: spbu.ru
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: "be6f7f3b9e3a816c"
+- name: 'arista🇮🇷ir #11'
+  type: vless
+  server: cache.loyalsmile.net
+  port: 2053
+  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cache.loyalsmile.net
+  ws-opts:
+    path: '%2'
+    headers:
+      Host: cache.loyalsmile.net
 - name: '@aristapanel🇳🇱nl #12'
   type: vless
   server: 144.31.172.189
@@ -258,7 +255,7 @@ proxies:
     path: /?proxyip=ts.hpc.tw
     headers:
       Host: epge.muarua.filegear-sg.me
-- name: 'arista🇺🇸us #17'
+- name: 'arista🇺🇸us #24'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -276,20 +273,20 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - 'arista🇮🇷ir #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇮🇷ir #4'
-  - 'arista🇷🇺ru #5'
-  - 'arista🇭🇰hk #6'
-  - 'arista🇮🇷ir #7'
-  - 'arista🇺🇸us #8'
-  - 'arista🇺🇸us #9'
-  - 'arista🇩🇪de #10'
-  - 'arista🇸🇪se #11'
+  - 'arista🇺🇸us #2'
+  - 'arista🇮🇷ir #3'
+  - 'arista🇺🇸us #4'
+  - 'arista🇭🇰hk #5'
+  - 'arista🇮🇷ir #6'
+  - 'arista🇩🇪de #7'
+  - 'arista🇮🇷ir #8'
+  - 'arista🇸🇪se #9'
+  - 'arista🇷🇺ru #10'
+  - 'arista🇮🇷ir #11'
   - '@aristapanel🇳🇱nl #12'
   - 'arista🇩🇪de #13'
   - '@aristapanel🇺🇸us #14'
-  - 'arista🇺🇸us #17'
+  - 'arista🇺🇸us #24'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
