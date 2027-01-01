@@ -605,6 +605,85 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
     ])
     return _base_config(outbounds)
 
+
+def _adaptive_policy(config, source, output_name):
+    candidates = []
+    protocol_names = {
+        "shadowsocks": "ss",
+        "hysteria": "hysteria2"
+    }
+    for outbound in config.get("outbounds", []):
+        tag = str(outbound.get("tag") or "")
+        if not tag.startswith("proxy-"):
+            continue
+        protocol = protocol_names.get(outbound.get("protocol"), outbound.get("protocol", "unknown"))
+        stream = outbound.get("streamSettings") or {}
+        network = str(stream.get("network") or "tcp").lower()
+        if network in {"quic", "hysteria"} or protocol == "hysteria2":
+            transport_class = "udp"
+        elif network in {"tcp", "ws", "grpc", "http", "h2", "httpupgrade", "splithttp", "xhttp"}:
+            transport_class = "tcp"
+        else:
+            transport_class = "unknown"
+        settings = outbound.get("settings") or {}
+        endpoint = None
+        if protocol in {"vless", "vmess"}:
+            servers = settings.get("vnext") or []
+            if servers:
+                endpoint = servers[0]
+        elif protocol == "hysteria2":
+            endpoint = settings
+        else:
+            servers = settings.get("servers") or []
+            if servers:
+                endpoint = servers[0]
+        candidates.append({
+            "tag": tag,
+            "protocol": protocol,
+            "transport": transport_class,
+            "network": network,
+            "security": str(stream.get("security") or "none").lower(),
+            "endpoint": {
+                "address": str((endpoint or {}).get("address") or ""),
+                "port": (endpoint or {}).get("port")
+            },
+            "source": str(outbound.get("_source") or source),
+            "sources": list(outbound.get("_sources") or [])
+        })
+    return {
+        "engine": "Arista Adaptive Engine",
+        "schemaVersion": 1,
+        "source": source,
+        "profile": output_name,
+        "runtimeRequired": True,
+        "selection": {
+            "strategy": "lowest-latency-healthy",
+            "requireHealthCheck": True,
+            "parallelProbe": True
+        },
+        "healthCheck": {
+            "url": "https://www.gstatic.com/generate_204",
+            "intervalSeconds": 30,
+            "timeoutSeconds": 5,
+            "failureThreshold": 2,
+            "recoveryThreshold": 2
+        },
+        "recovery": {
+            "temporaryExclusionSeconds": 60,
+            "exponentialBackoff": True,
+            "maxBackoffSeconds": 300,
+            "udpFailureAction": "temporarily-exclude-udp-candidates",
+            "tcpRescueRequiresVerifiedCandidate": True,
+            "allowTransportConversion": False
+        },
+        "constraints": [
+            "Connection health and latency must be measured by the client runtime.",
+            "A candidate must not be converted to another transport unless its server supports that transport.",
+            "UDP failure does not prove that every UDP-based candidate is unreachable."
+        ],
+        "candidates": candidates
+    }
+
 def read_source_configs(source, root="."):
     base = Path(root) / "Security.txt" / source
     configs = []
@@ -635,6 +714,11 @@ def generate_custom_outputs(root="."):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             written.append(destination)
+            adaptive = _adaptive_policy(output, source, name)
+            adaptive_destination = root / "Custom.json" / source / "Adaptive" / f"{name}.json"
+            adaptive_destination.parent.mkdir(parents=True, exist_ok=True)
+            adaptive_destination.write_text(json.dumps(adaptive, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            written.append(adaptive_destination)
     return written
 
 
