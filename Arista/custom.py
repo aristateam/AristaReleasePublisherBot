@@ -310,9 +310,9 @@ def _adaptive_options(settings):
     adaptive = settings.get("adaptive", {})
     if not isinstance(adaptive, dict):
         adaptive = {}
-    interval = str(adaptive.get("probe_interval", "30s")).strip()
+    interval = str(adaptive.get("probe_interval", "3m")).strip()
     if not re.fullmatch(r"[1-9][0-9]*(?:s|m|h)", interval):
-        interval = "30s"
+        interval = "3m"
     probe_url = str(adaptive.get("probe_url", "https://www.gstatic.com/generate_204")).strip()
     try:
         parsed_url = urlsplit(probe_url)
@@ -375,7 +375,7 @@ def _base_config(outbounds, adaptive=None):
         adaptive = adaptive or {}
         config["observatory"] = {
             "enableConcurrency": adaptive.get("enableConcurrency", True),
-            "probeInterval": adaptive.get("probeInterval", "30s"),
+            "probeInterval": adaptive.get("probeInterval", "3m"),
             "probeUrl": adaptive.get("probeUrl", "https://www.gstatic.com/generate_204"),
             "subjectSelector": ["proxy-"]
         }
