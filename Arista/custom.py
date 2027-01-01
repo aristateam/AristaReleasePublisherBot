@@ -263,7 +263,14 @@ def _adaptive_identity(parsed):
         str(transport.get("path", data.get("path", parsed.get("path", "")))),
         str(transport.get("serviceName", "")),
         str(options.get("obfs", "")),
-        str(options.get("obfsPassword", ""))
+        str(options.get("obfsPassword", "")),
+        str(options.get("plugin", "")),
+        str(security.get("fingerprint", data.get("fp", ""))).lower(),
+        str(security.get("alpn", data.get("alpn", ""))).lower(),
+        str(security.get("flow", "")),
+        str(transport.get("mode", data.get("mode", ""))),
+        str(transport.get("headerType", "")),
+        str(transport.get("type", data.get("net", ""))).lower()
     )
 
 
@@ -284,7 +291,7 @@ def _adaptive_score(parsed, settings):
         score += 10
     if security.get("reality"):
         score += 8
-    elif security.get("tls") or (protocol == "vmess" and str(parsed.get("data", {}).get("tls", "")).lower() == "tls"):
+    elif protocol == "hysteria2" or security.get("tls") or (protocol == "vmess" and str(parsed.get("data", {}).get("tls", "")).lower() == "tls"):
         score += 6
     if transport in NETWORKS or transport == "quic":
         score += 4
@@ -313,10 +320,13 @@ def _adaptive_options(settings):
             probe_url = "https://www.gstatic.com/generate_204"
     except Exception:
         probe_url = "https://www.gstatic.com/generate_204"
+    concurrency = adaptive.get("enable_concurrency", True)
+    if isinstance(concurrency, str):
+        concurrency = concurrency.strip().lower() in {"1", "true", "yes", "on"}
     return {
         "probeInterval": interval,
         "probeUrl": probe_url,
-        "enableConcurrency": bool(adaptive.get("enable_concurrency", True))
+        "enableConcurrency": bool(concurrency)
     }
 
 def _base_config(outbounds, adaptive=None):
