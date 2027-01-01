@@ -1,5 +1,5 @@
 // TELEGRAM - Port 2083
-// Updated: 2027-01-01 21:34:16
+// Updated: 2027-01-01 22:05:23
 // Count: 18
 
 {
@@ -40,6 +40,108 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "172.67.247.113",
+      "server_port": 2083,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "site.check-looks.space",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512",
+        "headers": {
+          "Host": "site.check-looks.space"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "fi.ultimatesvc.net",
+      "server_port": 2083,
+      "uuid": "d94fec81-4f2c-409f-99a2-e06f5f54a10a",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi.ultimatesvc.net",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "fi.ultimatesvc.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "192.144.19.35",
+      "server_port": 2083,
+      "uuid": "09a111fa-7497-540b-97f7-3d717147319f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "Ovhgermany.faZeleXtremEisreaL.coM",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/@probabblynot",
+        "headers": {
+          "Host": "ovhgermany.fazelextremeisreal.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "172.67.187.188",
+      "server_port": 2083,
+      "uuid": "73e61d86-b9ae-4691-8769-3e7676bc42ba",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "de.mhrnet.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/speedtest",
+        "headers": {
+          "Host": "de.mhrnet.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #5",
       "server": "ttedehesh.fastshot.net",
       "server_port": 2083,
       "uuid": "c206b8fc-3594-4e34-9fce-03f40a6addd2",
@@ -67,58 +169,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "192.144.19.35",
-      "server_port": 2083,
-      "uuid": "09a111fa-7497-540b-97f7-3d717147319f",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "Ovhgermany.faZeleXtremEisreaL.coM",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/@probabblynot",
-        "headers": {
-          "Host": "ovhgermany.fazelextremeisreal.com"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "openai.com",
-      "server_port": 2083,
-      "uuid": "2ca3acb7-7528-45ab-b1f6-ecf27a3f5ed5",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "mizan.testupload.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ghortangooleh",
-        "headers": {
-          "Host": "mizan.testupload.ir"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
+      "tag": "ARISTA #6",
       "server": "141.0.187.228",
       "server_port": 2083,
       "uuid": "71b9b927-f2bd-4443-bd61-85518410be69",
@@ -142,34 +193,31 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #5",
-      "server": "140.225.208.50",
+      "tag": "ARISTA #7",
+      "server": "openai.com",
       "server_port": 2083,
-      "uuid": "e3c3b722-1264-4cdc-a97c-b0a1bb73cd67",
+      "uuid": "2ca3acb7-7528-45ab-b1f6-ecf27a3f5ed5",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "speedtestmark.com",
+        "server_name": "mizan.testupload.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "random"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
+          "fingerprint": "chrome"
+        }
       },
       "transport": {
         "type": "ws",
-        "path": "/vless-ws",
+        "path": "/ghortangooleh",
         "headers": {
-          "Host": "140.225.208.50"
+          "Host": "mizan.testupload.ir"
         }
       }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #6",
+      "tag": "ARISTA #8",
       "server": "188.114.97.6",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
@@ -193,8 +241,8 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #7",
-      "server": "172.67.247.113",
+      "tag": "ARISTA #9",
+      "server": "188.114.97.6",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
       "domain_resolver": "google",
@@ -209,7 +257,7 @@
       },
       "transport": {
         "type": "ws",
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512",
+        "path": "/",
         "headers": {
           "Host": "site.check-looks.space"
         }
@@ -217,34 +265,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #8",
-      "server": "172.67.187.188",
-      "server_port": 2083,
-      "uuid": "73e61d86-b9ae-4691-8769-3e7676bc42ba",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "de.mhrnet.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/speedtest",
-        "headers": {
-          "Host": "de.mhrnet.com"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #10",
       "server": "188.114.97.6",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
@@ -268,7 +289,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #10",
+      "tag": "ARISTA #11",
       "server": "188.114.99.137",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
@@ -292,7 +313,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #11",
+      "tag": "ARISTA #12",
       "server": "188.114.99.137",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
@@ -304,30 +325,6 @@
         "utls": {
           "enabled": true,
           "fingerprint": "qq"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "site.check-looks.space"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #12",
-      "server": "188.114.97.6",
-      "server_port": 2083,
-      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "site.check-looks.space",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
         }
       },
       "transport": {

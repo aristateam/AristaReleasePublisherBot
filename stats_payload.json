@@ -1,42 +1,42 @@
 {
-  "added": 8355,
+  "added": 8463,
   "telegram": {
-    "added": 2231,
+    "added": 2228,
     "protocols": {
-      "vless": 678,
-      "vmess": 253,
+      "vless": 688,
+      "vmess": 250,
       "trojan": 14,
-      "shadowsocks": 1272,
-      "hysteria2": 14,
+      "shadowsocks": 1263,
+      "hysteria2": 13,
       "hysteria": 0,
       "other": 0
     },
     "health": {
-      "checked": 2536,
-      "healthy": 2212,
-      "unstable": 89,
-      "dead": 235,
-      "unchecked": 19
+      "checked": 2546,
+      "healthy": 2210,
+      "unstable": 102,
+      "dead": 234,
+      "unchecked": 18
     }
   },
   "github": {
-    "added": 6124,
+    "added": 6235,
     "protocols": {
-      "vless": 1078,
-      "vmess": 2072,
-      "trojan": 88,
-      "shadowsocks": 2717,
-      "hysteria2": 169,
+      "vless": 1087,
+      "vmess": 2141,
+      "trojan": 91,
+      "shadowsocks": 2729,
+      "hysteria2": 187,
       "hysteria": 0,
       "other": 0
     },
     "health": {
-      "checked": 7226,
-      "healthy": 5952,
-      "unstable": 72,
-      "dead": 1202,
-      "unchecked": 172
+      "checked": 7343,
+      "healthy": 6045,
+      "unstable": 90,
+      "dead": 1208,
+      "unchecked": 190
     }
   },
-  "updated_at": "2027-01-01 21:34:26 UTC"
+  "updated_at": "2027-01-01 22:05:43 UTC"
 }
