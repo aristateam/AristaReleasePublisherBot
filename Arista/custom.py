@@ -1,5 +1,4 @@
 import base64
-import ipaddress
 import json
 import re
 from pathlib import Path
@@ -10,13 +9,6 @@ PROTOCOLS = ("vless", "vmess", "ss", "trojan", "hysteria2")
 SOURCES = ("combined", "github", "telegram")
 OUTPUTS = ("All", "vless", "vmess", "trojan", "ss", "hysteria2")
 NETWORKS = {"tcp", "ws", "grpc", "http", "h2", "httpupgrade", "splithttp", "xhttp"}
-SS_METHODS = {
-    "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm",
-    "aes-256-gcm", "aes-128-gcm", "chacha20-poly1305",
-    "chacha20-ietf-poly1305", "xchacha20-poly1305",
-    "xchacha20-ietf-poly1305", "aes-128-cfb", "aes-256-cfb",
-    "chacha20", "chacha20-ietf"
-}
 
 
 def _b64decode(value):
@@ -246,7 +238,7 @@ def _adaptive_options(settings):
     probe_url = str(adaptive.get("probe_url", "https://www.gstatic.com/generate_204")).strip()
     try:
         parsed_url = urlsplit(probe_url)
-        if parsed_url.scheme != "https" or not _valid_host(parsed_url.hostname or ""):
+        if parsed_url.scheme != "https":
             probe_url = "https://www.gstatic.com/generate_204"
     except Exception:
         probe_url = "https://www.gstatic.com/generate_204"
@@ -349,8 +341,6 @@ def _convert_vless(parsed, index, settings):
     tls = reality or (tls_raw not in {"disabled", "false", "none", "off"} and (tls_raw in {"tls", "true", "on", "enabled"} or bool(parsed.get("security", {}).get("tls"))))
     reality_network = {"tcp": "raw", "splithttp": "xhttp"}.get(network, network)
     port = _port(parsed["port"])
-    if not port:
-        return None
     name = parsed["fragment"] or "VLESS"
     flow = parsed.get("security", {}).get("flow") or params.get("flow", "")
     outbound = {
@@ -397,7 +387,7 @@ def _convert_vless(parsed, index, settings):
     elif network in {"http", "h2"}:
         http_host = _host(host_value or sni)
         path = _path(path_value)
-        if not _valid_host(http_host) or path is None:
+        if path is None:
             return None
         stream["httpSettings"] = {"host": [http_host], "path": path}
     fragment = _fragment(settings)
@@ -409,8 +399,6 @@ def _convert_vless(parsed, index, settings):
 def _convert_ss(parsed, index, settings):
     method = str(parsed.get("method") or "").strip().lower()
     password = parsed.get("password") or ""
-    if not method or not password:
-        return None
     server = parsed["server"]
     port = _port(parsed["port"])
     name = parsed["fragment"] or "Shadowsocks"
